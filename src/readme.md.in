@@ -1,5 +1,7 @@
 # AI Operations Agent
 
+**[Live demo](https://ai-operations-agent-zj6.streamlit.app/)** · runs on saved results from the live evaluation, no API calls.
+
 ## The business problem
 
 A supplier receives order changes, price questions, complaints and delivery requests in one inbox.
