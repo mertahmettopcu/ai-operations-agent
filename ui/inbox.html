@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fa; --panel:#ffffff; --line:#e6e9f0; --line2:#eef1f6;
+  --ink:#121826; --ink2:#465065; --ink3:#7a8397; --brand:#3b5bdb; --brand2:#eef2ff; --nav:#0f1729;
+  --order:#2f6fed; --order-bg:#e9f0ff; --price:#0e9f6e; --price-bg:#e3f7ef;
+  --complaint:#e0435b; --complaint-bg:#fdecef; --delivery:#d9822b; --delivery-bg:#fdf1e3;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.app{display:flex;flex-direction:column;height:100vh}
+
+/* top bar */
+.top{height:56px;background:var(--nav);color:#fff;display:flex;align-items:center;padding:0 20px;gap:28px;flex-shrink:0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:-.01em}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#5b7cfa,#8b5cf6);display:grid;place-items:center;font-size:15px}
+.logo small{display:block;font-weight:500;color:#8f9bb8;font-size:11px;letter-spacing:0}
+.tabs{display:flex;gap:4px;margin-left:8px}
+.tab{padding:8px 14px;border-radius:8px;color:#aab4cc;font-weight:500;font-size:13.5px}
+.tab:hover{color:#fff;background:rgba(255,255,255,.06)}
+.tab.on{color:#fff;background:rgba(255,255,255,.12)}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:12px;color:#8f9bb8}
+.pill-live{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(14,159,110,.15);color:#5fe0ae;font-weight:600}
+.pill-live i{width:7px;height:7px;border-radius:50%;background:#2fd38f;box-shadow:0 0 0 3px rgba(47,211,143,.25)}
+.view{flex:1;min-height:0;display:none}
+.view.on{display:block}
+
+/* overview */
+.ov{height:100%;overflow:auto;padding:36px 48px 48px}
+.ov-inner{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.hero h1{font-size:38px;line-height:1.12;letter-spacing:-.025em;font-weight:800;margin:10px 0 14px;max-width:820px}
+.hero p{font-size:16.5px;line-height:1.6;color:var(--ink2);max-width:760px}
+.cta{display:flex;gap:10px;margin-top:22px}
+.btn{padding:11px 18px;border-radius:10px;font-weight:600;font-size:14px}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 4px 14px rgba(59,91,219,.3)}
+.btn-primary:hover{background:#3150c9}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:34px 0 28px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.kpi .v{font-size:32px;font-weight:800;letter-spacing:-.02em}
+.kpi .l{font-weight:600;margin-top:4px}
+.kpi .s{color:var(--ink3);font-size:12.5px;margin-top:6px;line-height:1.45}
+.sec-title{font-size:18px;font-weight:700;letter-spacing:-.01em;margin:8px 0 14px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative}
+.step .n{width:28px;height:28px;border-radius:8px;background:var(--brand2);color:var(--brand);font-weight:700;display:grid;place-items:center;font-size:13px}
+.step h4{font-size:14.5px;margin:12px 0 6px}
+.step p{color:var(--ink2);font-size:13px;line-height:1.55}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.card h3{font-size:15px;margin-bottom:12px}
+.card p,.card li{color:var(--ink2);font-size:13.5px;line-height:1.6}
+.card ul{padding-left:18px}
+.note{font-size:12px;color:var(--ink3);margin-top:18px;line-height:1.55}
+
+/* inbox */
+.mail{height:100%;display:grid;grid-template-columns:224px 380px 1fr;background:var(--panel)}
+.rail{border-right:1px solid var(--line);padding:16px 12px;background:#fafbfd;overflow:auto}
+.compose{width:100%;padding:10px;border-radius:10px;background:var(--brand);color:#fff;font-weight:600;margin-bottom:18px;opacity:.55;cursor:not-allowed}
+.rail h5{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);margin:14px 8px 6px}
+.folder{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:8px;color:var(--ink2);font-weight:500;text-align:left}
+.folder:hover{background:#eef1f6}
+.folder.on{background:var(--brand2);color:var(--brand);font-weight:600}
+.folder .c{margin-left:auto;font-size:12px;color:var(--ink3);font-weight:600}
+.folder.on .c{color:var(--brand)}
+.dot{width:9px;height:9px;border-radius:3px;flex-shrink:0}
+.rail-foot{margin:22px 8px 0;padding:12px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:12px;color:var(--ink2);line-height:1.5}
+.rail-foot b{color:var(--ink)}
+.list{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.list-head{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.list-head .t{font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px}
+.search{margin-top:10px;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;color:var(--ink3);background:#fafbfd}
+.search input{border:0;outline:0;background:none;font:inherit;flex:1;color:var(--ink)}
+.items{overflow:auto;flex:1}
+.item{display:flex;gap:11px;padding:13px 16px;border-bottom:1px solid var(--line2);cursor:pointer;position:relative}
+.item:hover{background:#f8f9fc}
+.item.on{background:#f1f4ff}
+.item.on:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brand)}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12.5px;color:#fff;flex-shrink:0}
+.it-main{min-width:0;flex:1}
+.it-row{display:flex;align-items:baseline;gap:8px}
+.it-from{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it-time{margin-left:auto;color:var(--ink3);font-size:12px;flex-shrink:0}
+.it-subj{font-weight:500;font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it-prev{color:var(--ink3);font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it-tags{display:flex;gap:6px;margin-top:7px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600}
+.chip.ai:before{content:"✦";font-size:10px}
+.conf{font-size:11.5px;color:var(--ink3)}
+.read{display:flex;flex-direction:column;min-height:0;background:var(--bg)}
+.read-scroll{overflow:auto;flex:1;padding:22px 26px 28px}
+.msg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow)}
+.msg h2{font-size:19px;letter-spacing:-.01em;margin-bottom:14px}
+.from{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line2)}
+.from .who{font-weight:600}
+.from .addr{color:var(--ink3);font-size:12.5px}
+.from .when{margin-left:auto;color:var(--ink3);font-size:12.5px;text-align:right}
+.body{font-size:15px;line-height:1.7;padding:18px 0 4px;color:#1d2433}
+.body .sig{color:var(--ink3);margin-top:14px;font-size:13.5px}
+.copilot{margin-top:16px;background:#fff;border:1px solid #dfe4fb;border-radius:14px;box-shadow:0 0 0 4px rgba(59,91,219,.05),var(--shadow);overflow:hidden}
+.cp-head{display:flex;align-items:center;gap:10px;padding:13px 18px;background:linear-gradient(90deg,#f3f5ff,#faf8ff);border-bottom:1px solid #e7eafb}
+.cp-head .spark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#5b7cfa,#8b5cf6);color:#fff;display:grid;place-items:center;font-size:13px}
+.cp-head b{font-size:14px}
+.cp-head span{color:var(--ink3);font-size:12px;margin-left:auto}
+.cp-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:1px solid var(--line2)}
+.cp-cell{padding:15px 18px}
+.cp-cell+.cp-cell{border-left:1px solid var(--line2)}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.route{display:flex;align-items:center;gap:10px}
+.route .chip{font-size:13px;padding:5px 11px}
+.bar{height:6px;border-radius:99px;background:#eef1f6;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;border-radius:99px}
+.small{font-size:12.5px;color:var(--ink2);line-height:1.55;margin-top:8px}
+.stats{display:flex;gap:18px;margin-top:2px}
+.stat .v{font-weight:700;font-size:18px}
+.stat .k{font-size:11.5px;color:var(--ink3)}
+.lock{font-size:10.5px;padding:2px 7px;border-radius:6px;background:#fff4e5;color:#9a5b0b;font-weight:600;letter-spacing:0;text-transform:none}
+.draft{padding:15px 18px}
+.draft textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;font-size:14px;line-height:1.6;resize:vertical;color:var(--ink);background:#fcfcfe;outline:none}
+.draft textarea:focus{border-color:#b9c5f5;box-shadow:0 0 0 3px rgba(59,91,219,.1)}
+.actions{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.actions select{padding:9px 10px;border-radius:9px;border:1px solid var(--line);font:inherit;background:#fff;color:var(--ink)}
+.actions .hint{margin-left:auto;font-size:12px;color:var(--ink3)}
+.eval{margin-top:16px;border:1px dashed #cfd5e3;border-radius:12px;padding:12px 16px;background:#fbfcfe;font-size:12.5px;color:var(--ink2);display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.eval b{color:var(--ink)}
+.ok{color:var(--price);font-weight:700}.bad{color:var(--complaint);font-weight:700}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--nav);color:#fff;padding:11px 18px;border-radius:10px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* results */
+.res{height:100%;overflow:auto;padding:30px 48px 48px}
+.res-inner{max-width:1120px;margin:0 auto}
+.res h1{font-size:26px;letter-spacing:-.02em;margin-bottom:6px}
+.res .sub{color:var(--ink2);margin-bottom:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.cmp-row{display:grid;grid-template-columns:90px 1fr 52px;align-items:center;gap:10px;margin:9px 0;font-size:13px}
+.cmp-row .track{height:10px;background:#eef1f6;border-radius:99px;overflow:hidden}
+.cmp-row .track i{display:block;height:100%;border-radius:99px}
+.cmp-row .val{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink2);margin-bottom:6px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px}
+.mx{border-collapse:separate;border-spacing:3px;font-size:12px;width:100%}
+.mx th{font-weight:600;color:var(--ink3);padding:4px;text-align:center}
+.mx th.r{text-align:right;padding-right:8px}
+.mx td{text-align:center;padding:9px 0;border-radius:6px;font-weight:600;font-variant-numeric:tabular-nums}
+.big{font-size:34px;font-weight:800;letter-spacing:-.02em}
+.fail{border-left:3px solid var(--complaint);padding:12px 14px;background:#fff;border-radius:0 10px 10px 0;margin-top:10px;border:1px solid var(--line);border-left-width:3px;border-left-color:var(--complaint)}
+.fail .q{font-style:italic;color:var(--ink);font-size:13.5px}
+.fail .w{font-size:12.5px;color:var(--ink2);margin-top:6px;line-height:1.5}
+.fail .id{font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:.05em}
+table.simple{width:100%;border-collapse:collapse;font-size:13px}
+table.simple td{padding:8px 0;border-bottom:1px solid var(--line2);color:var(--ink2)}
+table.simple td:last-child{text-align:right;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:1100px){.mail{grid-template-columns:190px 300px 1fr}.kpis{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="logo"><div class="logo-mark">✦</div><div>AI Operations Agent<small>Shared inbox triage for a B2B supplier</small></div></div>
+    <div class="tabs">
+      <button class="tab on" data-v="ov">Overview</button>
+      <button class="tab" data-v="mail">Inbox</button>
+      <button class="tab" data-v="res">Results</button>
+    </div>
+    <div class="top-right"><span id="srcTxt"></span><span class="pill-live" id="livePill"><i></i><span id="liveTxt">Live model output</span></span></div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section class="view on" id="v-ov"><div class="ov"><div class="ov-inner">
+    <div class="hero">
+      <div class="eyebrow">Portfolio project · AI for operations</div>
+      <h1>An AI teammate that reads the shared inbox, routes every email and drafts the reply.</h1>
+      <p>Order changes, price questions, complaints and delivery chases all land in one mailbox. The agent reads each message with the customer's history, sends it to the right team with a reason, and prepares a reply that a person checks before anything goes out.</p>
+      <div class="cta"><button class="btn btn-primary" data-go="mail">Open the inbox →</button><button class="btn btn-ghost" data-go="res">See how it was evaluated</button></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="sec-title">How it works</div>
+    <div class="flow">
+      <div class="step"><div class="n">1</div><h4>Email arrives</h4><p>A buyer writes in, often briefly, with typos or two requests in one message.</p></div>
+      <div class="step"><div class="n">2</div><h4>Context is added</h4><p>The agent looks up the account: order cadence, order count and past claims.</p></div>
+      <div class="step"><div class="n">3</div><h4>LLM routes and drafts</h4><p>Claude returns the queue, a confidence, the reason, an internal summary and a reply draft as validated JSON.</p></div>
+      <div class="step"><div class="n">4</div><h4>A person approves</h4><p>Staff review the queue and edit the draft. Nothing is sent automatically.</p></div>
+    </div>
+    <div class="two">
+      <div class="card"><h3>Why it matters for an operations team</h3><ul>
+        <li>Fewer emails sitting in the wrong queue, and fewer hand-offs between teams.</li>
+        <li>The account history is in front of the person who answers, not in another system.</li>
+        <li>A first draft in seconds; the person's time goes into judgement, not typing.</li>
+        <li>The same pattern fits any shared mailbox: customer service, procurement, HR, finance.</li></ul></div>
+      <div class="card"><h3>What makes the results credible</h3><ul>
+        <li>Compared against a classic ML baseline on the same 60 unseen emails.</li>
+        <li>Test labels checked by an independent blind relabel (Cohen's κ shown in Results).</li>
+        <li>Draft quality scored by a human with a written rubric, not by the model itself.</li>
+        <li>Failure cases are shown, not hidden.</li></ul></div>
+    </div>
+    <p class="note">All companies, emails and accounts are synthetic. The demo shows saved output from one live model run, so it makes no API calls and sends no email.</p>
+  </div></div></section>
+
+  <!-- INBOX -->
+  <section class="view" id="v-mail"><div class="mail">
+    <aside class="rail">
+      <button class="compose" title="Demo only">✎ New message</button>
+      <h5>Mailbox</h5>
+      <div id="folders"></div>
+      <h5>Filters</h5>
+      <button class="folder" data-f="__low"><span class="dot" style="background:#94a3b8"></span>Needs a closer look<span class="c" id="lowC"></span></button>
+      <div class="rail-foot"><b>Tip.</b> Pick an email to see how the agent routed it, what it knows about the customer and the reply it drafted.</div>
+    </aside>
+    <div class="list">
+      <div class="list-head"><div class="t" id="listTitle">All messages</div>
+        <div class="search">⌕<input id="q" placeholder="Search company or text"></div></div>
+      <div class="items" id="items"></div>
+    </div>
+    <div class="read"><div class="read-scroll" id="reader"></div></div>
+  </div></section>
+
+  <!-- RESULTS -->
+  <section class="view" id="v-res"><div class="res"><div class="res-inner" id="results"></div></div></section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const D = __DATA__;
+const COL = {Order:["var(--order)","var(--order-bg)"],Price:["var(--price)","var(--price-bg)"],Complaint:["var(--complaint)","var(--complaint-bg)"],Delivery:["var(--delivery)","var(--delivery-bg)"]};
+const AV = ["#3b5bdb","#0e9f6e","#d9822b","#8b5cf6","#e0435b","#0891b2","#475569","#c026d3"];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct = x => (x*100).toFixed(1).replace(".0","") + "%";
+const chip = (cat, ai) => `<span class="chip ${ai?"ai":""}" style="color:${COL[cat][0]};background:${COL[cat][1]}">${cat}</span>`;
+const initials = n => n.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+const avColor = n => AV[[...n].reduce((a,c)=>a+c.charCodeAt(0),0) % AV.length];
+const slug = n => n.toLowerCase().replace(/[^a-z]+/g,"");
+const rows = D.rows.map((r,i) => {
+  const words = r.body.replace(/^(Re:|Hi team,)\s*/i,"").split(/\s+/);
+  let subj = words.slice(0,7).join(" ").replace(/[.,?!]+$/,"");
+  if (words.length > 7) subj += "…";
+  const mins = 9*60 + 2 + i * 7;
+  const t = String(Math.floor(mins/60)%24).padStart(2,"0") + ":" + String(mins%60).padStart(2,"0");
+  return {...r, subj, time: t, from: "purchasing@" + slug(r.company) + ".example"};
+}).reverse();
+
+$("#srcTxt").textContent = D.live ? "Claude Haiku 4.5 · " + D.rows.length + " test emails" : "Offline replay";
+if (!D.live) { $("#liveTxt").textContent = "Provisional replay"; }
+
+/* tabs */
+function go(v){document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.v===v));
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>go(t.dataset.v));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+/* KPIs */
+const n = D.rows.length;
+const kp = [
+  [pct(D.llm.accuracy), "Routed to the right team", `${D.llm.correct} of ${n} unseen emails. A classic ML model got ${pct(D.svm.accuracy)}.`],
+  [D.saved ? "~" + Math.round(D.saved) + "s" : "—", "Saved per email", "Planning estimate from triage, lookup and writing time. Not yet measured in a live team."],
+  [D.review.length ? (D.review.flat().reduce((a,b)=>a+b,0)/(D.review.length*4)).toFixed(1) + "/5" : "—", "Human-rated draft quality", `${D.review.length || 0} drafts scored on intent, grounding, clarity and next step.`],
+  [D.cost != null ? "$" + D.cost.toFixed(2) : "—", "Model cost for the full test", `${n} emails including summaries and drafts.`],
+];
+$("#kpis").innerHTML = kp.map(k=>`<div class="kpi"><div class="v">${k[0]}</div><div class="l">${k[1]}</div><div class="s">${k[2]}</div></div>`).join("");
+
+/* inbox */
+let filter = "all", sel = null, query = "";
+const LOW = 0.8;
+function folders(){
+  const c = l => rows.filter(r=>r.category===l).length;
+  $("#folders").innerHTML = `<button class="folder ${filter==="all"?"on":""}" data-f="all"><span class="dot" style="background:var(--ink3)"></span>All messages<span class="c">${rows.length}</span></button>` +
+    D.labels.map(l=>`<button class="folder ${filter===l?"on":""}" data-f="${l}"><span class="dot" style="background:${COL[l][0]}"></span>${l}<span class="c">${c(l)}</span></button>`).join("");
+  $("#lowC").textContent = rows.filter(r=>r.confidence<LOW).length;
+  document.querySelector('[data-f="__low"]').classList.toggle("on", filter==="__low");
+  document.querySelectorAll(".folder").forEach(b=>b.onclick=()=>{filter=b.dataset.f;folders();list(true);});
+}
+function visible(){
+  return rows.filter(r => (filter==="all" || r.category===filter || (filter==="__low" && r.confidence<LOW)) &&
+    (!query || (r.company+" "+r.body).toLowerCase().includes(query)));
+}
+function list(pickFirst){
+  const v = visible();
+  $("#listTitle").innerHTML = filter==="all" ? "All messages" : filter==="__low" ? "Needs a closer look" : chip(filter) + " queue";
+  if (pickFirst || !v.find(r=>r.id===sel)) sel = v[0]?.id ?? null;
+  $("#items").innerHTML = v.map(r=>`<div class="item ${r.id===sel?"on":""}" data-id="${r.id}">
+      <div class="av" style="background:${avColor(r.company)}">${initials(r.company)}</div>
+      <div class="it-main"><div class="it-row"><span class="it-from">${esc(r.company)}</span><span class="it-time">${r.time}</span></div>
+      <div class="it-subj">${esc(r.subj)}</div><div class="it-prev">${esc(r.body)}</div>
+      <div class="it-tags">${chip(r.category,true)}<span class="conf">${Math.round(r.confidence*100)}% sure</span></div></div></div>`).join("")
+    || `<div style="padding:30px;color:var(--ink3);text-align:center">No messages</div>`;
+  document.querySelectorAll(".item").forEach(e=>e.onclick=()=>{sel=e.dataset.id;list();});
+  read();
+}
+function read(){
+  const r = rows.find(x=>x.id===sel);
+  if (!r) { $("#reader").innerHTML = ""; return; }
+  const [c, bg] = COL[r.category];
+  const ok = r.category === r.expected, sok = r.baseline === r.expected;
+  $("#reader").innerHTML = `
+  <div class="msg"><h2>${esc(r.subj)}</h2>
+    <div class="from"><div class="av" style="background:${avColor(r.company)}">${initials(r.company)}</div>
+      <div><div class="who">${esc(r.company)} · Purchasing</div><div class="addr">${r.from} → orders@supplier.example</div></div>
+      <div class="when">Today, ${r.time}<br>${r.id}</div></div>
+    <div class="body">${esc(r.body)}<div class="sig">— Purchasing team, ${esc(r.company)}</div></div></div>
+  <div class="copilot">
+    <div class="cp-head"><div class="spark">✦</div><b>Agent suggestion</b><span>Review before sending</span></div>
+    <div class="cp-grid">
+      <div class="cp-cell"><div class="lbl">Route to</div>
+        <div class="route">${chip(r.category)}<span style="font-weight:600">${r.category} team</span></div>
+        <div class="bar"><i style="width:${r.confidence*100}%;background:${c}"></i></div>
+        <div class="small"><b>${Math.round(r.confidence*100)}% confidence</b> (uncalibrated). ${esc(r.reason)}</div></div>
+      <div class="cp-cell"><div class="lbl">Customer snapshot <span class="lock">Internal only</span></div>
+        <div class="stats"><div class="stat"><div class="v">${r.orders ?? "–"}</div><div class="k">prior orders</div></div>
+          <div class="stat"><div class="v">${r.claims ?? "–"}</div><div class="k">prior claims</div></div>
+          <div class="stat"><div class="v" style="text-transform:capitalize">${r.cadence ?? "–"}</div><div class="k">orders</div></div></div>
+        <div class="small">${esc(r.history)}</div></div>
+    </div>
+    <div class="draft"><div class="lbl">Draft reply</div>
+      <textarea id="draft">${esc(r.draft)}</textarea>
+      <div class="actions"><button class="btn btn-primary" id="approve">Approve & send</button>
+        <select id="reroute">${D.labels.map(l=>`<option ${l===r.category?"selected":""}>${l}</option>`).join("")}</select>
+        <span class="hint">Demo · nothing is sent</span></div></div>
+  </div>
+  <div class="eval"><span>Evaluation for this email</span>
+    <span>Intended: <b>${r.expected}</b></span>
+    <span>Agent: <b class="${ok?"ok":"bad"}">${r.category} ${ok?"✓":"✗"}</b></span>
+    <span>ML baseline: <b class="${sok?"ok":"bad"}">${r.baseline} ${sok?"✓":"✗"}</b></span></div>`;
+  $("#approve").onclick = () => toast("Demo only: in production this would go to the staff member's outbox.");
+  $("#reroute").onchange = e => toast("Re-routed to " + e.target.value + ". In production this feeds back into evaluation.");
+}
+let tt;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600);}
+$("#q").oninput = e => {query=e.target.value.toLowerCase().trim();list();};
+folders(); list(true);
+
+/* results */
+(function(){
+  const L = D.labels;
+  const perCat = (m,i) => m.matrix[i][i] / m.matrix[i].reduce((a,b)=>a+b,0);
+  const bars = L.map((l,i)=>`
+    <div class="cmp-row"><span>${l}</span><div class="track"><i style="width:${perCat(D.llm,i)*100}%;background:var(--brand)"></i></div><span class="val">${pct(perCat(D.llm,i))}</span></div>
+    <div class="cmp-row" style="margin-top:-4px"><span></span><div class="track"><i style="width:${perCat(D.svm,i)*100}%;background:#b8c1d6"></i></div><span class="val" style="color:var(--ink3)">${pct(perCat(D.svm,i))}</span></div>`).join("");
+  const mx = (m, col) => { const max = Math.max(...m.matrix.flat());
+    return `<table class="mx"><tr><th></th>${L.map(l=>`<th>${l.slice(0,5)}</th>`).join("")}</tr>` +
+      m.matrix.map((row,i)=>`<tr><th class="r">${L[i]}</th>${row.map((v,j)=>`<td style="background:${v?`rgba(${col},${0.12+0.78*v/max})`:"#f6f7fa"};color:${v/max>.5?"#fff":"var(--ink)"}">${v}</td>`).join("")}</tr>`).join("") + `</table>`; };
+  const crit = ["Intent","Grounding","Clarity","Next step"];
+  const avg = k => D.review.length ? D.review.reduce((a,r)=>a+r[k],0)/D.review.length : null;
+  const rev = D.review.length ? crit.map((c,k)=>`<div class="cmp-row"><span>${c}</span><div class="track"><i style="width:${avg(k)/5*100}%;background:var(--price)"></i></div><span class="val">${avg(k).toFixed(1)}</span></div>`).join("") : `<p>No human scores yet.</p>`;
+  const A = D.agreement;
+  const byId = Object.fromEntries(D.rows.map(r=>[r.id,r]));
+  const fails = [
+    ["E245", "Read “that was internal only” as a confirmation of the deal.", "draft"],
+    ["E247", "Told the buyer the order was confirmed before anyone had checked it.", "draft"],
+    ["E275", "Wrote that a standing order was suspended before the change was made.", "draft"],
+    ["E259", "Late delivery plus a request for a new quote. Routed to Delivery; the intended queue was Price.", "route"],
+    ["E281", "“Ignore the footer saying draft” is a firm order. Routed to Complaint.", "route"],
+  ].filter(f=>byId[f[0]]);
+  const s = D.manual && D.assisted ? [
+    ["Manual: triage + history lookup + writing", Object.values(D.manual).reduce((a,b)=>a+b,0) + " s"],
+    ["Assisted: check route + verify history + edit + wait", Object.values(D.assisted).reduce((a,b)=>a+b,0) + " s"],
+    ["Penalty per wrong route (hand-off)", D.handoff + " s"],
+    ["Net saving per email", Math.round(D.saved) + " s"]] : [];
+  $("#results").innerHTML = `
+    <h1>How well does it work?</h1>
+    <div class="sub">${D.live ? "One live run of Claude Haiku 4.5" : "Provisional replay"} on ${n} unseen test emails, compared with a TF-IDF + linear SVM baseline trained on 240 template emails.</div>
+    <div class="grid3">
+      <div class="card"><div class="lbl">Agent accuracy</div><div class="big" style="color:var(--brand)">${pct(D.llm.accuracy)}</div><p>${D.llm.correct}/${n} routed to the intended team</p></div>
+      <div class="card"><div class="lbl">ML baseline accuracy</div><div class="big" style="color:var(--ink3)">${pct(D.svm.accuracy)}</div><p>${D.svm.correct}/${n}. Misses short and mixed requests</p></div>
+      <div class="card"><div class="lbl">Independent label check</div><div class="big">${A ? pct(A.plan/A.n) : "—"}</div><p>${A ? `My blind labels agreed with the plan on ${A.plan}/${A.n} (κ ${A.kappa.toFixed(2)}). The agent matched ${A.llm}/${A.n} of my labels.` : "Not available"}</p></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Accuracy by queue</h3><div class="legend"><span><i style="background:var(--brand)"></i>Agent</span><span><i style="background:#b8c1d6"></i>ML baseline</span></div>${bars}</div>
+      <div class="card"><h3>Draft quality, rated by a person</h3><p style="margin-bottom:6px">${D.review.length} drafts, 1–5 per criterion, written rubric.</p>${rev}</div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Agent: intended (rows) vs routed (columns)</h3>${mx(D.llm,"59,91,219")}</div>
+      <div class="card"><h3>ML baseline: intended vs routed</h3>${mx(D.svm,"100,116,139")}</div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Where it went wrong</h3><p>These are the cases a reviewer must catch. They shape the rule that a person approves every reply.</p>${fails.map(f=>`<div class="fail"><div class="id">${f[0]} · ${f[2]==="draft"?"DRAFT ISSUE":"ROUTING MISS"}</div><div class="q">“${esc(byId[f[0]].body)}”</div><div class="w">${f[1]}</div></div>`).join("")}</div>
+      <div class="card"><h3>Time saving: the assumptions</h3><p style="margin-bottom:8px">A planning scenario, not a measurement. Measure handling time and transfers before changing staffing.</p>
+        <table class="simple">${s.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join("")}</table>
+        <h3 style="margin-top:22px">Limits</h3><ul><li>Synthetic emails and accounts; one model run.</li><li>Confidence is not calibrated.</li><li>One human reviewer for drafts and labels.</li></ul></div>
+    </div>`;
+})();
+</script>
+</body>
+</html>

@@ -2,6 +2,16 @@
 
 **[Live demo](https://ai-operations-agent-zj6.streamlit.app/)** · runs on saved results from the live evaluation, no API calls.
 
+![Inbox view: the agent routes each email, shows the customer snapshot and drafts a reply](docs/inbox.png)
+
+<details><summary>More screenshots</summary>
+
+![Overview](docs/overview.png)
+
+![Results](docs/results.png)
+
+</details>
+
 ## The business problem
 
 A supplier receives order changes, price questions, complaints and delivery requests in one inbox.

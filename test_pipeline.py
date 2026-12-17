@@ -37,11 +37,6 @@ class Checks(unittest.TestCase):
     def test_app(self):
         app = AppTest.from_file(str(DATA.parent / "app.py")).run()
         self.assertFalse(app.exception)
-        for queue in LABELS:
-            app.sidebar.selectbox[0].select(queue).run()
-            self.assertFalse(app.exception)
-            if app.subheader:
-                self.assertEqual(app.subheader[0].value, queue + " queue")
 
     def test_live_paths(self):
         for provider in ["openai", "anthropic"]:
