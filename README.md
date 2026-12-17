@@ -12,6 +12,12 @@
 
 </details>
 
+## Why I built this
+
+While leading a remote academic support team at Masterschool, I worked with my manager to set quality thresholds from past conversation data: a maximum first-response time and a minimum customer rating. Intercom alerted me when a conversation crossed either one, so I could review it and give the advisor targeted feedback.
+
+The idea behind this project is the same: use simple signals to point limited human attention at the cases that need it most. Here the cases are emails in a shared B2B inbox, and the signals are the model's confidence and risky wording in its drafts.
+
 ## The business problem
 
 A supplier receives order changes, price questions, complaints and delivery requests in one inbox.
@@ -35,38 +41,9 @@ flowchart TD
 
 ## Results and eval
 
-### Reviewed live run
+### Routing
 
-Claude Haiku 4.5 cost about **$0.07** for 60 test emails. Both models were scored against the assigned intent.
-
-| Routing | Correct | Accuracy |
-|---|---:|---:|
-| Claude Haiku 4.5 | 58/60 | 96.7% |
-| Linear SVM | 44/60 | 73.3% |
-
-These figures come from one live run on the 60 test emails. The human scores below rate the drafts from that run.
-
-### Draft quality
-
-I rated 10 live drafts as the only reviewer, using the [review rubric](METHODS.md#human-review).
-
-| Criterion | Mean out of 5 |
-|---|---:|
-| Intent | 4.5 |
-| Grounding | 4.4 |
-| Clarity | 4.9 |
-| Next step | 4.6 |
-| **Overall** | **4.6** |
-
-**E245** treated “that was internal only” as confirmation. **E247** and **E275** described actions as complete before they had happened. Staff should verify approval and check the order record before sending a reply.
-
-### Independent labels
-
-I relabeled all 60 emails without seeing the assignment plan. I agreed with 59 of 60 assignments (98.3%). Cohen's kappa was 0.98. Only E257 differed: I read it as a Complaint, the plan says Delivery. Claude matched 57 of my 60 labels (95.0%).
-
-[Agreement report](reports/label_agreement.md) · [My labels](data/my_labels.csv) · [Comparison script](compare_labels.py)
-
-### Routing details
+Both models were scored against the assigned intent in one live run of Claude Haiku 4.5.
 
 **Live API run with claude-haiku-4-5-20251001.**
 
@@ -83,7 +60,45 @@ Live results cover only the synthetic test set.
 
 Estimated API cost for this run was USD 0.068664.
 
+| Queue | Precision | Recall | F1 | SVM F1 |
+|---|---:|---:|---:|---:|
+| Order | 100.0% | 93.3% | 96.6% | 61.5% |
+| Price | 100.0% | 93.3% | 96.6% | 74.1% |
+| Complaint | 93.8% | 100.0% | 96.8% | 80.0% |
+| Delivery | 93.8% | 100.0% | 96.8% | 75.0% |
+
 ![Assigned intent by predicted queue for each method](reports/routing.png)
+
+### Draft quality
+
+I rated 10 live drafts as the only reviewer, using the [review rubric](METHODS.md#human-review).
+
+| Criterion | Mean out of 5 |
+|---|---:|
+| Intent | 4.5 |
+| Grounding | 4.4 |
+| Clarity | 4.9 |
+| Next step | 4.6 |
+| **Overall** | **4.6** |
+
+**E245** treated “that was internal only” as confirmation. **E247** and **E275** described actions as complete before they had happened. Staff should verify approval and check the order record before sending a reply.
+
+### Blind relabel by the author
+
+I relabeled all 60 emails without seeing the assignment plan. I agreed with 59 of 60 assignments (98.3%). Cohen's kappa was 0.98. Only E257 differed: I read it as a Complaint, the plan says Delivery. Claude matched 57 of my 60 labels (95.0%).
+
+[Agreement report](reports/label_agreement.md) · [My labels](data/my_labels.csv) · [Comparison script](compare_labels.py)
+
+### Review signals (exploratory)
+
+The most useful finding is that routing confidence does not vouch for the draft. E247 and E275 were routed correctly with 95% confidence, yet both drafts told the customer something had been done before anyone had checked. So the demo uses two separate signals to decide what a person looks at first.
+
+| Signal | Result on the 60 test emails |
+|---|---|
+| Routing confidence below 80% | 14 emails (23%), including both routing errors |
+| Draft states an action as done or promises a deadline ([rules](src/risk.py)) | 12 drafts. Of my 10 scored drafts, it flagged E247 and E275 and none of the 7 I rated 5 on grounding. It missed E252, which had a different problem. |
+
+Both are exploratory. I chose the 80% cut-off and wrote the rules after seeing these results, and two routing errors is a very small sample (95% interval for the catch rate: 16–100%). The next step is to freeze both and test them on a new batch of emails labelled before the run.
 
 [Routing errors](reports/errors.md) · [Full results](reports/results.json) · [Human review sheet](reports/human_review.csv)
 
@@ -107,7 +122,7 @@ Subtract assisted time and the average handoff penalty from manual time. This as
 
 ## Limitations and next steps
 
-Assigned intent can be unclear to a reader. “Make that six” lacks its original thread. Confidence is uncalibrated. Test on independently labeled customer threads before automating any routing.
+Assigned intent can be unclear to a reader. “Make that six” lacks its original thread. Confidence is uncalibrated. The review threshold and draft rules were set on the same 60 emails. Next: freeze them, generate a new batch of emails with labels fixed before the run, relabel it blind, and evaluate once. After that, test on independently labeled customer threads before automating any routing.
 
 ### Decisions
 

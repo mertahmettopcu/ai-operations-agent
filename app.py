@@ -6,6 +6,8 @@ from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
 
+from src.risk import flags
+
 ROOT = Path(__file__).parent
 REPORTS = ROOT / "reports"
 DATA = ROOT / "data"
@@ -30,13 +32,14 @@ def payload():
             "id", "account", "company", "body", "category", "confidence", "reason",
             "history", "draft", "expected", "baseline", "style")} | {
             "orders": acct.get("prior_orders"), "claims": acct.get("prior_claims"),
-            "cadence": acct.get("cadence")})
+            "cadence": acct.get("cadence"), "flags": flags(row.get("draft"))})
 
-    review = []
+    review, review_ids = [], []
     for r in read_csv(REPORTS / "human_review.csv"):
         scores = [r.get(k) for k in ("intent_1_5", "grounding_1_5", "clarity_1_5", "next_step_1_5")]
         if all(s not in (None, "") for s in scores):
             review.append([int(float(s)) for s in scores])
+            review_ids.append(r["id"])
 
     mine = {r["id"]: r.get("my_label", "") for r in read_csv(DATA / "my_labels.csv")}
     plan = {r["id"]: r["label"] for r in read_csv(DATA / "plan.csv")}
@@ -61,7 +64,7 @@ def payload():
         "saved": m.get("saved"), "manual": m.get("manual"), "assisted": m.get("assisted"),
         "handoff": m.get("handoff"), "cost": run.get("estimated_usd"),
         "emails": run.get("emails"), "accounts": run.get("accounts"),
-        "review": review, "agreement": labels,
+        "review": review, "review_ids": review_ids, "agreement": labels,
     }
 
 
