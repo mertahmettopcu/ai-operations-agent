@@ -151,6 +151,28 @@ table.prf td{padding:8px 0;border-bottom:1px solid var(--line2);text-align:right
 .callout{background:linear-gradient(90deg,#f3f5ff,#fbfaff);border:1px solid #dfe4fb;border-radius:14px;padding:18px 20px;margin-bottom:16px}
 .callout b{color:var(--ink)}
 .callout p{color:var(--ink2);font-size:13.5px;line-height:1.6}
+.mgr-h{display:flex;align-items:baseline;gap:12px;margin:26px 0 12px}
+.mgr-h h2{font-size:18px;letter-spacing:-.01em}
+.mgr-h span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px}
+.tag-data{background:#e3f7ef;color:#0b7a55}.tag-hist{background:#eef2ff;color:#3b5bdb}.tag-scen{background:#fff1d6;color:#9a5b0b}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.kv .card .v{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.kv .card .k{font-weight:600;margin-top:2px}
+.kv .card .d{font-size:12px;color:var(--ink3);margin-top:4px;line-height:1.45}
+.slider{width:100%;accent-color:var(--brand);margin:8px 0 4px}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--ink3)}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.inputs label{font-size:12.5px;color:var(--ink2);display:flex;flex-direction:column;gap:5px}
+.inputs input{padding:9px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;color:var(--ink);font-variant-numeric:tabular-nums}
+.inputs input:focus{outline:none;border-color:#b9c5f5;box-shadow:0 0 0 3px rgba(59,91,219,.1)}
+details.adv{margin-top:14px}
+details.adv summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--brand);margin-bottom:12px}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.out>div{background:#fafbfd;border:1px solid var(--line);border-radius:12px;padding:14px}
+.out .v{font-size:22px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.out .k{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.out>.hl{background:linear-gradient(135deg,#eef2ff,#f6f3ff);border-color:#dfe4fb}
+.stack{display:flex;height:14px;border-radius:99px;overflow:hidden;margin:10px 0 8px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--nav);color:#fff;padding:11px 18px;border-radius:10px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.2)}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
@@ -191,6 +213,7 @@ table.simple td:last-child{text-align:right;font-weight:600;color:var(--ink);fon
       <button class="tab on" data-v="ov">Overview</button>
       <button class="tab" data-v="mail">Inbox</button>
       <button class="tab" data-v="res">Results</button>
+      <button class="tab" data-v="mgr">Manager view</button>
     </div>
     <div class="top-right"><span id="srcTxt"></span><span class="pill-eval"><i></i><span id="liveTxt">Evaluated with Claude Haiku 4.5</span></span><a class="gh" href="https://github.com/mertahmettopcu/ai-operations-agent" target="_blank" rel="noopener">GitHub ↗</a></div>
   </div>
@@ -244,6 +267,9 @@ table.simple td:last-child{text-align:right;font-weight:600;color:var(--ink);fon
     </div>
     <div class="read"><div class="read-scroll" id="reader"></div></div>
   </div></section>
+
+  <!-- MANAGER -->
+  <section class="view" id="v-mgr"><div class="res"><div class="res-inner" id="mgr"></div></div></section>
 
   <!-- RESULTS -->
   <section class="view" id="v-res"><div class="res"><div class="res-inner" id="results"></div></div></section>
@@ -451,6 +477,96 @@ folders(); list(true);
         <h3 style="margin-top:22px">Limits</h3><ul><li>Synthetic emails and accounts; one model run.</li><li>Confidence is not calibrated.</li><li>One human reviewer for drafts and labels.</li><li>Review thresholds and rules were set on the same 60 emails.</li></ul>
         <h3 style="margin-top:22px">Next step</h3><p>Freeze the threshold and rules, then test on a new batch of emails labelled before the run.</p></div>
     </div>`;
+})();
+/* manager view */
+(function(){
+  const L = D.labels, n = D.rows.length;
+  const cnt = l => D.rows.filter(r=>r.category===l).length;
+  const lowSet = t => D.rows.filter(r=>r.confidence < t);
+  const flagged = D.rows.filter(r=>r.flags.length);
+  const errs = D.rows.filter(r=>r.category!==r.expected);
+  const extra = D.rows.filter(r=>r.confidence<0.8 || r.flags.length);
+  const apiPer = D.cost != null ? D.cost / n : 0.0012;
+  const manualS = D.manual ? Object.values(D.manual).reduce((a,b)=>a+b,0) : 180;
+  const assistS = D.assisted ? Object.values(D.assisted).reduce((a,b)=>a+b,0) : 85;
+  const money = x => "$" + Math.round(x).toLocaleString("en-US");
+  $("#mgr").innerHTML = `
+    <h1>Manager view</h1>
+    <div class="sub">How a team lead would run this inbox: where the work is, what needs a person first, and what the assistant is worth under your own assumptions.</div>
+
+    <div class="mgr-h"><h2>Workload and risk</h2><span class="tag-data">From the test run</span></div>
+    <div class="kv">
+      <div class="card"><div class="v">${n}</div><div class="k">Emails in the inbox</div><div class="d">Synthetic test set, one day's worth for a small team.</div></div>
+      <div class="card"><div class="v">${extra.length}</div><div class="k">Need a closer look</div><div class="d">Low routing confidence or a draft that commits to something (${Math.round(extra.length/n*100)}% of the inbox).</div></div>
+      <div class="card"><div class="v">${flagged.length}</div><div class="k">Drafts to verify</div><div class="d">State an action as done or promise a deadline.</div></div>
+      <div class="card"><div class="v">${errs.length}</div><div class="k">Routing errors</div><div class="d">${errs.map(e=>e.id).join(", ")}. Both sat in the low-confidence group.</div></div>
+    </div>
+    <div class="card"><h3>Queue load</h3>
+      <div class="stack">${L.map(l=>`<i style="width:${cnt(l)/n*100}%;background:${COL[l][0]}"></i>`).join("")}</div>
+      <div class="legend">${L.map(l=>`<span><i style="background:${COL[l][0]}"></i>${l} · ${cnt(l)}</span>`).join("")}</div>
+      <p class="note" style="margin-top:8px">Staff each queue to its share of volume, and give the review queue to the most experienced person: it holds the hard cases.</p></div>
+
+    <div class="mgr-h"><h2>Explore review thresholds</h2><span class="tag-hist">Historical, 60 emails</span></div>
+    <div class="grid2">
+      <div class="card"><h3>Send emails below this confidence to review first</h3>
+        <input type="range" class="slider" id="th" min="0.70" max="0.96" step="0.01" value="0.80">
+        <div class="ticks"><span>70%</span><span>80%</span><span>90%</span><span>96%</span></div>
+        <div class="out" style="margin-top:16px">
+          <div><div class="v" id="thV"></div><div class="k">Threshold</div></div>
+          <div><div class="v" id="thN"></div><div class="k">Emails sent to review first</div></div>
+          <div class="hl"><div class="v" id="thC"></div><div class="k">Routing errors in that group</div></div>
+          <div><div class="v" id="thM"></div><div class="k">Routing errors missed</div></div>
+        </div></div>
+      <div class="card"><h3>How to read this</h3>
+        <p>Raising the threshold sends more emails to the review queue. In this run, every routing error had confidence of 75% or lower, so any threshold above that catches both, and the cost is extra review work.</p>
+        <p class="note">This uses the same 60 emails reviewed during development. It shows a historical trade-off and does not estimate future performance. Draft risks are not covered here: E247 and E275 had 95% confidence, which is why the draft check runs separately.</p></div>
+    </div>
+
+    <div class="mgr-h"><h2>Business case calculator</h2><span class="tag-scen">Scenario, your assumptions</span></div>
+    <div class="grid2">
+      <div class="card"><h3>Assumptions</h3>
+        <div class="inputs">
+          <label>Emails per day<input type="number" id="bVol" value="200" min="0"></label>
+          <label>Working days per month<input type="number" id="bDays" value="21" min="0"></label>
+          <label>Manual handling, seconds per email<input type="number" id="bMan" value="${manualS}" min="0"></label>
+          <label>Assisted handling, seconds per email<input type="number" id="bAss" value="${assistS}" min="0"></label>
+          <label>Loaded staff cost per hour ($)<input type="number" id="bCost" value="30" min="0"></label>
+          <label>Share of released time put to use (%)<input type="number" id="bUse" value="50" min="0" max="100"></label>
+        </div>
+        <details class="adv"><summary>Advanced assumptions</summary>
+          <div class="inputs">
+            <label>Share needing a closer look (%)<input type="number" id="bRev" value="${Math.round(extra.length/n*100)}" min="0" max="100"></label>
+            <label>Extra seconds per closer look<input type="number" id="bRevS" value="60" min="0"></label>
+            <label>Wrong-route rate (%)<input type="number" id="bErr" value="${(errs.length/n*100).toFixed(1)}" min="0" max="100" step="0.1"></label>
+            <label>Extra seconds per wrong route<input type="number" id="bErrS" value="${D.handoff ?? 60}" min="0"></label>
+            <label>Model cost per email ($)<input type="number" id="bApi" value="${apiPer.toFixed(4)}" min="0" step="0.0001"></label>
+            <label>Paid hours per person per month<input type="number" id="bFte" value="160" min="1"></label>
+          </div></details></div>
+      <div class="card"><h3>Monthly result</h3>
+        <div class="out">
+          <div><div class="v" id="oH"></div><div class="k">Hours released</div></div>
+          <div><div class="v" id="oF"></div><div class="k">Capacity equivalent (people)</div></div>
+          <div><div class="v" id="oP"></div><div class="k">Potential value of released time</div></div>
+          <div><div class="v" id="oA"></div><div class="k">Model cost</div></div>
+          <div class="hl" style="grid-column:1/3"><div class="v" id="oN"></div><div class="k">Realizable net value: time actually put to use, minus model cost</div></div>
+        </div>
+        <p class="note">Released hours are not automatic savings. They become value only if the team uses them: more volume without hiring, less overtime, or time for harder cases. Hosting, integration and maintenance costs are not included. Measure real handling times before making staffing decisions.</p></div>
+    </div>`;
+  const th = () => { const t = +$("#th").value, g = lowSet(t), c = g.filter(r=>r.category!==r.expected).length;
+    $("#thV").textContent = Math.round(t*100) + "%"; $("#thN").textContent = g.length + " (" + Math.round(g.length/n*100) + "%)";
+    $("#thC").textContent = c + " of " + errs.length; $("#thM").textContent = errs.length - c; };
+  const v = id => Math.max(0, +$("#"+id).value || 0);
+  const calc = () => {
+    const emails = v("bVol") * v("bDays");
+    const perEmail = v("bMan") - v("bAss") - v("bRev")/100*v("bRevS") - v("bErr")/100*v("bErrS");
+    const hours = emails * perEmail / 3600, api = emails * v("bApi");
+    const pot = hours * v("bCost"), net = pot * v("bUse")/100 - api;
+    $("#oH").textContent = Math.round(hours).toLocaleString("en-US");
+    $("#oF").textContent = (hours / Math.max(1, v("bFte"))).toFixed(1);
+    $("#oP").textContent = money(pot); $("#oA").textContent = money(api);
+    $("#oN").textContent = money(net); };
+  $("#th").oninput = th; document.querySelectorAll("#mgr input[type=number]").forEach(i=>i.oninput=calc);
+  th(); calc();
 })();
 </script>
 </body>

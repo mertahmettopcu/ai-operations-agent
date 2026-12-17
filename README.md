@@ -10,6 +10,8 @@
 
 ![Results](docs/results.png)
 
+![Manager view](docs/manager.png)
+
 </details>
 
 ## Why I built this
@@ -117,6 +119,8 @@ The reviewed live run implies **93 seconds saved per email** under the assumptio
 | Manual triage, history lookup and writing | 30 + 60 + 90 |
 | Check routing, verify history, edit and wait | 15 + 20 + 45 + 5 |
 | Extra handoff per wrong route | 60 |
+
+The demo's **Manager view** turns this into a calculator: enter your own volume, handling times, staff cost and the share of released time a team can actually use. It separates released hours from realizable value and subtracts model cost.
 
 Subtract assisted time and the average handoff penalty from manual time. This assumes perfect manual routing. Measure actual handling time, reopens and transfers before changing staffing.
 
