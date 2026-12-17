@@ -1,0 +1,93 @@
+import csv
+import io
+import json
+import os
+import random
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+from shutil import copytree
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+from streamlit.testing.v1 import AppTest
+
+from run import main
+from src.agent import Agent, validate
+from src.router import DATA, LABELS, read
+
+
+class Checks(unittest.TestCase):
+    def test_plan(self):
+        targets = LABELS * 15
+        random.Random(87).shuffle(targets)
+        plan = read("plan")
+        self.assertEqual(list(plan), [f"E{i}" for i in range(241, 301)])
+        self.assertEqual([v["label"] for v in plan.values()], targets)
+        self.assertFalse(plan.keys() & read("train").keys())
+
+    def test_validation(self):
+        a = Agent()
+        with self.assertRaises(ValueError):
+            a.process({"id": "E241", "body": "edited"}, {})
+        for bad in [True, 2, -1, "high"]:
+            with self.assertRaises(ValueError):
+                validate(dict(a.cache["E241"]["output"], confidence=bad))
+
+    def test_app(self):
+        app = AppTest.from_file(str(DATA.parent / "app.py")).run()
+        self.assertFalse(app.exception)
+        for queue in LABELS:
+            app.sidebar.selectbox[0].select(queue).run()
+            self.assertFalse(app.exception)
+            if app.subheader:
+                self.assertEqual(app.subheader[0].value, queue + " queue")
+
+    def test_live_paths(self):
+        for provider in ["openai", "anthropic"]:
+            with self.subTest(provider=provider), TemporaryDirectory() as folder:
+                root = Path(folder)
+                copytree(DATA.parent / "src", root / "src")
+                env = {"LLM_PROVIDER": provider, provider.upper()+"_API_KEY": "mock"}
+                with patch.dict(os.environ, env), patch("src.evaluation.ROOT", root), \
+                     patch("src.agent.urlopen", side_effect=self.mock_api) as mock, \
+                     redirect_stdout(io.StringIO()) as output:
+                    main()
+                    sheet = root / "reports/human_review.csv"
+                    with sheet.open(encoding="utf-8-sig") as f:
+                        reviews = list(csv.reader(f))[1:]
+                    self.assertEqual(len(reviews), 10)
+                    self.assertTrue(all(x[-5:] == [""] * 5 for x in reviews))
+                    sheet.write_text("completed review")
+                    main(True)
+                    self.assertEqual(mock.call_count, 60)
+                    result = json.loads((root / "reports/results.json").read_text())
+                    self.assertEqual(result["metrics"]["category"]["correct"], 15)
+                    self.assertEqual(result["metrics"]["saved"], 50)
+                    self.assertAlmostEqual(result["estimated_usd"],
+                                           .0099 if provider == "openai" else .012)
+                    self.assertIn("Estimated API cost", output.getvalue())
+                    self.assertIn("25.0%", (root / "README.md").read_text())
+                    self.assertEqual(sheet.read_text(), "completed review")
+                    self.assertTrue(list(sheet.parent.glob("review_new_*.csv")))
+                    self.assertIn("E257", (root / "README.md").read_text(encoding="utf8"))
+                    mock.side_effect = ValueError("provider failure")
+                    with self.assertRaises(ValueError):
+                        main(True)
+                    self.assertEqual(json.loads((root / "reports/results.json").read_text()), result)
+
+    def mock_api(self, req, timeout):
+        payload = json.loads(req.data)
+        msg = json.loads(payload["messages"][-1]["content"])
+        self.assertEqual(set(msg), {"email", "account"})
+        self.assertEqual(set(msg["account"]), {"account", "company", "prior_orders",
+                                               "prior_claims", "cadence"})
+        text = json.dumps(dict(category="Order", confidence=.6, reason="Mock",
+                               draft="Test reply", history="Test history"))
+        if "openai.com" in req.full_url:
+            response = dict(choices=[dict(message=dict(content=text))],
+                            usage=dict(prompt_tokens=100, completion_tokens=20))
+        else:
+            response = dict(content=[dict(type="text", text=text)],
+                            usage=dict(input_tokens=100, output_tokens=20))
+        return io.BytesIO(json.dumps(response).encode())

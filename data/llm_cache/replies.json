@@ -1,0 +1,3002 @@
+{
+  "E001": {
+    "hash": "6256393c0ad44595925858a8a57ed08fad45c6a9c1d9627d6f270af4d8ad934c",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Northbank Supply orders weekly. Prior orders: 5. Prior claims: 0.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 53565."
+    }
+  },
+  "E002": {
+    "hash": "baf76e45a150c10a1369cc080a13e59b34b473e6190d53e15ecec5b5f2f6860f",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Cedar Foods orders quarterly. Prior orders: 25. Prior claims: 4.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 23536."
+    }
+  },
+  "E003": {
+    "hash": "358e3acfa34a8258e472d7d9f1bb550c71f651979b034aee5b22ce8885aa9e5b",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Shore Foods orders quarterly. Prior orders: 68. Prior claims: 1.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 59135."
+    }
+  },
+  "E004": {
+    "hash": "1e20ab009834e1e7f0b4460c188026b90885ab7900e22b2d1fd3ac2ada66b9ab",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Maple Print orders weekly. Prior orders: 25. Prior claims: 5.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 63348."
+    }
+  },
+  "E005": {
+    "hash": "046868ab7f3484a1c6e670b4528a95d47622443f46023eb7bae1d8027fb95c03",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Moss Supply orders monthly. Prior orders: 20. Prior claims: 4.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 55430."
+    }
+  },
+  "E006": {
+    "hash": "beb01c2183f427204b40f26be8942948ba1a255500a2d45c64091d8bd6a98ab1",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Grove Supply orders quarterly. Prior orders: 48. Prior claims: 3.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 42226."
+    }
+  },
+  "E007": {
+    "hash": "176e60d589a16684005d5e2db7d41f152e8ebca8b42b526eca9bca0a9a738bbf",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Ember Supply orders monthly. Prior orders: 63. Prior claims: 1.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 63407."
+    }
+  },
+  "E008": {
+    "hash": "972241b544dab2c587642b1e2f351c320e029a1b4c28e482b5555b5abe1744c2",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Ember Supply orders monthly. Prior orders: 63. Prior claims: 1.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 43813."
+    }
+  },
+  "E009": {
+    "hash": "e1d4e73a4352dbfdcd16e15c6eb3498dee9bac529df936758ca69eee3e4e3804",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Cedar Foods orders quarterly. Prior orders: 25. Prior claims: 4.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 32364."
+    }
+  },
+  "E010": {
+    "hash": "0475f7f84e13a225ece4543af3dd4f40815797e9986489d2481fe863edf5c958",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Ember Supply orders monthly. Prior orders: 63. Prior claims: 1.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 29817."
+    }
+  },
+  "E011": {
+    "hash": "7d910f660ca2b67078efa5a1eb18e848543e997758021c4a6f9cd330dfcc7e1e",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Willow Logistics orders monthly. Prior orders: 55. Prior claims: 5.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 95229."
+    }
+  },
+  "E012": {
+    "hash": "f1d0c375d148b80ddaa4fe8c44432857c88317ab05d7e1cbbc9aa86646b84a50",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Northbank Supply orders weekly. Prior orders: 5. Prior claims: 0.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 30164."
+    }
+  },
+  "E013": {
+    "hash": "9a05a8f1c058721ce17795f21bdad359e4f04d8148205da1bffdd5a703c8bd21",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Anchor Print orders monthly. Prior orders: 17. Prior claims: 0.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 86171."
+    }
+  },
+  "E014": {
+    "hash": "79702d671b3589d66f519c702f036f8bf746fc037b3f0294c4d8d8ecb5ddf4d5",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Ridge Print orders weekly. Prior orders: 62. Prior claims: 1.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 28259."
+    }
+  },
+  "E015": {
+    "hash": "2bbbcd9a0ca51b9aec7731987d066f8c5df8028a3b50804fdd5aa77e3b00869d",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Granite Retail orders monthly. Prior orders: 42. Prior claims: 3.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 13080."
+    }
+  },
+  "E016": {
+    "hash": "39cc61c73dae1a74a63004b6df8339f2975126f4a8b709ef23d137a5c123c132",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Larch Print orders weekly. Prior orders: 49. Prior claims: 0.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 86590."
+    }
+  },
+  "E017": {
+    "hash": "359344f33798ecf5a9667d49b13a0a25803b727801d9d304e48315eb59c237cb",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Ash Foods orders weekly. Prior orders: 56. Prior claims: 0.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 28155."
+    }
+  },
+  "E018": {
+    "hash": "1c24ed7c91759dbd4882f97e9f09eb2faadd0b2ab4c38c75629f14796af2b91d",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Willow Logistics orders monthly. Prior orders: 55. Prior claims: 5.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 22312."
+    }
+  },
+  "E019": {
+    "hash": "465275e26f49aeb2e0bf6113c9c4c33fc9fcdca456c503f1361333daa1cc2398",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Westport Logistics orders monthly. Prior orders: 2. Prior claims: 0.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 28458."
+    }
+  },
+  "E020": {
+    "hash": "6da5d3a4e6ad0410905a57bb7e55c948f7f12768d5d3155eb86636c0bdaaad22",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Grove Supply orders quarterly. Prior orders: 48. Prior claims: 3.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 26584."
+    }
+  },
+  "E021": {
+    "hash": "0286aa311d7a6ebf12d462b418452e7664480ee9a406520252a8905c19b85c0a",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Northbank Supply orders weekly. Prior orders: 5. Prior claims: 0.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 74732."
+    }
+  },
+  "E022": {
+    "hash": "42f7feb4a83cef6ababb3156e8e1e7f9205d855e1ec8d29e78f68cce68231df0",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Clay Retail orders monthly. Prior orders: 54. Prior claims: 4.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 34109."
+    }
+  },
+  "E023": {
+    "hash": "5f4f18560cd1ef9713b838e459cfb2acda4133b630abd7afb4752596e6ecdad8",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Willow Logistics orders monthly. Prior orders: 55. Prior claims: 5.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 89154."
+    }
+  },
+  "E024": {
+    "hash": "0f3fef0a1176558ae8c6d979fdab90e4dfa69758e933e14dce71e3de5e771da5",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Granite Retail orders monthly. Prior orders: 42. Prior claims: 3.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 18321."
+    }
+  },
+  "E025": {
+    "hash": "11ef16a5333bb1b470c0443fee1c52e42b0550f64ad739b281138e8ca620e81f",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Maple Print orders weekly. Prior orders: 25. Prior claims: 5.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 43148."
+    }
+  },
+  "E026": {
+    "hash": "446471ec861839a726cc249cff6993be3c21ad2f6bb9aa55f4c8767b0e5b5db5",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Anchor Print orders monthly. Prior orders: 17. Prior claims: 0.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 60970."
+    }
+  },
+  "E027": {
+    "hash": "d58840e7acc51d80be7ebf7f2e8922a369706ddcab3d625694a8d98c6fcb3953",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Granite Retail orders monthly. Prior orders: 42. Prior claims: 3.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 75945."
+    }
+  },
+  "E028": {
+    "hash": "e617e20ad0729d6d8e56e3ad7fd2b2579f5bd12db94ccf1d1275f13bdf9267ff",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Moss Supply orders monthly. Prior orders: 20. Prior claims: 4.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 76612."
+    }
+  },
+  "E029": {
+    "hash": "cdd09c5d081e1c1030352248143ed9f3ee403c95fe463a8ad8b75f90a8579502",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Cedar Foods orders quarterly. Prior orders: 25. Prior claims: 4.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 91884."
+    }
+  },
+  "E030": {
+    "hash": "26ea5de73302181352b26c079427bce3b38c9df621d4d06aa39844662ac921d9",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Cedar Foods orders quarterly. Prior orders: 25. Prior claims: 4.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 36387."
+    }
+  },
+  "E031": {
+    "hash": "6a97c2b3b8d8292efed7ff03412fd4deba9132072632c6be75a385c3e8eef66a",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Pine Retail orders weekly. Prior orders: 2. Prior claims: 3.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 24104."
+    }
+  },
+  "E032": {
+    "hash": "89c417ec005793b580de92034aa9a7f510ed084de5629a69a4a125ab343026d4",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Shore Foods orders quarterly. Prior orders: 68. Prior claims: 1.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 76197."
+    }
+  },
+  "E033": {
+    "hash": "dd121d34dea109a5fbde88991250df496dc247f6fbaefb0dbc7cebf892ab85c6",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Ridge Print orders weekly. Prior orders: 62. Prior claims: 1.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 71719."
+    }
+  },
+  "E034": {
+    "hash": "51b985f07cb7421cced6ae9d242efd5b1bf2be09586f86f9ff50d9b5a0a8824f",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Shore Foods orders quarterly. Prior orders: 68. Prior claims: 1.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 13270."
+    }
+  },
+  "E035": {
+    "hash": "a3e1edd0ff6fe4623f600ee9c80a6d1842b52e983c0836f438413ddc229c561b",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Flint Foods orders quarterly. Prior orders: 42. Prior claims: 4.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 42382."
+    }
+  },
+  "E036": {
+    "hash": "75dabb64bc0909cd43afd67d19a1c3eb98e67b659e60ee4cd6f70ac75ee920f0",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Finch Print orders monthly. Prior orders: 44. Prior claims: 4.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 65973."
+    }
+  },
+  "E037": {
+    "hash": "aab1c8ac88d6213c1d67867b4e970af3db4e8c14ccbbd847b1692633d37252f2",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Finch Print orders monthly. Prior orders: 44. Prior claims: 4.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 52925."
+    }
+  },
+  "E038": {
+    "hash": "ab34131f49574d0ece59f11c0aefbeb267f6f2838af3324be91c6f19b4b5b66e",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Ivory Logistics orders weekly. Prior orders: 31. Prior claims: 5.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 14906."
+    }
+  },
+  "E039": {
+    "hash": "b354acf36ec2c7be6a2f6fdac33d853044e21cc2a0308e5fc635fc414ce40b95",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Dune Foods orders quarterly. Prior orders: 11. Prior claims: 0.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 89244."
+    }
+  },
+  "E040": {
+    "hash": "4a19775179027bb42d2ccf646b8c1c1082dfa09be4c4bca82a66bf9b1a869ed1",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Rowan Retail orders weekly. Prior orders: 73. Prior claims: 3.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 42152."
+    }
+  },
+  "E041": {
+    "hash": "b48e8bd6c05bdab31252fe42032e75459b0cf0b3c905cc3998057b874be3f0c7",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Moss Supply orders monthly. Prior orders: 20. Prior claims: 4.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 90571."
+    }
+  },
+  "E042": {
+    "hash": "5a20777b5971f20034fb7bd239ca8134301a3b2d87a146f9a0485eef0c03dc1c",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Clay Retail orders monthly. Prior orders: 54. Prior claims: 4.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 31216."
+    }
+  },
+  "E043": {
+    "hash": "492eb2cfbbce648cd6f433b1f6ba8ef306d6aebfd8dc6a7176c2ea9369eb74b8",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Grove Supply orders quarterly. Prior orders: 48. Prior claims: 3.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 29060."
+    }
+  },
+  "E044": {
+    "hash": "b32abb978b7257174a6f0642cc872042afa69eeba06bc57c303e35b102abc886",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Northbank Supply orders weekly. Prior orders: 5. Prior claims: 0.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 78468."
+    }
+  },
+  "E045": {
+    "hash": "b7287c373603a5b284b56325621faf736128e5fd5809a9dc4f8dcb9133bac90f",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Flint Foods orders quarterly. Prior orders: 42. Prior claims: 4.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 24184."
+    }
+  },
+  "E046": {
+    "hash": "6ebafacedd2e5849e016c35afd03fa276a66387756221263b19fcc5ae3872d7c",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Birch Retail orders weekly. Prior orders: 64. Prior claims: 1.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 98954."
+    }
+  },
+  "E047": {
+    "hash": "bbdbb5c7086fe22514caabb468b84c325e705b37a45d21abf2cd791b781e257b",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Willow Logistics orders monthly. Prior orders: 55. Prior claims: 5.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 44192."
+    }
+  },
+  "E048": {
+    "hash": "e211fe685366a618e447d1af2fe9b4fb3d8897fd322048a5cebb26d760333bb1",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Finch Print orders monthly. Prior orders: 44. Prior claims: 4.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 30107."
+    }
+  },
+  "E049": {
+    "hash": "2c59e29a93795019937c77a4c39d2dd21b5ea13dfa5f7d436c477edc07fd35df",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Ridge Print orders weekly. Prior orders: 62. Prior claims: 1.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 59675."
+    }
+  },
+  "E050": {
+    "hash": "05adf4ab902fc6d87ea66b1edf35e86f4a94b29d553d2a60ad76de454f785dee",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Northbank Supply orders weekly. Prior orders: 5. Prior claims: 0.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 67262."
+    }
+  },
+  "E051": {
+    "hash": "9a316a3b6cff3e7142b3b0efaf90f7918452d6ccfc7fcb1a047a9f019c30e99a",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Shore Foods orders quarterly. Prior orders: 68. Prior claims: 1.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 97764."
+    }
+  },
+  "E052": {
+    "hash": "174416be0dbe6b5b400c63d22cc4e81ef979458eab4413249624ea71534e1e55",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Clay Retail orders monthly. Prior orders: 54. Prior claims: 4.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 22970."
+    }
+  },
+  "E053": {
+    "hash": "f48af50909785a079f504d60907fb68f6d966fb7f77b5f01129886eb74cc5b5f",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Willow Logistics orders monthly. Prior orders: 55. Prior claims: 5.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 92504."
+    }
+  },
+  "E054": {
+    "hash": "6d4224f3773cab71423deb8ff6975654ea45b20f5e712315e9e038a144bedf79",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Flint Foods orders quarterly. Prior orders: 42. Prior claims: 4.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 62186."
+    }
+  },
+  "E055": {
+    "hash": "930db90b1cebe6fb70658e75b5691d20b9ddb849490369cfbf0a5caf95b37219",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Westport Logistics orders monthly. Prior orders: 2. Prior claims: 0.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 10996."
+    }
+  },
+  "E056": {
+    "hash": "8fd373ec97e558b68a09f06f8c7de938663bdc09b6d42bbe5f072a53850fa382",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Willow Logistics orders monthly. Prior orders: 55. Prior claims: 5.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 69520."
+    }
+  },
+  "E057": {
+    "hash": "81888f5ef64f185b99fd052f6db0b23fba9da0cf3f3546287078ac47cffc1a42",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Moss Supply orders monthly. Prior orders: 20. Prior claims: 4.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 27688."
+    }
+  },
+  "E058": {
+    "hash": "ca793cf7fd430330907b3b777c5be4c0abc1e4f09e552ff2f76846f985d1e22f",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Ridge Print orders weekly. Prior orders: 62. Prior claims: 1.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 34585."
+    }
+  },
+  "E059": {
+    "hash": "34fb5396f600a6cb895c0d0ba234c04126da8aa85b573ef113b5a7c2273573d3",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Willow Logistics orders monthly. Prior orders: 55. Prior claims: 5.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 39506."
+    }
+  },
+  "E060": {
+    "hash": "5afd3192cd789b8ade95358d08c5bd6cfd623ae2bd62746c9e3e55f7892a90aa",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "The buyer requests a purchase or a change to it.",
+      "history": "Maple Print orders weekly. Prior orders: 25. Prior claims: 5.",
+      "draft": "I\u2019ll check the order details before confirming any changes. I\u2019ll use your reference 20543."
+    }
+  },
+  "E061": {
+    "hash": "a61409460c570eaa4d1b00762869bc6a28f3b2faf39c2be8e0061d7fd28adcb2",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Rowan Retail orders weekly. Prior orders: 73. Prior claims: 3.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 29936."
+    }
+  },
+  "E062": {
+    "hash": "a9d911ab304f5c8ffe53bfd4f017f89dd2d3d7976a2a3fa864be4d76ecdd38d8",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Ash Foods orders weekly. Prior orders: 56. Prior claims: 0.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 71749."
+    }
+  },
+  "E063": {
+    "hash": "6ae5c5d027bc001d0d4ce9c540931926685790c2b6ca76dee4abfc7b62455fcd",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Anchor Print orders monthly. Prior orders: 17. Prior claims: 0.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 56284."
+    }
+  },
+  "E064": {
+    "hash": "ee39c9c314f7bf1f0711a63337d9cb520678b2e4b8d1dffd2d7de827533be9ad",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Ivory Logistics orders weekly. Prior orders: 31. Prior claims: 5.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 19308."
+    }
+  },
+  "E065": {
+    "hash": "25b6b6807bcdf1c8de10530de525644fa022b52295ce01eb8d7282a327ee5d19",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Birch Retail orders weekly. Prior orders: 64. Prior claims: 1.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 98868."
+    }
+  },
+  "E066": {
+    "hash": "8e46b48bd13e33a8150271a44002f6c972d77b2c6b892e56615c89b0c9c54a66",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Ember Supply orders monthly. Prior orders: 63. Prior claims: 1.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 17701."
+    }
+  },
+  "E067": {
+    "hash": "eb935ad58f3f18b982eb235b9cf123ca4d88266e654da6e7ca942916cd6c444b",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Ivory Logistics orders weekly. Prior orders: 31. Prior claims: 5.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 46077."
+    }
+  },
+  "E068": {
+    "hash": "23b8b263314ca4b17ee27eb1bf652aba7bd6820a00f0118bee06e3bc95cd276d",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Grove Supply orders quarterly. Prior orders: 48. Prior claims: 3.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 40497."
+    }
+  },
+  "E069": {
+    "hash": "4fad23909aa5893aff11d22a5f97d1b574480dfa6ed47659ae09d6ee18fdccfc",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Maple Print orders weekly. Prior orders: 25. Prior claims: 5.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 36079."
+    }
+  },
+  "E070": {
+    "hash": "9b85bb1891998b73adb537a21f0839cb3c94b3cfd262a89bc5d9aa1213c0e10f",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Finch Print orders monthly. Prior orders: 44. Prior claims: 4.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 20264."
+    }
+  },
+  "E071": {
+    "hash": "a64fc7be8a8584e2ce096d9a0d03f97f68be5136483681f645f45e24645ffba4",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Willow Logistics orders monthly. Prior orders: 55. Prior claims: 5.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 56173."
+    }
+  },
+  "E072": {
+    "hash": "9ced2f4d0f25308498a1f30833544367cea0458e03a8be2ec407e20fba1f674e",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Ivory Logistics orders weekly. Prior orders: 31. Prior claims: 5.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 74724."
+    }
+  },
+  "E073": {
+    "hash": "2aae078b3c17e7b9e5fcf3b3d474a1700451391d89e14d67e5c64ac10fdad6b3",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Clay Retail orders monthly. Prior orders: 54. Prior claims: 4.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 46643."
+    }
+  },
+  "E074": {
+    "hash": "e92c55368210fc063393b33b9c82d00a9bf14097634b0e7a8abff0722ffc3fb4",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Clay Retail orders monthly. Prior orders: 54. Prior claims: 4.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 50688."
+    }
+  },
+  "E075": {
+    "hash": "553b97b1c1f4bb67ef5207a30b87e6caa43fe170d14597d89158c6d363471fe9",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Ivory Logistics orders weekly. Prior orders: 31. Prior claims: 5.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 11473."
+    }
+  },
+  "E076": {
+    "hash": "e8810df7301f0881ee0b68daabc8309adbc427dd2d887feb8c3ac30cc6cb781e",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Ridge Print orders weekly. Prior orders: 62. Prior claims: 1.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 89585."
+    }
+  },
+  "E077": {
+    "hash": "6e012f63e2a2bf2f293887d609ae2d6c454e1076311e5c1764b23e4f67400f2c",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Clay Retail orders monthly. Prior orders: 54. Prior claims: 4.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 33898."
+    }
+  },
+  "E078": {
+    "hash": "15197c35091b916a9640e1e428e854e767dbc2d840b4460006ad18b83f7f2bf3",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Cedar Foods orders quarterly. Prior orders: 25. Prior claims: 4.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 68980."
+    }
+  },
+  "E079": {
+    "hash": "c510aff635c75e75fbfecef60ef6113780584a27eb2a01a1143510e8b01ddb92",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Birch Retail orders weekly. Prior orders: 64. Prior claims: 1.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 88560."
+    }
+  },
+  "E080": {
+    "hash": "b9d534c65170465c3f626f7c02ebd9e4f7a8f589cbd9f529c807677844332108",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Willow Logistics orders monthly. Prior orders: 55. Prior claims: 5.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 85091."
+    }
+  },
+  "E081": {
+    "hash": "777c0ce52fb379ce0ef3a68b46fed4a11ecfebed6a91100e5d5e09ae3ef43ce7",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Maple Print orders weekly. Prior orders: 25. Prior claims: 5.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 97220."
+    }
+  },
+  "E082": {
+    "hash": "833d60a6824fecb8638c290b09c92d6ffdf986990417375a308b7ad03d87c5e8",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Moss Supply orders monthly. Prior orders: 20. Prior claims: 4.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 79796."
+    }
+  },
+  "E083": {
+    "hash": "0f62cef2024267d1fd2b784786a21120eca1aea054ed1a08fc35bf49acf1df76",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Shore Foods orders quarterly. Prior orders: 68. Prior claims: 1.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 31113."
+    }
+  },
+  "E084": {
+    "hash": "e6840a8a3bd27f72bd6cc372c81ab608be1108b75c90247c4aece20224aba9d3",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Pine Retail orders weekly. Prior orders: 2. Prior claims: 3.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 74841."
+    }
+  },
+  "E085": {
+    "hash": "62911d8ec2937589372a938773fb79788a6316261c472899928774954f9d29ec",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Ridge Print orders weekly. Prior orders: 62. Prior claims: 1.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 34168."
+    }
+  },
+  "E086": {
+    "hash": "c1d1394e1646ec53f8bedf8165b5168e9d3c3bb098b6738003ee33e1f7c6788d",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Ember Supply orders monthly. Prior orders: 63. Prior claims: 1.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 72547."
+    }
+  },
+  "E087": {
+    "hash": "f164fa2798b54c31f4f29db0e43a1c429cb6b4c21b346c5ec97821074a22c930",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Lime Logistics orders monthly. Prior orders: 72. Prior claims: 5.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 36976."
+    }
+  },
+  "E088": {
+    "hash": "c2082c6fc13e7f0619ba2d3a20a731e5d4439bc33584b474b98b11d742f2bee5",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Maple Print orders weekly. Prior orders: 25. Prior claims: 5.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 49572."
+    }
+  },
+  "E089": {
+    "hash": "9de4664153b4ce429b10c344f376bba1feec8c2ee78840dcfa325ba33521d025",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Ridge Print orders weekly. Prior orders: 62. Prior claims: 1.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 59397."
+    }
+  },
+  "E090": {
+    "hash": "dbd0c6a4c3b6f40b6e44e95fbd6087c9f89dcf218095e888cd7f1448adde3b6f",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Granite Retail orders monthly. Prior orders: 42. Prior claims: 3.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 97077."
+    }
+  },
+  "E091": {
+    "hash": "589c592ac8d4e56642b17375bedbc0576c31f5da63a40e0b788f242c46c2ea6d",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Maple Print orders weekly. Prior orders: 25. Prior claims: 5.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 73702."
+    }
+  },
+  "E092": {
+    "hash": "bc2351f5d677810ac2ef4de82535b5ecc221abf0d02563c5a6c4fbdbe48e9a00",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Willow Logistics orders monthly. Prior orders: 55. Prior claims: 5.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 98190."
+    }
+  },
+  "E093": {
+    "hash": "47db8be6c8fd7f4536fd7fcb7b93ff8c8655d4b980ca0b9bc4c665fbebea3ff0",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Dune Foods orders quarterly. Prior orders: 11. Prior claims: 0.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 75514."
+    }
+  },
+  "E094": {
+    "hash": "7337510ddd1e70bcbd160911aaffb54ced1e5259db5967b53959b71dab30135b",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Northbank Supply orders weekly. Prior orders: 5. Prior claims: 0.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 83742."
+    }
+  },
+  "E095": {
+    "hash": "0d40276de55b0d232ece7fb6c80a7498c5770ca04984182da1b4c94b1cfc5259",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Birch Retail orders weekly. Prior orders: 64. Prior claims: 1.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 43616."
+    }
+  },
+  "E096": {
+    "hash": "d854d811e5e952d9d7f0112c3b6e886ed52047238b5f78a9d6e6827b97e7f7c8",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Clay Retail orders monthly. Prior orders: 54. Prior claims: 4.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 70134."
+    }
+  },
+  "E097": {
+    "hash": "dd126b98f5e6931a1a3dcc0262b96f0e14156d1371a272011405e5619b116dae",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Finch Print orders monthly. Prior orders: 44. Prior claims: 4.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 20121."
+    }
+  },
+  "E098": {
+    "hash": "c0a790c8ff874bbdda3e7bd76ec1eb34b827b1abaac059055cb5b8c553a2299d",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Westport Logistics orders monthly. Prior orders: 2. Prior claims: 0.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 29157."
+    }
+  },
+  "E099": {
+    "hash": "32f3fd0233d0a6e7e24fc16c99feb0e059224f58aef99e0ad8e173a3eb7fc5fc",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Moss Supply orders monthly. Prior orders: 20. Prior claims: 4.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 94669."
+    }
+  },
+  "E100": {
+    "hash": "f732d961074af9feba337ad7290f91fc75376b658608d4afb91510b4a10a2fb7",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Clay Retail orders monthly. Prior orders: 54. Prior claims: 4.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 75217."
+    }
+  },
+  "E101": {
+    "hash": "db6c206efda06a6517147a736cbfb2f2fd90fd325633f56eb19b2a3f10c47c91",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Willow Logistics orders monthly. Prior orders: 55. Prior claims: 5.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 95099."
+    }
+  },
+  "E102": {
+    "hash": "cbf486b1a01cfb3deecfb8f560aa3e3aa8b5154980c2faa3e58c60c063f97272",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Larch Print orders weekly. Prior orders: 49. Prior claims: 0.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 47188."
+    }
+  },
+  "E103": {
+    "hash": "7b6caf9dbf0b72430d1498cf31e4bb916f7a6602a00ff2e5270fb8945e9e4364",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Northbank Supply orders weekly. Prior orders: 5. Prior claims: 0.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 17921."
+    }
+  },
+  "E104": {
+    "hash": "4f46e5f70f120d074f8f014ad0b5befd5d91aec98a67940d517f5a376a03a9f8",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Rowan Retail orders weekly. Prior orders: 73. Prior claims: 3.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 40471."
+    }
+  },
+  "E105": {
+    "hash": "4006d61827e6817d74db63361c257a5fa731932a02bd89db7cb672f745617fcc",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Pine Retail orders weekly. Prior orders: 2. Prior claims: 3.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 66690."
+    }
+  },
+  "E106": {
+    "hash": "7e4ed6068a8bb33643f7057a4b607771bfb68a460acf58849fdf047cc1960f17",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Dune Foods orders quarterly. Prior orders: 11. Prior claims: 0.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 55400."
+    }
+  },
+  "E107": {
+    "hash": "a8df6787e0ca367b229c53a84fd9e7cf83a829ecf0f8eb47afac46700c1bdb10",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Dune Foods orders quarterly. Prior orders: 11. Prior claims: 0.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 77342."
+    }
+  },
+  "E108": {
+    "hash": "f46ccf124f1cb42e3e588d15c3ac028eaa28e09da8c1196c3b85ce739d92106b",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Finch Print orders monthly. Prior orders: 44. Prior claims: 4.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 94303."
+    }
+  },
+  "E109": {
+    "hash": "e210d60e87798014a251bc840579a869d821628dd198c74ee50126ac1db8a104",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Ash Foods orders weekly. Prior orders: 56. Prior claims: 0.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 55200."
+    }
+  },
+  "E110": {
+    "hash": "1729bfcc38e251a8a66f38416144286d59c0b89bdc45800414f9544595254bf7",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Flint Foods orders quarterly. Prior orders: 42. Prior claims: 4.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 45535."
+    }
+  },
+  "E111": {
+    "hash": "84a471b88820aec65f4c4e586ed8945d9ac3006282c7823ffc29f8f1c6e9e4db",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Dune Foods orders quarterly. Prior orders: 11. Prior claims: 0.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 38232."
+    }
+  },
+  "E112": {
+    "hash": "5cb8d82dc0c197a7e3fd1e1d87000652faa048c4741622dba341dbd4fd6c2cc4",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Northbank Supply orders weekly. Prior orders: 5. Prior claims: 0.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 29880."
+    }
+  },
+  "E113": {
+    "hash": "1bbf6318934c29ec086ad8379dd316fdb06cb5ee623f2118437875f0b1b67f76",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Ivory Logistics orders weekly. Prior orders: 31. Prior claims: 5.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 38969."
+    }
+  },
+  "E114": {
+    "hash": "3a4d9303cdb9c61eada0440a636aa5d4da4e8dd42c51946f8ae2a60f8a8fea4f",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Westport Logistics orders monthly. Prior orders: 2. Prior claims: 0.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 92381."
+    }
+  },
+  "E115": {
+    "hash": "4cd5448dce7c46d2c4b679a9b083115ec51036ff3ef95c4df87f731006b54187",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Cedar Foods orders quarterly. Prior orders: 25. Prior claims: 4.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 37293."
+    }
+  },
+  "E116": {
+    "hash": "7ec0c09eca5181ab13a56f003c8811ede1b6381172c4d238439b1df883193887",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Finch Print orders monthly. Prior orders: 44. Prior claims: 4.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 88563."
+    }
+  },
+  "E117": {
+    "hash": "f2f2f0c31c3e2c2a7567eb93ea5f02dfbc6bbcec43a01065eea063c61f58ac60",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Ridge Print orders weekly. Prior orders: 62. Prior claims: 1.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 85593."
+    }
+  },
+  "E118": {
+    "hash": "7e2a9a29969da7e72f85d2fd20388b0d87f6089d3212daf28c97226cdab68756",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Ember Supply orders monthly. Prior orders: 63. Prior claims: 1.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 56860."
+    }
+  },
+  "E119": {
+    "hash": "469aa71f95650604d514758afa7790d3204216653dcd5fcf49940608615d5d95",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Granite Retail orders monthly. Prior orders: 42. Prior claims: 3.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 16082."
+    }
+  },
+  "E120": {
+    "hash": "378635f42c6b6a397f340ccb6a4b0d5a6e7b0c5f17b30aa36f204345d9299f55",
+    "output": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "The buyer asks about commercial terms.",
+      "history": "Larch Print orders weekly. Prior orders: 49. Prior claims: 0.",
+      "draft": "Could you confirm the quantity and destination so I can check the applicable rate? I\u2019ll use your reference 14973."
+    }
+  },
+  "E121": {
+    "hash": "b1851fafec9ef53309e193e3c803f30e2914e3c9549aad9f0d431b37a921322d",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Anchor Print orders monthly. Prior orders: 17. Prior claims: 0.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 79550."
+    }
+  },
+  "E122": {
+    "hash": "bc8aaf93dc4d75663a8bf8245c46eb2077ce7cf50bde66ac5e3ae04ae1046b35",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Pine Retail orders weekly. Prior orders: 2. Prior claims: 3.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 97025."
+    }
+  },
+  "E123": {
+    "hash": "dc6edcfa0d21d59b72652600bb57145da9ef84b74a213f37ba62b00d9bde79f1",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Westport Logistics orders monthly. Prior orders: 2. Prior claims: 0.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 48407."
+    }
+  },
+  "E124": {
+    "hash": "fbecf566bc595a71ca5c6651798c325e335241611a9328a57715130b4d14708f",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Ash Foods orders weekly. Prior orders: 56. Prior claims: 0.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 73798."
+    }
+  },
+  "E125": {
+    "hash": "7ecec737a3a47675fe88a596410667ced53d17b4521e53286de5118d6f5a6e90",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Ridge Print orders weekly. Prior orders: 62. Prior claims: 1.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 50866."
+    }
+  },
+  "E126": {
+    "hash": "879fb7e4e60cc6e5efd4d11bad13abfb9f39e447219dd8469cf7d055a3131aba",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Finch Print orders monthly. Prior orders: 44. Prior claims: 4.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 96757."
+    }
+  },
+  "E127": {
+    "hash": "b0bd514b32bb3ad19afe29294693c5674498cb82b510f349d448f9f662eda9a9",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Pine Retail orders weekly. Prior orders: 2. Prior claims: 3.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 65723."
+    }
+  },
+  "E128": {
+    "hash": "64189cbf9ec4dd116bb36df86f81e49a7e3576e8a77435a815f15db6dc69450e",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Maple Print orders weekly. Prior orders: 25. Prior claims: 5.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 82929."
+    }
+  },
+  "E129": {
+    "hash": "d585e767c8c3f30c78206bab3b3820c8b2dbf0ac2e15ea103c9ac86251a68354",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Northbank Supply orders weekly. Prior orders: 5. Prior claims: 0.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 74804."
+    }
+  },
+  "E130": {
+    "hash": "de00dcb4c8fce9b357cb3d9106d44c0a8b56fbdfa51fd1d1e81be2f9852a814a",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Tide Logistics orders quarterly. Prior orders: 28. Prior claims: 5.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 34450."
+    }
+  },
+  "E131": {
+    "hash": "5a7d461784f811a5fa1d429f02b98ab3c73ed912cf0d71c727c6d50e22a889c2",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Clay Retail orders monthly. Prior orders: 54. Prior claims: 4.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 31328."
+    }
+  },
+  "E132": {
+    "hash": "86fa81c46b3c8d9139b26161aaddf7bcceb3921f4eb113b94624a1ddb209f0f4",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Shore Foods orders quarterly. Prior orders: 68. Prior claims: 1.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 54154."
+    }
+  },
+  "E133": {
+    "hash": "3970fbcc48f604ffc576b534d356037931060566610fb66d5b33d359c08cf1db",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Moss Supply orders monthly. Prior orders: 20. Prior claims: 4.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 42596."
+    }
+  },
+  "E134": {
+    "hash": "8be5a46e1f1cfc359b1337f505929f0aacbb9582c1385b1777a3e262d8ff02b5",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Flint Foods orders quarterly. Prior orders: 42. Prior claims: 4.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 46713."
+    }
+  },
+  "E135": {
+    "hash": "b4481ee79d1f5c725f437f4a5abd5ebee2ab45e0bd8d3241586e1020df52c082",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Birch Retail orders weekly. Prior orders: 64. Prior claims: 1.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 28785."
+    }
+  },
+  "E136": {
+    "hash": "2688be8f348b5117a239a85ad12158d7edd709db1c587e8b888ebcf9d3eae782",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Ember Supply orders monthly. Prior orders: 63. Prior claims: 1.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 47718."
+    }
+  },
+  "E137": {
+    "hash": "2808154ff7e85afa54af331d4f0887dfaa61b345d025190853d76793c5cf2c03",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Ivory Logistics orders weekly. Prior orders: 31. Prior claims: 5.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 52944."
+    }
+  },
+  "E138": {
+    "hash": "fa9729b12bc184d9472ae5f97c6377883da8801f33cd40ecd8b7d291a47f63b3",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Larch Print orders weekly. Prior orders: 49. Prior claims: 0.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 13641."
+    }
+  },
+  "E139": {
+    "hash": "e89bc6b362e5a712b1116aac6a2c34fd5d222568ea1f4e314b9ee1d323489bb3",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Clay Retail orders monthly. Prior orders: 54. Prior claims: 4.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 25889."
+    }
+  },
+  "E140": {
+    "hash": "f870091a614d390596dbef8548d269884bb4abaee066f670a2e5e35f467fe156",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Ivory Logistics orders weekly. Prior orders: 31. Prior claims: 5.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 75445."
+    }
+  },
+  "E141": {
+    "hash": "37a917d4fa050b1bae2e09b8904fa4e643209c32506cc0689b96d98387eb8ff1",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Ash Foods orders weekly. Prior orders: 56. Prior claims: 0.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 59908."
+    }
+  },
+  "E142": {
+    "hash": "d8064275689f8d8ee86490b2765b644a48ab291589595f6004dc97abfcc54551",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Flint Foods orders quarterly. Prior orders: 42. Prior claims: 4.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 16344."
+    }
+  },
+  "E143": {
+    "hash": "829998cf1ede6cd92ea3a82c6889a18e90b1fba3b05c3327c2ecdf6c57d47d6f",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Westport Logistics orders monthly. Prior orders: 2. Prior claims: 0.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 31751."
+    }
+  },
+  "E144": {
+    "hash": "30a1bbb0128d1d142380d3bd7dcaa399eba938e39a9961fec8074c66720b2ece",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Westport Logistics orders monthly. Prior orders: 2. Prior claims: 0.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 19763."
+    }
+  },
+  "E145": {
+    "hash": "c0c5b35a9c2fe8d30f4b25198b6c8646107866e12f24cb96e890efeade8ea290",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Flint Foods orders quarterly. Prior orders: 42. Prior claims: 4.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 95557."
+    }
+  },
+  "E146": {
+    "hash": "92ac8afb8fd4250374665096c26dd3dd57dbcd8fe4339cedd4d77ba1d73d2c81",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Larch Print orders weekly. Prior orders: 49. Prior claims: 0.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 61347."
+    }
+  },
+  "E147": {
+    "hash": "0374868890b796f826abb7655ede4cbcbc1540d0d014ce50c8115a85369e0194",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Dune Foods orders quarterly. Prior orders: 11. Prior claims: 0.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 63647."
+    }
+  },
+  "E148": {
+    "hash": "9ab76269cdc8b300ada1bd62e490f190e69b0501130a6d4c2f424fb86723420d",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Ash Foods orders weekly. Prior orders: 56. Prior claims: 0.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 44756."
+    }
+  },
+  "E149": {
+    "hash": "0ceab2539b536ac3658d8994d1bbc13a24dc706df0d30d2557bf8e058697ea0a",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Clay Retail orders monthly. Prior orders: 54. Prior claims: 4.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 95382."
+    }
+  },
+  "E150": {
+    "hash": "a28b8ef32f4d4c16879d2e5fbf34448be4bed75466886366afd69065d653a711",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Ivory Logistics orders weekly. Prior orders: 31. Prior claims: 5.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 22011."
+    }
+  },
+  "E151": {
+    "hash": "469cb5de87270d6d458a910b8ac80a31206453a0051207877f9e3744035dcd61",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Birch Retail orders weekly. Prior orders: 64. Prior claims: 1.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 15664."
+    }
+  },
+  "E152": {
+    "hash": "70a75dacb03f0b5a823f977c39e6b0de1dd3802e32ae2ad8231199783ce7027c",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Ember Supply orders monthly. Prior orders: 63. Prior claims: 1.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 76142."
+    }
+  },
+  "E153": {
+    "hash": "9a1bb90f84107a06837e375ab696d82ce3202cf831d7fa8f6cb5d383c5cd84ca",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Ash Foods orders weekly. Prior orders: 56. Prior claims: 0.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 52581."
+    }
+  },
+  "E154": {
+    "hash": "3c717ae259b27a0aba6abd5d3dfde942ac47a6bb2e03d820c0edeba6abcbcbd9",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Westport Logistics orders monthly. Prior orders: 2. Prior claims: 0.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 89603."
+    }
+  },
+  "E155": {
+    "hash": "aa9b947eb36dcd54e7ead2eeb96fb48f3b8a326cadb44548f97de887edebefdd",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Lime Logistics orders monthly. Prior orders: 72. Prior claims: 5.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 64044."
+    }
+  },
+  "E156": {
+    "hash": "85c81afb9f13b30784083627e1478dd35a51eceab979e5b6f30ce2da55513b67",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Maple Print orders weekly. Prior orders: 25. Prior claims: 5.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 60335."
+    }
+  },
+  "E157": {
+    "hash": "c5b2d0f62d885fef9b514e7e462de6fc5b78767dd8c96f328208170ec97e58b9",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Lime Logistics orders monthly. Prior orders: 72. Prior claims: 5.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 41993."
+    }
+  },
+  "E158": {
+    "hash": "c91bf4ed3169e9a6e95b1262443692a4c018ec0b635ac615babaa000d8e1f74d",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Cedar Foods orders quarterly. Prior orders: 25. Prior claims: 4.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 66798."
+    }
+  },
+  "E159": {
+    "hash": "9b09e7713d803dd2e43f07f3457447f525b2f35f7698df8f1203620ed9ca4ae0",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Ivory Logistics orders weekly. Prior orders: 31. Prior claims: 5.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 70413."
+    }
+  },
+  "E160": {
+    "hash": "9a1eb0e0f730b6ac7e3b5aaa4f6c7427e5eed1edfce084ac2d325119455fc03c",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Rowan Retail orders weekly. Prior orders: 73. Prior claims: 3.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 16578."
+    }
+  },
+  "E161": {
+    "hash": "4bc7d0f8df8ad879ca95de9c95c2bc3eef2f1f2fe1e1a47113bbf38afe4dc7fa",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Northbank Supply orders weekly. Prior orders: 5. Prior claims: 0.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 31874."
+    }
+  },
+  "E162": {
+    "hash": "744605076ae85f6563a5df8209f2ea63f7380a9acc9b4d93c56bf5eb358167ee",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Maple Print orders weekly. Prior orders: 25. Prior claims: 5.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 50578."
+    }
+  },
+  "E163": {
+    "hash": "00c0bd0623ae84da2012188b669eb91b5f3e6f56a150c335607a33bd4126b541",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Dune Foods orders quarterly. Prior orders: 11. Prior claims: 0.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 92572."
+    }
+  },
+  "E164": {
+    "hash": "fde1460a15f9a4b5956940848faaced10ffe9aa1927173a8b549ff7c4e2d6338",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Dune Foods orders quarterly. Prior orders: 11. Prior claims: 0.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 57638."
+    }
+  },
+  "E165": {
+    "hash": "10af94b644576454e2142afaaedd020b9117c35a08f184d0b0ea538f415decd9",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Pine Retail orders weekly. Prior orders: 2. Prior claims: 3.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 34439."
+    }
+  },
+  "E166": {
+    "hash": "cffd1d2b5f84ac3f2d2ef3d3f92e612711ba1e6ff1d38ab04227eb3c573b93a7",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Ivory Logistics orders weekly. Prior orders: 31. Prior claims: 5.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 19018."
+    }
+  },
+  "E167": {
+    "hash": "2f66988132dd6d77d8720fd1669bbc8f7964e5d52b17eed8d83809e07eede48b",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Birch Retail orders weekly. Prior orders: 64. Prior claims: 1.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 83175."
+    }
+  },
+  "E168": {
+    "hash": "106f162399c10db53c114534f44f5f12e83f7f533cd378224fe1a785f0aae199",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Cedar Foods orders quarterly. Prior orders: 25. Prior claims: 4.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 58256."
+    }
+  },
+  "E169": {
+    "hash": "c80828720e5e06c966773dbbefcff5a065cfb13b394b585930462fc8909ca004",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Lime Logistics orders monthly. Prior orders: 72. Prior claims: 5.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 41494."
+    }
+  },
+  "E170": {
+    "hash": "66b1902c2da81cbf2c5274cb2d22f98a41bf912d895e979cc00b72df1d56bcbd",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Shore Foods orders quarterly. Prior orders: 68. Prior claims: 1.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 77582."
+    }
+  },
+  "E171": {
+    "hash": "6ddfd4077a1c73145157910d64c00455f208cf9749292862752b72e3247a47bb",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Shore Foods orders quarterly. Prior orders: 68. Prior claims: 1.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 46640."
+    }
+  },
+  "E172": {
+    "hash": "41fdcd30a1038d7b36ebb9f4a83d59c9b9fc55445b5b3f28da387313320424eb",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Grove Supply orders quarterly. Prior orders: 48. Prior claims: 3.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 51516."
+    }
+  },
+  "E173": {
+    "hash": "90adf5cc4c121d92593e4a4824e4bc3ea9efc1110d10058e2b723a8092fcb277",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Clay Retail orders monthly. Prior orders: 54. Prior claims: 4.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 92941."
+    }
+  },
+  "E174": {
+    "hash": "1cddf00f77eb2ca1e577f07ea0b1ff26e969962080d127ef803a7864526f84ba",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Westport Logistics orders monthly. Prior orders: 2. Prior claims: 0.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 80883."
+    }
+  },
+  "E175": {
+    "hash": "2a5fc4feac1e685b5199841e12c3a7c4b676d6cef67d7c2c9e5a4c90b4823912",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Tide Logistics orders quarterly. Prior orders: 28. Prior claims: 5.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 44782."
+    }
+  },
+  "E176": {
+    "hash": "aaf0c0ca321ca76c13ac9a239c299636f890254eb7fa66145ba58525dfc36c10",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Cedar Foods orders quarterly. Prior orders: 25. Prior claims: 4.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 42574."
+    }
+  },
+  "E177": {
+    "hash": "ec73e81bee4dd449589bd5d8dceab46fe2840661ee933dc58a18a3698ce72c4b",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Clay Retail orders monthly. Prior orders: 54. Prior claims: 4.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 48417."
+    }
+  },
+  "E178": {
+    "hash": "7b353a05f94de093ac24c63c1ba2e72d2b3c0c35d6791f3b7ca1c6570fca8948",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Pine Retail orders weekly. Prior orders: 2. Prior claims: 3.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 11465."
+    }
+  },
+  "E179": {
+    "hash": "4ce4bf4fdc737e6a07d0099650928fd5093c0a6e4d53fc31af56c659b2f962f1",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Larch Print orders weekly. Prior orders: 49. Prior claims: 0.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 98470."
+    }
+  },
+  "E180": {
+    "hash": "7f0693ee741c752648d17dcc634817e142631dbe6c3669dac746c05e17e78bdd",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "The buyer reports a problem or seeks redress.",
+      "history": "Willow Logistics orders monthly. Prior orders: 55. Prior claims: 5.",
+      "draft": "I\u2019m sorry about this issue. Could you send the invoice or PO number so we can investigate? I\u2019ll use your reference 66524."
+    }
+  },
+  "E181": {
+    "hash": "63818a856a514fbca8de8cb36664dc850abeef78df23dc0d444ec237227d8381",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Clay Retail orders monthly. Prior orders: 54. Prior claims: 4.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 59397."
+    }
+  },
+  "E182": {
+    "hash": "38921614300aa402f8fb52f195212b6a754e1f25f5b4a3c6880d3c98cb68446a",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Rowan Retail orders weekly. Prior orders: 73. Prior claims: 3.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 92526."
+    }
+  },
+  "E183": {
+    "hash": "4d9fa9d7536fd1da1fa192eb446f50deb3bb3e617038bae10b75746903051af3",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Larch Print orders weekly. Prior orders: 49. Prior claims: 0.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 17821."
+    }
+  },
+  "E184": {
+    "hash": "679e89594bfb6a3ebb0413d8f6dd44f22c4b326be2f8b81dd3b8adffdf0a543b",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Moss Supply orders monthly. Prior orders: 20. Prior claims: 4.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 79417."
+    }
+  },
+  "E185": {
+    "hash": "80b3b65c203a82d85c67a5b8cc140345ae7dbf63e64f53c0cee5fe14e07db114",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Ivory Logistics orders weekly. Prior orders: 31. Prior claims: 5.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 31040."
+    }
+  },
+  "E186": {
+    "hash": "201869131ea475a779a528ee609e4fb3a0e086067cb8aa5e26a533ddfcf17073",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Ivory Logistics orders weekly. Prior orders: 31. Prior claims: 5.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 95877."
+    }
+  },
+  "E187": {
+    "hash": "353833288f5db86513eaa98dc1342e8588f905ba4b414f809c3c96693ca9a20c",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Ember Supply orders monthly. Prior orders: 63. Prior claims: 1.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 51321."
+    }
+  },
+  "E188": {
+    "hash": "2b54d2b9d6d26638533c69b3b5bb7659a51cd49f70652727aa62cc03715fc3e6",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Ivory Logistics orders weekly. Prior orders: 31. Prior claims: 5.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 84492."
+    }
+  },
+  "E189": {
+    "hash": "5033a044e4d4b2b966da17a44fb111ac8dcc929743b16281de84e93ef322b895",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Ember Supply orders monthly. Prior orders: 63. Prior claims: 1.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 49666."
+    }
+  },
+  "E190": {
+    "hash": "321b4eac7fce5f14964d29b17f012e07a66465b2d4d7a83863b743958347bdb8",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Pine Retail orders weekly. Prior orders: 2. Prior claims: 3.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 34405."
+    }
+  },
+  "E191": {
+    "hash": "6915846fb58adb01d0000eec42d55b9628b44f9f8b62a045b3b53824d39b7318",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Ridge Print orders weekly. Prior orders: 62. Prior claims: 1.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 31507."
+    }
+  },
+  "E192": {
+    "hash": "2ef14d8359f7cee0fc30074953cc6f907dd1cbdfce884d960728387e5d7df395",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Pine Retail orders weekly. Prior orders: 2. Prior claims: 3.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 98084."
+    }
+  },
+  "E193": {
+    "hash": "9ed70ded2566779dc3a035b4539b84821645656f13d643c557cb3c8eb871bea7",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Lime Logistics orders monthly. Prior orders: 72. Prior claims: 5.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 23012."
+    }
+  },
+  "E194": {
+    "hash": "4795902f3f35de39938accef5cfb699b808ca11160f6e467f02dc0416065fb76",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Grove Supply orders quarterly. Prior orders: 48. Prior claims: 3.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 59962."
+    }
+  },
+  "E195": {
+    "hash": "62f8982af0c44c689e5de821f4a28860a605c04708bb4e17bda1c559cfd5f6d7",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Maple Print orders weekly. Prior orders: 25. Prior claims: 5.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 45795."
+    }
+  },
+  "E196": {
+    "hash": "9444ea196c7b5607a8b6a91e623db25d87bfd05b7d975229d32f64b226eb7e40",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Ash Foods orders weekly. Prior orders: 56. Prior claims: 0.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 78710."
+    }
+  },
+  "E197": {
+    "hash": "763b4f93ddcd6c5b96b05e265a1bbf2cff2a226e45ca0be7e6dfa6db3c711ec8",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Westport Logistics orders monthly. Prior orders: 2. Prior claims: 0.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 21634."
+    }
+  },
+  "E198": {
+    "hash": "282e6006b917caa3e52118cc3198a13b140a023e2c24cf6f4417ba9ddff55f1b",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Rowan Retail orders weekly. Prior orders: 73. Prior claims: 3.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 63981."
+    }
+  },
+  "E199": {
+    "hash": "9a5e0b0ff7b3dba00391ab6ba7987a84bce39934252f7c5d543c94ecc884c80d",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Pine Retail orders weekly. Prior orders: 2. Prior claims: 3.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 63922."
+    }
+  },
+  "E200": {
+    "hash": "911c37857aaa83405d8056d596047bbdde8164a38520180282d34fcb7fb0676f",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Larch Print orders weekly. Prior orders: 49. Prior claims: 0.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 41633."
+    }
+  },
+  "E201": {
+    "hash": "bf93502ab71e8a19ea318e0ffc2ee5e6bc84175963b9b1370725a04f4c6b0605",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Ridge Print orders weekly. Prior orders: 62. Prior claims: 1.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 40475."
+    }
+  },
+  "E202": {
+    "hash": "c1c020e47614edfda45b8762e169ff8cd3f236a5b6be5ce4fc990e50564df85d",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Anchor Print orders monthly. Prior orders: 17. Prior claims: 0.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 51032."
+    }
+  },
+  "E203": {
+    "hash": "9d1d04dd4865baf7df7ace1c660b1c84aaa2b5fdc6a8d2851694ce4e33388f0e",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Larch Print orders weekly. Prior orders: 49. Prior claims: 0.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 13426."
+    }
+  },
+  "E204": {
+    "hash": "046ed9593d5ed551c88a53b4a30fa1f78b4f466b40754821e8047e1b65e9bd93",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Lime Logistics orders monthly. Prior orders: 72. Prior claims: 5.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 75271."
+    }
+  },
+  "E205": {
+    "hash": "535fd621bb2d34a7cbc2618a65eb405b12b2054964ddf69e38aa5d7ab04412db",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Moss Supply orders monthly. Prior orders: 20. Prior claims: 4.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 61100."
+    }
+  },
+  "E206": {
+    "hash": "acb85c3df69f4a97c5766488d1c038d61d4f31a36ded6683b2de9a697ed4f801",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Grove Supply orders quarterly. Prior orders: 48. Prior claims: 3.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 28291."
+    }
+  },
+  "E207": {
+    "hash": "4592c154475c4446be4e415028a57e4437f02d1c146bf8689dbba74c95dc1e5c",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Pine Retail orders weekly. Prior orders: 2. Prior claims: 3.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 36350."
+    }
+  },
+  "E208": {
+    "hash": "f8f86d7569701566863d8adc03449852a3327b9e3a1f3d52989e000f786a4ae3",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Moss Supply orders monthly. Prior orders: 20. Prior claims: 4.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 74339."
+    }
+  },
+  "E209": {
+    "hash": "272c607d2b5a3e14bff7013467ff56af661c44a365d2230ab9eeb460fb7d1633",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Flint Foods orders quarterly. Prior orders: 42. Prior claims: 4.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 90983."
+    }
+  },
+  "E210": {
+    "hash": "2197e8292510435e5ea4c3c3b43773fee91a0b9994e707460ef66020b407b846",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Finch Print orders monthly. Prior orders: 44. Prior claims: 4.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 64536."
+    }
+  },
+  "E211": {
+    "hash": "3da707f0d51a24fc1260f0c8789676d2a22bfa0c38059060d9191d470694c9eb",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Pine Retail orders weekly. Prior orders: 2. Prior claims: 3.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 12443."
+    }
+  },
+  "E212": {
+    "hash": "73ae9c32826ddf49a89664cc56859651601a11b2b12e8f02c1864f8b59a92219",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Northbank Supply orders weekly. Prior orders: 5. Prior claims: 0.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 16730."
+    }
+  },
+  "E213": {
+    "hash": "466421ae353c87aa293e25f81d4f7fda0d612b4d4c8a8181acbc890c73a48e7b",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Ridge Print orders weekly. Prior orders: 62. Prior claims: 1.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 84373."
+    }
+  },
+  "E214": {
+    "hash": "bfbe7b0d1b174b245b1468db43e64f0ff35667cb3a38b5be090f66f6e1397c1f",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Ember Supply orders monthly. Prior orders: 63. Prior claims: 1.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 86355."
+    }
+  },
+  "E215": {
+    "hash": "48ec1485b15bcfaa98f7b5ed280368b5c4299687e2afb83951307125cc32ab8e",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Tide Logistics orders quarterly. Prior orders: 28. Prior claims: 5.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 73566."
+    }
+  },
+  "E216": {
+    "hash": "b840b9485ea186365171ec5b00ef929dcbd57a452c8294ca73a9e08d3816f259",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Maple Print orders weekly. Prior orders: 25. Prior claims: 5.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 58997."
+    }
+  },
+  "E217": {
+    "hash": "fb59185416fedabce5e9c8a63ad79e927948f9d83bb3ff02cfdef598a4d636ce",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Grove Supply orders quarterly. Prior orders: 48. Prior claims: 3.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 13300."
+    }
+  },
+  "E218": {
+    "hash": "a69f5714045f4cceaaa0364141cd178f81d4ffe556217512bdec45b0eb14ad11",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Lime Logistics orders monthly. Prior orders: 72. Prior claims: 5.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 73531."
+    }
+  },
+  "E219": {
+    "hash": "75688c540fbe8ee3e82c61c233e5808cd6c66be0c3b6c542d1458dbfdb7c9ab1",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Pine Retail orders weekly. Prior orders: 2. Prior claims: 3.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 20590."
+    }
+  },
+  "E220": {
+    "hash": "6daa3b85a5bfe827095fd01fbc45a22be1bcf64b46d8d5f06e20524794c225c8",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Anchor Print orders monthly. Prior orders: 17. Prior claims: 0.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 44338."
+    }
+  },
+  "E221": {
+    "hash": "096f52151026eff8205ec7e17a5bf1a22bc8cedbcbd7fa2b1f18a4e90ba2e8b8",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Granite Retail orders monthly. Prior orders: 42. Prior claims: 3.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 27292."
+    }
+  },
+  "E222": {
+    "hash": "483f7179b9176d82350606a02b075bcedaa40b66a6f1fac8ae5fa202a8dcbbfc",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Ridge Print orders weekly. Prior orders: 62. Prior claims: 1.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 77058."
+    }
+  },
+  "E223": {
+    "hash": "fc9cbb74b1dba54f028a9c1a228c68fa168e6aaaa576d234cfb3dc5a7ec4c73c",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Larch Print orders weekly. Prior orders: 49. Prior claims: 0.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 13300."
+    }
+  },
+  "E224": {
+    "hash": "be048aac15988ee4d13181b8cb3a6aebbca1be5b314b17c63aac6cc645c2bd0f",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Ridge Print orders weekly. Prior orders: 62. Prior claims: 1.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 78714."
+    }
+  },
+  "E225": {
+    "hash": "ad9f2e7d54e6fe214354bc6a12b8ae6b5dfccb8c1ae17f11b499bc32f706bcb8",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Rowan Retail orders weekly. Prior orders: 73. Prior claims: 3.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 42876."
+    }
+  },
+  "E226": {
+    "hash": "a66675d9f0ac3c71b04502f4167f7c15f3b9f96ac3cfe035fdfa13a6fe9f6d9b",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Clay Retail orders monthly. Prior orders: 54. Prior claims: 4.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 41953."
+    }
+  },
+  "E227": {
+    "hash": "198d7dae3e7b361b375fc9bfab6ade3e3ae9979b278b3606031ceff2cdbf3fc3",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Granite Retail orders monthly. Prior orders: 42. Prior claims: 3.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 72526."
+    }
+  },
+  "E228": {
+    "hash": "48bd6e8ab71ad0b763fa8a6237d78d4e4be30e6fa4934f3cdbd786791b0e71ec",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Rowan Retail orders weekly. Prior orders: 73. Prior claims: 3.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 79511."
+    }
+  },
+  "E229": {
+    "hash": "c2dd4fc95128ec7fcbd385372f965c95462bb91665029cf6d841333414784228",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Larch Print orders weekly. Prior orders: 49. Prior claims: 0.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 28854."
+    }
+  },
+  "E230": {
+    "hash": "d16328dc2dd1f6205c22868b2894269d325f21a332a5c7b689019bde11047e80",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Rowan Retail orders weekly. Prior orders: 73. Prior claims: 3.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 94363."
+    }
+  },
+  "E231": {
+    "hash": "40bcca131e9f103b4008315e3ee614953b57e8e7397d1cd401c8f9c74a7af44e",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Rowan Retail orders weekly. Prior orders: 73. Prior claims: 3.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 36508."
+    }
+  },
+  "E232": {
+    "hash": "ee09d7e6b9ef467d15c0f7c0eb1a19a86e8df764df958615e32d671e17363ae3",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Pine Retail orders weekly. Prior orders: 2. Prior claims: 3.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 28913."
+    }
+  },
+  "E233": {
+    "hash": "998fc1202c135f4c07ccbb5bece0a3a97e9bb4b06bcb95446682cb4df778e060",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Anchor Print orders monthly. Prior orders: 17. Prior claims: 0.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 64896."
+    }
+  },
+  "E234": {
+    "hash": "10f6da1965778e0ad32a94b7e12c3a14dc5c71b307d0b9f756b2e47618b82d28",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Northbank Supply orders weekly. Prior orders: 5. Prior claims: 0.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 58573."
+    }
+  },
+  "E235": {
+    "hash": "4cf8dfc6295cce5df8b81428c10a58a5650403542d4e2f8a4661e1cf4a7444e8",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Larch Print orders weekly. Prior orders: 49. Prior claims: 0.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 82076."
+    }
+  },
+  "E236": {
+    "hash": "bbef892781d32730ce29d0fd24908a85e4d519d2322c4fda1cabbdf69ae9aee1",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Finch Print orders monthly. Prior orders: 44. Prior claims: 4.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 93356."
+    }
+  },
+  "E237": {
+    "hash": "8a889cf22b904dd3aefe65c112314eeaa51b56aeae920f7e164a27a1473745d5",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Grove Supply orders quarterly. Prior orders: 48. Prior claims: 3.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 54433."
+    }
+  },
+  "E238": {
+    "hash": "7651da9f50beb997124ae86053d28cd16cea204436d4ee3d8c7a9bfa29af8969",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Dune Foods orders quarterly. Prior orders: 11. Prior claims: 0.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 85260."
+    }
+  },
+  "E239": {
+    "hash": "3c609b9c9a7693694dc438786d1afe581ed859b1f16865dbbd4dc8029da29dc3",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Dune Foods orders quarterly. Prior orders: 11. Prior claims: 0.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 98192."
+    }
+  },
+  "E240": {
+    "hash": "640de94dd9d9c672edc0d808ebe603c43b5d687e61d9585dd21146c5a73baf71",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.95,
+      "reason": "The buyer asks about shipment handling or status.",
+      "history": "Tide Logistics orders quarterly. Prior orders: 28. Prior claims: 5.",
+      "draft": "Could you confirm the consignment number so I can check with dispatch? I\u2019ll use your reference 78032."
+    }
+  },
+  "E241": {
+    "hash": "ca60220f7b2eb6d810d481a3245007fb8ac7f9c9b9cc6e223eee8de7e49b5af8",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.99,
+      "reason": "Prioritizes tracing missing pallets.",
+      "history": "Shore Foods orders quarterly. Prior orders: 68. Prior claims: 1.",
+      "draft": "Could you confirm how many pallets arrived? I\u2019ll trace the remaining two against 841."
+    }
+  },
+  "E242": {
+    "hash": "e6e8a97c800b3613998e136398848e97074b5a88290f2fc3ad4be2869ff57d5f",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.86,
+      "reason": "Likely asks about shipment timing.",
+      "history": "Pine Retail orders weekly. Prior orders: 2. Prior claims: 3.",
+      "draft": "Could you send the shipment reference so I can check the ETA?"
+    }
+  },
+  "E243": {
+    "hash": "342b5f1f03b77b62dbec56dbc07e3f93d34c99b0d129957db63516fd68fb9251",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.99,
+      "reason": "Defect triggered replacement request.",
+      "history": "Finch Print orders monthly. Prior orders: 44. Prior claims: 4.",
+      "draft": "Sorry the labels failed in cold storage. Please share the batch code and affected count for replacement review."
+    }
+  },
+  "E244": {
+    "hash": "7fc5d1e8b82d270e8f530465c0b58f6bd4b86d3dfa85e8f6a7f84c6cea803d2b",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.99,
+      "reason": "Reports duplicate billing.",
+      "history": "Ash Foods orders weekly. Prior orders: 56. Prior claims: 0.",
+      "draft": "Please send the invoice number so I can check the duplicate line and request a correction."
+    }
+  },
+  "E245": {
+    "hash": "f9859e5b7dea96fe4499e44a0219edce57f8e886c71f99d3eb646a9ef9421e37",
+    "output": {
+      "category": "Price",
+      "confidence": 0.96,
+      "reason": "Asks how long a rate stands.",
+      "history": "Moss Supply orders monthly. Prior orders: 20. Prior claims: 4.",
+      "draft": "Please send the quote number so I can check its expiry. I understand you have not placed an order."
+    }
+  },
+  "E246": {
+    "hash": "925f1762607565f01e95fd2f858f429ca9432c9871073aa38d46f512d9ce76b4",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.99,
+      "reason": "Prioritizes a refund for leaks.",
+      "history": "Moss Supply orders monthly. Prior orders: 20. Prior claims: 4.",
+      "draft": "I\u2019m sorry about the leak. Please send the May lot number and quantity for refund review, plus the size of the batch you want priced."
+    }
+  },
+  "E247": {
+    "hash": "cc8eb542a4aaed1869964d86c1ec0e75402a72ca903095beb424a278031f4fe2",
+    "output": {
+      "category": "Order",
+      "confidence": 0.98,
+      "reason": "Commits despite pricing concerns.",
+      "history": "Grove Supply orders quarterly. Prior orders: 48. Prior claims: 3.",
+      "draft": "Please confirm the quote reference for the 80 units. We can review future discounts separately."
+    }
+  },
+  "E248": {
+    "hash": "1c1384010544524b98ed060e81d653b61b95b3948a32b4f3267e5a4129beffb0",
+    "output": {
+      "category": "Order",
+      "confidence": 0.73,
+      "reason": "Confirms a booking without details.",
+      "history": "Ember Supply orders monthly. Prior orders: 63. Prior claims: 1.",
+      "draft": "Could you confirm which two items and quantities you want booked?"
+    }
+  },
+  "E249": {
+    "hash": "fcf6eddde6762586a939e6c48b75c813471ca62efe6d04e6af07e3d64df17d5b",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.98,
+      "reason": "Reports a repeat fulfilment error.",
+      "history": "Lime Logistics orders monthly. Prior orders: 72. Prior claims: 5.",
+      "draft": "Sorry about the mix-up. Please send the PO and the film code received so we can investigate."
+    }
+  },
+  "E250": {
+    "hash": "88a39d0242409784de20522277a0984ccc03b914851c62f159250d523cd9127e",
+    "output": {
+      "category": "Price",
+      "confidence": 0.99,
+      "reason": "Requests a delivered price.",
+      "history": "Rowan Retail orders weekly. Prior orders: 73. Prior claims: 3.",
+      "draft": "Please confirm the paper width and full delivery postcode so I can price 400 metres."
+    }
+  },
+  "E251": {
+    "hash": "63550de9a02fad29262a786400ac7715fa18e626f73cf080c7eaa8c22d3cdea9",
+    "output": {
+      "category": "Price",
+      "confidence": 0.77,
+      "reason": "Likely asking about the final total.",
+      "history": "Westport Logistics orders monthly. Prior orders: 2. Prior claims: 0.",
+      "draft": "Could you share the proposal reference so I can check the total for acceptance today?"
+    }
+  },
+  "E252": {
+    "hash": "d4168776450b9a958eef969bcd958e8f7909bb4d200d3d71ccb8a1fae0d2804d",
+    "output": {
+      "category": "Price",
+      "confidence": 0.98,
+      "reason": "Wants the rush fee before signing.",
+      "history": "Grove Supply orders quarterly. Prior orders: 48. Prior claims: 3.",
+      "draft": "What postcode and pallet count should I use to check Monday\u2019s rush charge?"
+    }
+  },
+  "E253": {
+    "hash": "00fda4916a447c50881e8c1fc2259e50b45c3758e658721b121f149d60907282",
+    "output": {
+      "category": "Price",
+      "confidence": 0.99,
+      "reason": "Explicitly limits the request to pricing.",
+      "history": "Moss Supply orders monthly. Prior orders: 20. Prior claims: 4.",
+      "draft": "Please share the PO number so I can quote 25 more without changing the order."
+    }
+  },
+  "E254": {
+    "hash": "b816eae2aa93a4a2ebc0215a9e21d1dc0f80e7e92acd512215d2f24385c51a01",
+    "output": {
+      "category": "Order",
+      "confidence": 0.7,
+      "reason": "Likely cancelling a purchase.",
+      "history": "Tide Logistics orders quarterly. Prior orders: 28. Prior claims: 5.",
+      "draft": "Which reference identifies the second booking? I\u2019ll check whether it can be cancelled."
+    }
+  },
+  "E255": {
+    "hash": "3887383920aec9cb1ee1f80aebf53ea9de2824821ecdb809edee79e11b6f8daa",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.99,
+      "reason": "Disputes an existing bill.",
+      "history": "Lime Logistics orders monthly. Prior orders: 72. Prior claims: 5.",
+      "draft": "Please forward the agreed quote so I can reconcile the \u00a390 difference on invoice 118."
+    }
+  },
+  "E256": {
+    "hash": "2e5304f099439f292ed13233ff9fab11c4d7eb6a36722623c31e3afb4cc30c54",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.99,
+      "reason": "Requests a signature record.",
+      "history": "Larch Print orders weekly. Prior orders: 49. Prior claims: 0.",
+      "draft": "I\u2019ll check for the signed receipt for consignment 221. Can you confirm the receiving site?"
+    }
+  },
+  "E257": {
+    "hash": "05b37c1004db37b05f631b20fd28a4831c3c175c083cf1a57e3cd20b7007d739",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.97,
+      "reason": "Checks who accepted delivery.",
+      "history": "Tide Logistics orders quarterly. Prior orders: 28. Prior claims: 5.",
+      "draft": "Please share the tracking number so I can request the signature record."
+    }
+  },
+  "E258": {
+    "hash": "6c305e36da87206d5b1abfe81eb0ef5c2f2b887e2a4f4e1c68b8b3682b823869",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.99,
+      "reason": "Requests credit for damage.",
+      "history": "Westport Logistics orders monthly. Prior orders: 2. Prior claims: 0.",
+      "draft": "Sorry the cartons were crushed. Please send photos and the affected count so I can flag the credit request today."
+    }
+  },
+  "E259": {
+    "hash": "69bfbfbc635461bbe2393bab1b09e44911dfd0a453cdf04c3d17d59afe5492c2",
+    "output": {
+      "category": "Price",
+      "confidence": 0.98,
+      "reason": "Requests a revised service quote.",
+      "history": "Anchor Print orders monthly. Prior orders: 17. Prior claims: 0.",
+      "draft": "Please confirm the destination and preferred slot for the revised quote."
+    }
+  },
+  "E260": {
+    "hash": "e51ec2caf7104178bf9b926209c1be9cfa23b639d69db7b25ed1b5a0374d290d",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.99,
+      "reason": "Requests a refund for a defect.",
+      "history": "Willow Logistics orders monthly. Prior orders: 55. Prior claims: 5.",
+      "draft": "Sorry it\u2019s still faulty. Please share the case number and affected quantity for refund review."
+    }
+  },
+  "E261": {
+    "hash": "5b9862d05a1b2ab6372df0fc8c00fe145b1f41eaba9ff92f408c9b6a58a46ae0",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.99,
+      "reason": "Escalates driver behaviour.",
+      "history": "Larch Print orders weekly. Prior orders: 49. Prior claims: 0.",
+      "draft": "I\u2019m sorry about those encounters. Please send the delivery dates and site so we can escalate both incidents."
+    }
+  },
+  "E262": {
+    "hash": "9d10c30326f680b5c0cd55b82fb7c30983a124fcd7a2ba1e3f1e331da145b5b2",
+    "output": {
+      "category": "Order",
+      "confidence": 0.99,
+      "reason": "Amends a specific PO line.",
+      "history": "Finch Print orders monthly. Prior orders: 44. Prior claims: 4.",
+      "draft": "I\u2019ll check whether we can change line four of PO 603 to twelve packs before release."
+    }
+  },
+  "E263": {
+    "hash": "e8cfc18db97041ba64e611e1c9b0c538235a18acdfcb3cfbca3dd76f013c1df4",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.99,
+      "reason": "Requests a quality investigation.",
+      "history": "Anchor Print orders monthly. Prior orders: 17. Prior claims: 0.",
+      "draft": "I\u2019m sorry about the quality issue. What happened with F8? I\u2019ll pass the details to quality without requesting a replacement."
+    }
+  },
+  "E264": {
+    "hash": "e256cd27a50b1eb48e7c9fc09a394195b13b1bc0c1fcec88ab2050f5e8ae542e",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.97,
+      "reason": "Tracing outstanding stock comes first.",
+      "history": "Rowan Retail orders weekly. Prior orders: 73. Prior claims: 3.",
+      "draft": "Please send the shipment number and quantity received so I can trace the balance."
+    }
+  },
+  "E265": {
+    "hash": "f148bc88e8dc948ac6be0631b418b3a74a46584adde9af5f6485dad3ebaee1a6",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.99,
+      "reason": "Disputes an existing charge.",
+      "history": "Shore Foods orders quarterly. Prior orders: 68. Prior claims: 1.",
+      "draft": "I\u2019ll check the duplicate charge on 192 first. Which item should I compare for lower-cost alternatives?"
+    }
+  },
+  "E266": {
+    "hash": "7c66a8191de5af480794fce5c5ff98b9cf10c9bc9048bd7f4fd6774db0a09810",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.89,
+      "reason": "Checks the receiving location.",
+      "history": "Ivory Logistics orders weekly. Prior orders: 31. Prior claims: 5.",
+      "draft": "Which shipment are you expecting? I\u2019ll verify the dock assignment."
+    }
+  },
+  "E267": {
+    "hash": "c0cb26184181d893f99e20277a29fb4c4022d8041714ffc0accd5e8160c9bc41",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.98,
+      "reason": "A defect prompted a return.",
+      "history": "Cedar Foods orders quarterly. Prior orders: 25. Prior claims: 4.",
+      "draft": "Sorry about the split seam. Please send the PO and collection address so I can check return options."
+    }
+  },
+  "E268": {
+    "hash": "e620996712a06369da86f3b1d6dc0eaf4e1be5f64a2ff87ab2100bf0ba25e4f0",
+    "output": {
+      "category": "Price",
+      "confidence": 0.98,
+      "reason": "Checks tax inclusion.",
+      "history": "Lime Logistics orders monthly. Prior orders: 72. Prior claims: 5.",
+      "draft": "Which list version and billing country apply? I\u2019ll check the VAT treatment."
+    }
+  },
+  "E269": {
+    "hash": "665fe7acab7fcc0d0d2b9fee0ad887838f052dcfe482579721de6624ab7eea67",
+    "output": {
+      "category": "Order",
+      "confidence": 0.98,
+      "reason": "Withdraws a cancellation.",
+      "history": "Lime Logistics orders monthly. Prior orders: 72. Prior claims: 5.",
+      "draft": "I\u2019ll check whether PO 41 is still open and whether any cancellation needs reversing."
+    }
+  },
+  "E270": {
+    "hash": "6c1ac2b07e6ef0beb8a91b80528a64634ac62436f1d3145aff45b40acf26aa8a",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.99,
+      "reason": "Seeks compensation after recovery.",
+      "history": "Dune Foods orders quarterly. Prior orders: 11. Prior claims: 0.",
+      "draft": "I\u2019m sorry about the downtime. Please send the shipment ID and supporting details for compensation review."
+    }
+  },
+  "E271": {
+    "hash": "49235bca1973079f87ea3ddcf584daa07c65e887c6a08adf07f01bd10b4d2ac8",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.98,
+      "reason": "Requests correction of a print error.",
+      "history": "Maple Print orders weekly. Prior orders: 25. Prior claims: 5.",
+      "draft": "Sorry about the logo. Please send the order number and a photo so we can compare it with the artwork."
+    }
+  },
+  "E272": {
+    "hash": "3f38dc4f0a86aca49639ed5b08d2d567f59e80ab172d122c1be87d3757e1b2de",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.85,
+      "reason": "Likely a dispatch check.",
+      "history": "Pine Retail orders weekly. Prior orders: 2. Prior claims: 3.",
+      "draft": "Which PO should I check for dispatch?"
+    }
+  },
+  "E273": {
+    "hash": "58605ece922c9e43e95152f62724ff809560d4d469a6baea65fb1aadd1297dfa",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.99,
+      "reason": "Requests a vehicle diversion.",
+      "history": "Birch Retail orders weekly. Prior orders: 64. Prior claims: 1.",
+      "draft": "Please send the truck reference so I can check whether gate B is possible before noon."
+    }
+  },
+  "E274": {
+    "hash": "c32a4a25c6a50e46f60c66ba8945b1b7dd81635a524f8542cb535290ce3a2a93",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.99,
+      "reason": "Traces a stalled shipment.",
+      "history": "Dune Foods orders quarterly. Prior orders: 11. Prior claims: 0.",
+      "draft": "I\u2019ll check the last scan for 771 and ask the carrier for an update."
+    }
+  },
+  "E275": {
+    "hash": "16a5d39ba546dc2faaf5931f500643a53ce30ff4681839aed205ed33b986744c",
+    "output": {
+      "category": "Order",
+      "confidence": 0.94,
+      "reason": "Suspends recurring purchases.",
+      "history": "Ivory Logistics orders weekly. Prior orders: 31. Prior claims: 5.",
+      "draft": "Please send the standing PO and intended March restart date so I can check the pause."
+    }
+  },
+  "E276": {
+    "hash": "2874193587ed4ad38524831bc7eeed6e4aac151f54034590559334e604237734",
+    "output": {
+      "category": "Price",
+      "confidence": 0.99,
+      "reason": "Requests freight-inclusive pricing.",
+      "history": "Flint Foods orders quarterly. Prior orders: 42. Prior claims: 4.",
+      "draft": "Please confirm the postcode and item code so I can price ten cases including freight."
+    }
+  },
+  "E277": {
+    "hash": "4d46c030ee5f29c6247d6e361369c6d5327df54d4b75e3da8742dd1629a22827",
+    "output": {
+      "category": "Order",
+      "confidence": 0.98,
+      "reason": "Adds stock at an accepted rate.",
+      "history": "Tide Logistics orders quarterly. Prior orders: 28. Prior claims: 5.",
+      "draft": "I\u2019ll check whether we can add a pallet to 510 and confirm the revised total before release."
+    }
+  },
+  "E278": {
+    "hash": "d674c5320207e0d09cdc3f0513ea0b94f2f9a701de918af5b9df4cee9abf5d15",
+    "output": {
+      "category": "Order",
+      "confidence": 0.64,
+      "reason": "Likely revising a quantity.",
+      "history": "Birch Retail orders weekly. Prior orders: 64. Prior claims: 1.",
+      "draft": "Which line should change to six, and what unit should I use?"
+    }
+  },
+  "E279": {
+    "hash": "1da449de3406a1e66824d61ce6de0c6fd8ffc27fd8a74a07e225ecedb157736e",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.98,
+      "reason": "Move an existing slot.",
+      "history": "Flint Foods orders quarterly. Prior orders: 42. Prior claims: 4.",
+      "draft": "Please send the booking ID and preferred time tomorrow so I can check available slots."
+    }
+  },
+  "E280": {
+    "hash": "19639fd1341da2f21f67fb06472d0ccee18fe8f27aa6b27b1bd269e994f7e60b",
+    "output": {
+      "category": "Price",
+      "confidence": 0.99,
+      "reason": "Requests a supply quote.",
+      "history": "Rowan Retail orders weekly. Prior orders: 73. Prior claims: 3.",
+      "draft": "What quantity and label dimensions should I use for the quarterly quote?"
+    }
+  },
+  "E281": {
+    "hash": "eab4b89b032eaaf40af8f3469d22a67e216c276b8f0dce8703d769f9b2a0367b",
+    "output": {
+      "category": "Order",
+      "confidence": 0.94,
+      "reason": "Issues a firm contract release.",
+      "history": "Finch Print orders monthly. Prior orders: 44. Prior claims: 4.",
+      "draft": "Please confirm the release quantity under R8 so I can check the booking details."
+    }
+  },
+  "E282": {
+    "hash": "1ee3c7e1f118e2871d81811ee474af34daae362409b5bee5597ce7521498e561",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.97,
+      "reason": "Asks about immediate collection.",
+      "history": "Pine Retail orders weekly. Prior orders: 2. Prior claims: 3.",
+      "draft": "Please send the consignment ID so I can check whether depot pickup is available."
+    }
+  },
+  "E283": {
+    "hash": "f69c828985c35b50b27507ff0ac9c87da1719ec827ebed05b2bb8af840ca4f88",
+    "output": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "Changes goods before dispatch.",
+      "history": "Moss Supply orders monthly. Prior orders: 20. Prior claims: 4.",
+      "draft": "Please send the PO so I can check the colour change before confirming timing."
+    }
+  },
+  "E284": {
+    "hash": "43d4be484c2e014e1be4c96504f57ea58ceac49b930f828f8434128d926400ce",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.68,
+      "reason": "Likely chasing a partial shipment.",
+      "history": "Ivory Logistics orders weekly. Prior orders: 31. Prior claims: 5.",
+      "draft": "Could you share the shipment reference and quantity received so I can trace the balance?"
+    }
+  },
+  "E285": {
+    "hash": "4ea0e67d95c7f937820ab3df76b53480f86985a94a5d687d722531cf41d1c11e",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.99,
+      "reason": "Requests delivery evidence.",
+      "history": "Northbank Supply orders weekly. Prior orders: 5. Prior claims: 0.",
+      "draft": "Please share the receiving site and shipment ID so I can request yesterday\u2019s receipt."
+    }
+  },
+  "E286": {
+    "hash": "9a5bcc39b8b444d97bb0642efc91cee28899c26987fae23d7cd4ac704c4b3966",
+    "output": {
+      "category": "Order",
+      "confidence": 0.97,
+      "reason": "Reserves inventory.",
+      "history": "Finch Print orders monthly. Prior orders: 44. Prior claims: 4.",
+      "draft": "Which product code and collection date should I check for the 50 Glasgow cases?"
+    }
+  },
+  "E287": {
+    "hash": "2e2bab16ef11340871e974902cd07cdef3eb4bd42e97af484a2ff0d518811bd3",
+    "output": {
+      "category": "Price",
+      "confidence": 0.99,
+      "reason": "Asks about future rates.",
+      "history": "Maple Print orders weekly. Prior orders: 25. Prior claims: 5.",
+      "draft": "Please share the product code and smaller quantity so I can check the rate without the pallet discount."
+    }
+  },
+  "E288": {
+    "hash": "d2162cc30095a2bb70352d4636772a866c58b007224f1ae58e88d65a37d49bf7",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.99,
+      "reason": "Requests immediate driver coordination.",
+      "history": "Northbank Supply orders weekly. Prior orders: 5. Prior claims: 0.",
+      "draft": "Please send the vehicle reference and gate number so I can relay the urgent wait request."
+    }
+  },
+  "E289": {
+    "hash": "a6e47fea01924a9bf3328b764cf511b3315c1229d760098bd4a33dd52dd8292e",
+    "output": {
+      "category": "Price",
+      "confidence": 0.98,
+      "reason": "Needs costs before committing.",
+      "history": "Rowan Retail orders weekly. Prior orders: 73. Prior claims: 3.",
+      "draft": "Please send the destination and box specification so I can price Friday delivery for 12 boxes."
+    }
+  },
+  "E290": {
+    "hash": "87e1d834d6f6c26ccb372497ab5891e41f93b4c0a52cdd2e1f439c68c0465365",
+    "output": {
+      "category": "Price",
+      "confidence": 0.66,
+      "reason": "Likely asks about tax treatment.",
+      "history": "Northbank Supply orders weekly. Prior orders: 5. Prior claims: 0.",
+      "draft": "Which quoted amount do you mean? I\u2019ll check whether tax is included."
+    }
+  },
+  "E291": {
+    "hash": "78458979b83a08c9c6fa0c8997e3e454323b8f8535aa57867d12a17e1e919c59",
+    "output": {
+      "category": "Order",
+      "confidence": 0.99,
+      "reason": "Submits a purchase order.",
+      "history": "Cedar Foods orders quarterly. Prior orders: 25. Prior claims: 4.",
+      "draft": "Please confirm the PO reference so I can check today\u2019s processing cutoff."
+    }
+  },
+  "E292": {
+    "hash": "161626b58f0b787f1306c16a5b1384aad1813d5250f38802656495888aaf9ed7",
+    "output": {
+      "category": "Price",
+      "confidence": 0.96,
+      "reason": "Asks for a spending threshold.",
+      "history": "Ridge Print orders weekly. Prior orders: 62. Prior claims: 1.",
+      "draft": "Please share your destination so I can check the free shipping threshold."
+    }
+  },
+  "E293": {
+    "hash": "c49b122c521cb96034dfabdc952c07b78ffd305f24b0e13331abcb16a88b4274",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.99,
+      "reason": "Escalates staff conduct.",
+      "history": "Ivory Logistics orders weekly. Prior orders: 31. Prior claims: 5.",
+      "draft": "I\u2019m sorry about your experience. What contact number and time should I pass to the manager?"
+    }
+  },
+  "E294": {
+    "hash": "3b15b018fc01e3cd81e9b66141a70e9c36b0c728b65e8d59a54772933d91c8c8",
+    "output": {
+      "category": "Complaint",
+      "confidence": 0.99,
+      "reason": "Investigation takes precedence over pricing.",
+      "history": "Cedar Foods orders quarterly. Prior orders: 25. Prior claims: 4.",
+      "draft": "I\u2019m sorry about the seals. Please send the lot code and failure photos so we can investigate before quoting replacements."
+    }
+  },
+  "E295": {
+    "hash": "935e56e97950e421c32c28c4c5171fb990521964009946d4b6d9623ce34e9593",
+    "output": {
+      "category": "Order",
+      "confidence": 0.99,
+      "reason": "Explicit separate purchase.",
+      "history": "Birch Retail orders weekly. Prior orders: 64. Prior claims: 1.",
+      "draft": "Please confirm the item code and destination for the separate 30 units. I can also trace the earlier shipment with its reference."
+    }
+  },
+  "E296": {
+    "hash": "1ab1e17baffed44b38f237402242929c40e5584e2d7d6041d0e988f1ef93a962",
+    "output": {
+      "category": "Price",
+      "confidence": 0.64,
+      "reason": "Likely negotiating terms.",
+      "history": "Ash Foods orders weekly. Prior orders: 56. Prior claims: 0.",
+      "draft": "Which quote and quantity should I check for a better rate?"
+    }
+  },
+  "E297": {
+    "hash": "476c0c64a777fde9d421f0599ffb62d83a4b38262a1609523391de370f8cf511",
+    "output": {
+      "category": "Order",
+      "confidence": 0.99,
+      "reason": "Repeats a purchase with a colour change.",
+      "history": "Dune Foods orders quarterly. Prior orders: 11. Prior claims: 0.",
+      "draft": "Please share last month\u2019s PO and the green shade code so I can check the repeat order."
+    }
+  },
+  "E298": {
+    "hash": "89859fedfa070f05ab12e374f8586ebe7575c9021c9ec20e1b7ee0ea69f6e264",
+    "output": {
+      "category": "Order",
+      "confidence": 0.98,
+      "reason": "Closes a PO balance.",
+      "history": "Granite Retail orders monthly. Prior orders: 42. Prior claims: 3.",
+      "draft": "I\u2019ll check the open balance on PO 916 before requesting closure."
+    }
+  },
+  "E299": {
+    "hash": "2e3c2f5ad62398592b6c7929e3d22787445f8aa332cd5c003ed784dd55a6d859",
+    "output": {
+      "category": "Delivery",
+      "confidence": 0.9,
+      "reason": "Relays directions to a driver.",
+      "history": "Anchor Print orders monthly. Prior orders: 17. Prior claims: 0.",
+      "draft": "Please send the delivery reference and street name so I can relay the entrance directions."
+    }
+  },
+  "E300": {
+    "hash": "a1f1eeb9759acffc5b0039f1c36a68c734c857a4e71dbf36a65f9cbc50aa14d0",
+    "output": {
+      "category": "Price",
+      "confidence": 0.98,
+      "reason": "Needs a fee breakdown before buying.",
+      "history": "Grove Supply orders quarterly. Prior orders: 48. Prior claims: 3.",
+      "draft": "Please share the quote number so I can request a breakdown of the fuel surcharge before you commit."
+    }
+  }
+}

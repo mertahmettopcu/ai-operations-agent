@@ -1,0 +1,5 @@
+.env
+.venv/
+__pycache__/
+reports/live*
+reports/review_backup_*.csv

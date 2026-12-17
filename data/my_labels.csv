@@ -1,0 +1,61 @@
+﻿id,email,my_label
+E241,We may need a credit later. For now can you trace the two missing pallets from 841?,Delivery
+E242,Any ETA yet?,Delivery
+E243,Lables peel off in the cold. Need a replacment asap.,Complaint
+E244,Our invoice lists three cases twice. Please reverse the extra line.,Complaint
+E245,Re: APPROVED. That was internal only. How long can you hold the rate?,Price
+E246,Can you price another batch too? Priority is a refund on the leaky cans from May.,Complaint
+E247,Quote looks steep but go ahead with 80 anyway. Can we talk discounts next month?,Order
+E248,"Yes, book both.",Order
+E249,"We recieved the wrog film again, can you fix this?",Complaint
+E250,What would 400 metres of kraft paper cost delivered to LS1?,Price
+E251,"If I said yes today, what would that do to the number at the bottom?",Price
+E252,"We need delivery Monday but before I sign, how much extra is the rush service?",Price
+E253,We might double the PO. Please just quote the extra 25 for now.,Price
+E254,Cancel the second one.,Order
+E255,Invocie 118 is 90 quid over the agred total. Pls amend.,Complaint
+E256,Please send the signed delivery slip for consignment 221.,Delivery
+E257,Portal says complete. Our gate log says otherwise. Who signed?,Complaint
+E258,The rest can come tomorrow. I need a credit for the crushed cartons today.,Complaint
+E259,The last order was late. Could you send a revised quote including a timed slot?,Price
+E260,Still broken. Refund please.,Complaint
+E261,Twice now your drivr has been rude to recieving. Escalate this.,Complaint
+E262,Please change line four of PO 603 to twelve packs.,Order
+E263,No replacement needed. Please log a formal quality incident against batch F8.,Complaint
+E264,"We need more rolls next month, but first where is the balance of this shipment?",Delivery
+E265,"Do you have a cheaper option? More urgently, please correct the duplicate charge on 192.",Complaint
+E266,Same dock as yesterday?,Delivery
+E267,Bags split down the seem. Need a retun label.,Complaint
+E268,Can you confirm whether the trade list includes VAT?,Price
+E269,Re: Cancel PO 41. Disregard my last note and leave the order open.,Order
+E270,"The courier found it, thanks. Now we need compensation for two lost shifts.",Complaint
+E271,We will reorder later. Please sort out the wrong logo on this run first.,Complaint
+E272,Has it left?,Delivery
+E273,Can you re-route the truk to gate B befor noon?,Delivery
+E274,Tracking for order 771 has stopped updating. Please check its location.,Delivery
+E275,No need to ship anything. Stop the weekly top-up until March.,Order
+E276,We can take ten cases if the numbers work. What’s your best rate including freight?,Price
+E277,We accept the rate. Add one pallet to 510 and let us know the new total.,Order
+E278,Make that six.,Order
+E279,Our delivry slot clashes with stocktake. Can we move it to tmrw?,Delivery
+E280,Please send a quote for a quarterly supply of thermal labels.,Price
+E281,Ignore the footer saying draft. This is our firm release against contract R8.,Order
+E282,We might claim later but right now can we collect the stranded goods ourselves?,Delivery
+E283,Price is fine. Swap the blue stock for white before dispatch and advise ETA.,Order
+E284,Where’s the rest?,Delivery
+E285,Need proof of delivry for yesterdays drop.,Delivery
+E286,Please reserve 50 cases for the Glasgow branch.,Order
+E287,"Your invoice is fine. For next time, what would we pay without the full pallet discount?",Price
+E288,We will take more next week. Can the driver wait ten minutes at our gate now?,Delivery
+E289,Can you deliver Friday? First I need the landed cost for 12 boxes.,Price
+E290,Net or gross?,Price
+E291,Pls proces the attched PO today.,Order
+E292,What is the minimum spend for free shipping?,Price
+E293,The goods are fine. The way your rep spoke to us wasn’t. I want a manager.,Complaint
+E294,Please quote a replacement eventually. For now I want a formal investigation into the failed seals.,Complaint
+E295,We’re still waiting for the old shipment. Please place a separate order for 30 more.,Order
+E296,Any wiggle room?,Price
+E297,Reordr last months batch but chnge to green.,Order
+E298,Please close out the unused quantity on PO 916.,Order
+E299,The map pin is wrong. It’s the entrance behind the bakery. Can you tell him?,Delivery
+E300,We’d like to order but finance needs a breakdown of the fuel surcharge first.,Price

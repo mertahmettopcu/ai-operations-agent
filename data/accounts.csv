@@ -1,0 +1,25 @@
+account,company,prior_orders,prior_claims,cadence
+C00,Willow Logistics,55,5,monthly
+C01,Ember Supply,63,1,monthly
+C02,Cedar Foods,25,4,quarterly
+C03,Westport Logistics,2,0,monthly
+C04,Ash Foods,56,0,weekly
+C05,Ivory Logistics,31,5,weekly
+C06,Clay Retail,54,4,monthly
+C07,Finch Print,44,4,monthly
+C08,Larch Print,49,0,weekly
+C09,Anchor Print,17,0,monthly
+C10,Lime Logistics,72,5,monthly
+C11,Birch Retail,64,1,weekly
+C12,Ridge Print,62,1,weekly
+C13,Tide Logistics,28,5,quarterly
+C14,Dune Foods,11,0,quarterly
+C15,Rowan Retail,73,3,weekly
+C16,Moss Supply,20,4,monthly
+C17,Grove Supply,48,3,quarterly
+C18,Granite Retail,42,3,monthly
+C19,Northbank Supply,5,0,weekly
+C20,Pine Retail,2,3,weekly
+C21,Shore Foods,68,1,quarterly
+C22,Flint Foods,42,4,quarterly
+C23,Maple Print,25,5,weekly
