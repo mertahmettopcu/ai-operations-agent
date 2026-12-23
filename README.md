@@ -1,6 +1,6 @@
 # AI Operations Agent
 
-**[Live demo](https://ai-operations-agent-zj6.streamlit.app/)** · runs on saved results from the live evaluation, no API calls.
+**[Live demo](https://mertahmettopcu.github.io/ai-operations-agent/)** · runs on saved results from the live evaluation, no API calls.
 
 ![Inbox view: the agent routes each email, shows the customer snapshot and drafts a reply](docs/inbox.png)
 
@@ -83,7 +83,7 @@ I rated 10 live drafts as the only reviewer, using the [review rubric](METHODS.m
 | Next step | 4.6 |
 | **Overall** | **4.6** |
 
-**E245** treated “that was internal only” as confirmation. **E247** and **E275** described actions as complete before they had happened. Staff should verify approval and check the order record before sending a reply.
+**E245** treated “that was internal only” as confirmation. **E247** described an order as being processed and **E275** promised to process a change, both before anyone had checked. Staff should verify approval and check the order record before sending a reply.
 
 ### Blind relabel by the author
 
@@ -93,12 +93,12 @@ I relabeled all 60 emails without seeing the assignment plan. I agreed with 59 o
 
 ### Review signals (exploratory)
 
-The most useful finding is that routing confidence does not vouch for the draft. E247 and E275 were routed correctly with 95% confidence, yet both drafts told the customer something had been done before anyone had checked. So the demo uses two separate signals to decide what a person looks at first.
+The most useful finding is that routing confidence does not vouch for the draft. E247 and E263 were routed correctly with 95% confidence, yet both drafts told the customer something had been done before anyone had checked. So the demo uses two separate signals to decide what a person looks at first.
 
 | Signal | Result on the 60 test emails |
 |---|---|
 | Routing confidence below 80% | 14 emails (23%), including both routing errors |
-| Draft states an action as done or promises a deadline ([rules](src/risk.py)) | 12 drafts. Of my 10 scored drafts, it flagged E247 and E275 and none of the 7 I rated 5 on grounding. It missed E252, which had a different problem. |
+| Draft states an action as done or promises a deadline ([rules](src/risk.py)) | 12 drafts. Of my 10 scored drafts, it flagged E247 and E275 and none of the 7 I rated 5 on grounding. It missed E252, which had a different problem. It also misses softer promises such as “We'll hold these” (E286). |
 
 Both are exploratory. I chose the 80% cut-off and wrote the rules after seeing these results, and two routing errors is a very small sample (95% interval for the catch rate: 16–100%). The next step is to freeze both and test them on a new batch of emails labelled before the run.
 
@@ -112,17 +112,18 @@ The human scores apply only to these drafts. A new live run writes new drafts an
 
 Start with staff review of every message. For example, a buyer who mentions a possible credit but wants missing pallets traced needs a delivery check first.
 
-The reviewed live run implies **93 seconds saved per email** under the assumptions below. The two routing errors add an average of two seconds per email. This is a planning scenario. Handling time was never measured.
+This run implies **67 seconds saved per email** under the assumptions below. This already subtracts the handoff for wrong routes and 60 extra seconds for each of the 26 of 60 emails with low confidence or a flagged draft. This is a planning scenario. Handling time was never measured.
 
 | Step | Assumed seconds |
 |---|---:|
 | Manual triage, history lookup and writing | 30 + 60 + 90 |
 | Check routing, verify history, edit and wait | 15 + 20 + 45 + 5 |
 | Extra handoff per wrong route | 60 |
+| Extra closer look per flagged or low-confidence email | 60 |
 
 The demo's **Manager view** turns this into a calculator: enter your own volume, handling times, staff cost and the share of released time a team can actually use. It separates released hours from realizable value and subtracts model cost.
 
-Subtract assisted time and the average handoff penalty from manual time. This assumes perfect manual routing. Measure actual handling time, reopens and transfers before changing staffing.
+Subtract assisted time, the average handoff penalty and the average closer look from manual time. This assumes perfect manual routing. Measure actual handling time, reopens and transfers before changing staffing.
 
 ## Limitations and next steps
 
@@ -134,7 +135,7 @@ Keep the SVM solely for comparison. Give the LLM no baseline prediction or targe
 
 ## How to run
 
-Use Python 3.11 or newer (tested on 3.12.0). Offline mode loads build fixtures from `data/llm_cache/`. It replaces the current report with a provisional replay.
+Use Python 3.11 or newer (tested on 3.12.0). Offline mode loads build fixtures from `data/llm_cache/`. It writes a provisional replay to `offline/` and leaves the reviewed live report in place.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -150,6 +151,6 @@ Set either `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` in your environment or local 
 python run.py --live
 ```
 
-This sends only the 60 test emails and matching account records to the provider. It generates fresh classifications, summaries and replies. It prints estimated API cost from reported tokens and updates this README, both matrices, routing errors, time estimate and demo data. [Cost assumptions](METHODS.md#api-cost)
+This sends only the 60 test emails and matching account records to the provider. It generates fresh classifications, summaries and replies. It prints estimated API cost from reported tokens and updates this README, both matrices, routing errors, time estimate and demo data. Run `python build_page.py` afterwards to refresh the static demo page. [Cost assumptions](METHODS.md#api-cost)
 
 A changed review sheet stays in place. New drafts then go to a separate review file. A failed API call stops the run without publishing partial scores.

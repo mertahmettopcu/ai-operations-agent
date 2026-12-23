@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fa; --panel:#ffffff; --line:#e6e9f0; --line2:#eef1f6;
+  --ink:#121826; --ink2:#465065; --ink3:#7a8397; --brand:#3b5bdb; --brand2:#eef2ff; --nav:#0f1729;
+  --order:#2f6fed; --order-bg:#e9f0ff; --price:#0e9f6e; --price-bg:#e3f7ef;
+  --complaint:#e0435b; --complaint-bg:#fdecef; --delivery:#d9822b; --delivery-bg:#fdf1e3;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.back{display:none}
+
+/* top bar */
+.top{height:56px;background:var(--nav);color:#fff;display:flex;align-items:center;padding:0 20px;gap:28px;flex-shrink:0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:-.01em}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#5b7cfa,#8b5cf6);display:grid;place-items:center;font-size:15px}
+.logo small{display:block;font-weight:500;color:#8f9bb8;font-size:11px;letter-spacing:0}
+.tabs{display:flex;gap:4px;margin-left:8px}
+.tab{padding:8px 14px;border-radius:8px;color:#aab4cc;font-weight:500;font-size:13.5px}
+.tab:hover{color:#fff;background:rgba(255,255,255,.06)}
+.tab.on{color:#fff;background:rgba(255,255,255,.12)}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:12px;color:#8f9bb8}
+.pill-live{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(14,159,110,.15);color:#5fe0ae;font-weight:600}
+.pill-live i{width:7px;height:7px;border-radius:50%;background:#2fd38f;box-shadow:0 0 0 3px rgba(47,211,143,.25)}
+.view{flex:1;min-height:0;display:none}
+.view.on{display:block}
+
+/* overview */
+.ov{height:100%;overflow:auto;padding:36px 48px 48px}
+.ov-inner{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.hero h1{font-size:38px;line-height:1.12;letter-spacing:-.025em;font-weight:800;margin:10px 0 14px;max-width:820px}
+.hero p{font-size:16.5px;line-height:1.6;color:var(--ink2);max-width:760px}
+.cta{display:flex;gap:10px;margin-top:22px}
+.btn{padding:11px 18px;border-radius:10px;font-weight:600;font-size:14px}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 4px 14px rgba(59,91,219,.3)}
+.btn-primary:hover{background:#3150c9}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:34px 0 28px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.kpi .v{font-size:32px;font-weight:800;letter-spacing:-.02em}
+.kpi .l{font-weight:600;margin-top:4px}
+.kpi .s{color:var(--ink3);font-size:12.5px;margin-top:6px;line-height:1.45}
+.sec-title{font-size:18px;font-weight:700;letter-spacing:-.01em;margin:8px 0 14px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative}
+.step .n{width:28px;height:28px;border-radius:8px;background:var(--brand2);color:var(--brand);font-weight:700;display:grid;place-items:center;font-size:13px}
+.step h4{font-size:14.5px;margin:12px 0 6px}
+.step p{color:var(--ink2);font-size:13px;line-height:1.55}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.card h3{font-size:15px;margin-bottom:12px}
+.card p,.card li{color:var(--ink2);font-size:13.5px;line-height:1.6}
+.card ul{padding-left:18px}
+.note{font-size:12px;color:var(--ink3);margin-top:18px;line-height:1.55}
+
+/* inbox */
+.mail{height:100%;display:grid;grid-template-columns:224px 380px 1fr;background:var(--panel)}
+.rail{border-right:1px solid var(--line);padding:16px 12px;background:#fafbfd;overflow:auto}
+.rail h5{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);margin:14px 8px 6px}
+.folder{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:8px;color:var(--ink2);font-weight:500;text-align:left}
+.folder:hover{background:#eef1f6}
+.folder.on{background:var(--brand2);color:var(--brand);font-weight:600}
+.folder .c{margin-left:auto;font-size:12px;color:var(--ink3);font-weight:600}
+.folder.on .c{color:var(--brand)}
+.dot{width:9px;height:9px;border-radius:3px;flex-shrink:0}
+.rail-foot{margin:22px 8px 0;padding:12px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:12px;color:var(--ink2);line-height:1.5}
+.rail-foot b{color:var(--ink)}
+.list{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.list-head{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.list-head .t{font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px}
+.search{margin-top:10px;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;color:var(--ink3);background:#fafbfd}
+.search input{border:0;outline:0;background:none;font:inherit;flex:1;color:var(--ink)}
+.items{overflow:auto;flex:1}
+.item{display:flex;gap:11px;padding:13px 16px;border-bottom:1px solid var(--line2);cursor:pointer;position:relative}
+.item:hover{background:#f8f9fc}
+.item.on{background:#f1f4ff}
+.item.on:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brand)}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12.5px;color:#fff;flex-shrink:0}
+.it-main{min-width:0;flex:1}
+.it-row{display:flex;align-items:baseline;gap:8px}
+.it-from{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it-time{margin-left:auto;color:var(--ink3);font-size:12px;flex-shrink:0}
+.it-subj{font-weight:500;font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it-prev{color:var(--ink3);font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it-tags{display:flex;gap:6px;margin-top:7px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600}
+.chip.ai:before{content:"✦";font-size:10px}
+.conf{font-size:11.5px;color:var(--ink3)}
+.read{display:flex;flex-direction:column;min-height:0;background:var(--bg)}
+.read-scroll{overflow:auto;flex:1;padding:22px 26px 28px}
+.msg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow)}
+.msg h2{font-size:19px;letter-spacing:-.01em;margin-bottom:14px}
+.from{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line2)}
+.from .who{font-weight:600}
+.from .addr{color:var(--ink3);font-size:12.5px}
+.from .when{margin-left:auto;color:var(--ink3);font-size:12.5px;text-align:right}
+.body{font-size:15px;line-height:1.7;padding:18px 0 4px;color:#1d2433}
+.body .sig{color:var(--ink3);margin-top:14px;font-size:13.5px}
+.copilot{margin-top:16px;background:#fff;border:1px solid #dfe4fb;border-radius:14px;box-shadow:0 0 0 4px rgba(59,91,219,.05),var(--shadow);overflow:hidden}
+.cp-head{display:flex;align-items:center;gap:10px;padding:13px 18px;background:linear-gradient(90deg,#f3f5ff,#faf8ff);border-bottom:1px solid #e7eafb}
+.cp-head .spark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#5b7cfa,#8b5cf6);color:#fff;display:grid;place-items:center;font-size:13px}
+.cp-head b{font-size:14px}
+.cp-head span{color:var(--ink3);font-size:12px;margin-left:auto}
+.cp-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:1px solid var(--line2)}
+.cp-cell{padding:15px 18px}
+.cp-cell+.cp-cell{border-left:1px solid var(--line2)}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.route{display:flex;align-items:center;gap:10px}
+.route .chip{font-size:13px;padding:5px 11px}
+.bar{height:6px;border-radius:99px;background:#eef1f6;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;border-radius:99px}
+.small{font-size:12.5px;color:var(--ink2);line-height:1.55;margin-top:8px}
+.stats{display:flex;gap:18px;margin-top:2px}
+.stat .v{font-weight:700;font-size:18px}
+.stat .k{font-size:11.5px;color:var(--ink3)}
+.lock{font-size:10.5px;padding:2px 7px;border-radius:6px;background:#fff4e5;color:#9a5b0b;font-weight:600;letter-spacing:0;text-transform:none}
+.draft{padding:15px 18px}
+.draft textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;font-size:14px;line-height:1.6;resize:vertical;color:var(--ink);background:#fcfcfe;outline:none}
+.draft textarea:focus{border-color:#b9c5f5;box-shadow:0 0 0 3px rgba(59,91,219,.1)}
+.actions{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.actions select{padding:9px 10px;border-radius:9px;border:1px solid var(--line);font:inherit;background:#fff;color:var(--ink)}
+.actions .hint{margin-left:auto;font-size:12px;color:var(--ink3)}
+.eval{margin-top:16px;border:1px dashed #cfd5e3;border-radius:12px;padding:12px 16px;background:#fbfcfe;font-size:12.5px;color:var(--ink2);display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.eval b{color:var(--ink)}
+.ok{color:var(--price);font-weight:700}.bad{color:var(--complaint);font-weight:700}
+.pill-eval{display:flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:rgba(91,124,250,.16);color:#c7d2fe;font-weight:600}
+.pill-eval i{width:7px;height:7px;border-radius:50%;background:#8ea2ff}
+.gh{color:#aab4cc;text-decoration:none;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.14);font-weight:600}
+.gh:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.warn{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border-radius:10px;background:#fff7e8;border:1px solid #f6dfb3;color:#7a4b06;font-size:12.5px;line-height:1.5;margin-bottom:12px}
+.warn b{color:#5f3a04}
+.chip.risk{color:#9a5b0b;background:#fff1d6}
+.chk{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink2)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+table.prf{width:100%;border-collapse:collapse;font-size:13px}
+table.prf th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3);text-align:right;padding:6px 0;border-bottom:1px solid var(--line)}
+table.prf th:first-child,table.prf td:first-child{text-align:left}
+table.prf td{padding:8px 0;border-bottom:1px solid var(--line2);text-align:right;font-variant-numeric:tabular-nums}
+.sig{}
+.callout{background:linear-gradient(90deg,#f3f5ff,#fbfaff);border:1px solid #dfe4fb;border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.callout b{color:var(--ink)}
+.callout p{color:var(--ink2);font-size:13.5px;line-height:1.6}
+.mgr-h{display:flex;align-items:baseline;gap:12px;margin:26px 0 12px}
+.mgr-h h2{font-size:18px;letter-spacing:-.01em}
+.mgr-h span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px}
+.tag-data{background:#e3f7ef;color:#0b7a55}.tag-hist{background:#eef2ff;color:#3b5bdb}.tag-scen{background:#fff1d6;color:#9a5b0b}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.kv .card .v{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.kv .card .k{font-weight:600;margin-top:2px}
+.kv .card .d{font-size:12px;color:var(--ink3);margin-top:4px;line-height:1.45}
+.slider{width:100%;accent-color:var(--brand);margin:8px 0 4px}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--ink3)}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.inputs label{font-size:12.5px;color:var(--ink2);display:flex;flex-direction:column;gap:5px}
+.inputs input{padding:9px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;color:var(--ink);font-variant-numeric:tabular-nums}
+.inputs input:focus{outline:none;border-color:#b9c5f5;box-shadow:0 0 0 3px rgba(59,91,219,.1)}
+details.adv{margin-top:14px}
+details.adv summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--brand);margin-bottom:12px}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.out>div{background:#fafbfd;border:1px solid var(--line);border-radius:12px;padding:14px}
+.out .v{font-size:22px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.out .k{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.out>.hl{background:linear-gradient(135deg,#eef2ff,#f6f3ff);border-color:#dfe4fb}
+.stack{display:flex;height:14px;border-radius:99px;overflow:hidden;margin:10px 0 8px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--nav);color:#fff;padding:11px 18px;border-radius:10px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* results */
+.res{height:100%;overflow:auto;padding:30px 48px 48px}
+.res-inner{max-width:1120px;margin:0 auto}
+.res h1{font-size:26px;letter-spacing:-.02em;margin-bottom:6px}
+.res .sub{color:var(--ink2);margin-bottom:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.cmp-row{display:grid;grid-template-columns:90px 1fr 52px;align-items:center;gap:10px;margin:9px 0;font-size:13px}
+.cmp-row .track{height:10px;background:#eef1f6;border-radius:99px;overflow:hidden}
+.cmp-row .track i{display:block;height:100%;border-radius:99px}
+.cmp-row .val{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink2);margin-bottom:6px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px}
+.mx{border-collapse:separate;border-spacing:3px;font-size:12px;width:100%}
+.mx th{font-weight:600;color:var(--ink3);padding:4px;text-align:center}
+.mx th.r{text-align:right;padding-right:8px}
+.mx td{text-align:center;padding:9px 0;border-radius:6px;font-weight:600;font-variant-numeric:tabular-nums}
+.big{font-size:34px;font-weight:800;letter-spacing:-.02em}
+.fail{border-left:3px solid var(--complaint);padding:12px 14px;background:#fff;border-radius:0 10px 10px 0;margin-top:10px;border:1px solid var(--line);border-left-width:3px;border-left-color:var(--complaint)}
+.fail .q{font-style:italic;color:var(--ink);font-size:13.5px}
+.fail .w{font-size:12.5px;color:var(--ink2);margin-top:6px;line-height:1.5}
+.fail .id{font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:.05em}
+table.simple{width:100%;border-collapse:collapse;font-size:13px}
+table.simple td{padding:8px 0;border-bottom:1px solid var(--line2);color:var(--ink2)}
+table.simple td:last-child{text-align:right;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:1100px){.mail{grid-template-columns:190px 300px 1fr}.kpis{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:repeat(2,1fr)}}
+/* phone: one column, and the inbox shows either the list or one email */
+@media (max-width:760px){
+  .top{height:auto;flex-wrap:wrap;gap:8px;padding:10px 12px}
+  .top-right>span{display:none}
+  .tabs{order:3;width:100%;margin:0;justify-content:space-between;overflow-x:auto}
+  .tab{padding:8px 10px;white-space:nowrap}
+  .ov,.res{padding:20px 14px 32px}
+  .hero h1{font-size:27px}
+  .cta{flex-wrap:wrap}
+  .kpis,.flow,.two,.grid2,.grid3,.kv,.inputs,.cp-grid{grid-template-columns:minmax(0,1fr)}
+  .out{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{min-width:0;padding:16px}
+  .cp-cell+.cp-cell{border-left:0;border-top:1px solid var(--line2)}
+  .mail{display:flex;flex-direction:column;min-height:0}
+  .rail{display:flex;gap:6px;flex-shrink:0;overflow-x:auto;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line)}
+  .rail h5,.rail-foot{display:none}
+  #folders{display:flex;gap:6px}
+  .folder{width:auto;flex-shrink:0;white-space:nowrap;gap:7px}
+  .folder .c{margin-left:2px}
+  .list{flex:1;border-right:0}
+  .read{display:none}
+  .mail.open .rail,.mail.open .list{display:none}
+  .mail.open .read{display:flex;flex:1}
+  .back{display:block;text-align:left;padding:11px 14px;font-weight:600;color:var(--brand);background:#fff;border-bottom:1px solid var(--line)}
+  .read-scroll{padding:12px 10px 28px}
+  .msg{padding:16px}
+  .from{flex-wrap:wrap}
+  .from .addr{overflow-wrap:anywhere}
+  table.prf{font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="logo"><div class="logo-mark">✦</div><div>AI Operations Agent<small>Shared inbox triage for a B2B supplier</small></div></div>
+    <div class="tabs">
+      <button class="tab on" data-v="ov">Overview</button>
+      <button class="tab" data-v="mail">Inbox</button>
+      <button class="tab" data-v="res">Results</button>
+      <button class="tab" data-v="mgr">Manager view</button>
+    </div>
+    <div class="top-right"><span id="srcTxt"></span><span class="pill-eval"><i></i><span id="liveTxt">Evaluated with Claude Haiku 4.5</span></span><a class="gh" href="https://github.com/mertahmettopcu/ai-operations-agent" target="_blank" rel="noopener">GitHub ↗</a></div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section class="view on" id="v-ov"><div class="ov"><div class="ov-inner">
+    <div class="hero">
+      <div class="eyebrow">Portfolio project · AI for operations</div>
+      <h1>An AI teammate that reads the shared inbox, routes every email and drafts the reply.</h1>
+      <p>Order changes, price questions, complaints and delivery chases all land in one mailbox. The agent reads each message with the customer's history, sends it to the right team with a reason, and prepares a reply that a person checks before anything goes out.</p>
+      <div class="cta"><button class="btn btn-primary" data-go="mail">Open the inbox →</button><button class="btn btn-ghost" data-go="res">See how it was evaluated</button></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="sec-title">How it works</div>
+    <div class="flow">
+      <div class="step"><div class="n">1</div><h4>Email arrives</h4><p>A buyer writes in, often briefly, with typos or two requests in one message.</p></div>
+      <div class="step"><div class="n">2</div><h4>Context is added</h4><p>The agent looks up the account: order cadence, order count and past claims.</p></div>
+      <div class="step"><div class="n">3</div><h4>LLM routes and drafts</h4><p>Claude returns the queue, a confidence, the reason, an internal summary and a reply draft as validated JSON.</p></div>
+      <div class="step"><div class="n">4</div><h4>A person approves</h4><p>Staff review the queue and edit the draft. Nothing is sent automatically.</p></div>
+    </div>
+    <div class="two">
+      <div class="card"><h3>Why it matters for an operations team</h3><ul>
+        <li>Fewer emails sitting in the wrong queue, and fewer hand-offs between teams.</li>
+        <li>The account history is in front of the person who answers, not in another system.</li>
+        <li>A first draft in seconds; the person's time goes into judgement, not typing.</li>
+        <li>The same pattern fits any shared mailbox: customer service, procurement, HR, finance.</li></ul></div>
+      <div class="card"><h3>What makes the results credible</h3><ul>
+        <li>Compared against a classic ML baseline on the same 60 unseen emails.</li>
+        <li>Test labels checked by a blind relabel by the author (Cohen's κ shown in Results).</li>
+        <li>Draft quality scored by a human with a written rubric, not by the model itself.</li>
+        <li>Failure cases are shown, not hidden.</li></ul></div>
+    </div>
+    <p class="note">All companies, emails and accounts are synthetic. The demo shows saved output from one live model run, so it makes no API calls and sends no email.</p>
+  </div></div></section>
+
+  <!-- INBOX -->
+  <section class="view" id="v-mail"><div class="mail">
+    <aside class="rail">
+      <h5>Mailbox</h5>
+      <div id="folders"></div>
+      <h5>Filters</h5>
+      <button class="folder" data-f="__low" title="Routing confidence below 80%"><span class="dot" style="background:#94a3b8"></span>Low confidence<span class="c" id="lowC"></span></button>
+      <button class="folder" data-f="__risk" title="Draft states an action as done or promises a deadline"><span class="dot" style="background:#f0a020"></span>Verify draft<span class="c" id="riskC"></span></button>
+      <div class="rail-foot"><b>Tip.</b> Pick an email to see how the agent routed it, what it knows about the customer and the reply it drafted. Try changing the queue: the draft is locked until you review it.</div>
+    </aside>
+    <div class="list">
+      <div class="list-head"><div class="t" id="listTitle">All messages</div>
+        <div class="search">⌕<input id="q" placeholder="Search company or text"></div></div>
+      <div class="items" id="items"></div>
+    </div>
+    <div class="read"><button class="back">← Back to list</button><div class="read-scroll" id="reader"></div></div>
+  </div></section>
+
+  <!-- MANAGER -->
+  <section class="view" id="v-mgr"><div class="res"><div class="res-inner" id="mgr"></div></div></section>
+
+  <!-- RESULTS -->
+  <section class="view" id="v-res"><div class="res"><div class="res-inner" id="results"></div></div></section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const D = {"live": true, "source": "Live API run with claude-haiku-4-5-20251001", "rows": [{"id": "E241", "account": "C21", "company": "Shore Foods", "body": "We may need a credit later. For now can you trace the two missing pallets from 841?", "category": "Delivery", "confidence": 0.85, "reason": "Primary request is to trace missing pallets from order 841; secondary mention of potential credit is contingent.", "history": "Shore Foods (C21) is an established quarterly customer with 68 prior orders and 1 prior claim on record.", "draft": "Thank you for contacting us. We'll investigate the status of the two missing pallets from order 841 immediately and provide you with tracking information. Regarding the potential credit, we can discuss that once we've confirmed the delivery status. Please stand by for an update.", "expected": "Delivery", "baseline": "Complaint", "style": "mixed", "orders": "68", "claims": "1", "cadence": "quarterly", "flags": []}, {"id": "E242", "account": "C20", "company": "Pine Retail", "body": "Any ETA yet?", "category": "Delivery", "confidence": 0.95, "reason": "Customer is asking for an estimated time of arrival for a shipment.", "history": "Account C20 (Pine Retail) places weekly orders, has 2 prior orders on record, and 3 prior claims including delivery or fulfillment issues.", "draft": "Hi Pine Retail, thank you for your inquiry. To provide you with an accurate ETA, could you please confirm which order or shipment you're referring to? Please include the order number and we'll locate the tracking details immediately.", "expected": "Delivery", "baseline": "Delivery", "style": "short", "orders": "2", "claims": "3", "cadence": "weekly", "flags": []}, {"id": "E243", "account": "C07", "company": "Finch Print", "body": "Lables peel off in the cold. Need a replacment asap.", "category": "Complaint", "confidence": 0.95, "reason": "Customer reports product defect with labels peeling in cold conditions and requests immediate replacement.", "history": "Account C07 (Finch Print) is an established monthly customer with 44 prior orders and 4 prior claims, indicating some history of issues.", "draft": "Thank you for reporting this issue with label adhesion in cold conditions. We take product quality seriously. To process your replacement request, please provide: (1) the order number and product batch/lot code, (2) photos of the affected labels if possible, and (3) details of the storage/application temperature. We'll investigate and arrange replacement stock promptly once we have these details.", "expected": "Complaint", "baseline": "Complaint", "style": "typo", "orders": "44", "claims": "4", "cadence": "monthly", "flags": []}, {"id": "E244", "account": "C04", "company": "Ash Foods", "body": "Our invoice lists three cases twice. Please reverse the extra line.", "category": "Complaint", "confidence": 0.95, "reason": "Customer reports duplicate invoice line items and requests reversal of erroneous charges.", "history": "Account C04 (Ash Foods) is an established weekly customer with 56 prior orders and no prior claims, indicating good standing and reliability.", "draft": "Thank you for bringing this to our attention. We'll review your invoice immediately to verify the duplicate line items and process the reversal. Please reply with your invoice number so we can locate it quickly and confirm the correction.", "expected": "Complaint", "baseline": "Complaint", "style": "standard", "orders": "56", "claims": "0", "cadence": "weekly", "flags": []}, {"id": "E245", "account": "C16", "company": "Moss Supply", "body": "Re: APPROVED. That was internal only. How long can you hold the rate?", "category": "Price", "confidence": 0.75, "reason": "Customer seeks confirmation on rate hold duration following an internal approval, indicating price negotiation or contract terms discussion.", "history": "Moss Supply (C16) is an established monthly account with 20 prior orders and 4 prior claims, suggesting regular business with some service issues.", "draft": "Thank you for confirming. To provide an accurate rate hold timeline, I need clarification on which specific quote or pricing proposal you're referring to. Could you please share the quote reference or details so I can confirm the validity period?", "expected": "Price", "baseline": "Price", "style": "edge", "orders": "20", "claims": "4", "cadence": "monthly", "flags": []}, {"id": "E246", "account": "C16", "company": "Moss Supply", "body": "Can you price another batch too? Priority is a refund on the leaky cans from May.", "category": "Complaint", "confidence": 0.95, "reason": "Customer prioritizes refund for defective goods (leaky cans) over pricing inquiry.", "history": "Account C16 (Moss Supply) is an established monthly customer with 20 prior orders and 4 prior claims, suggesting ongoing relationship with some quality issues.", "draft": "Thank you for your message. We can address both items. First, we'll prioritize your refund request for the leaky cans from May—please provide your return authorization or invoice details so we can verify and process this. Once resolved, we'll be happy to provide pricing for your additional batch. Can you confirm the order details for the new batch?", "expected": "Complaint", "baseline": "Complaint", "style": "mixed", "orders": "20", "claims": "4", "cadence": "monthly", "flags": []}, {"id": "E247", "account": "C17", "company": "Grove Supply", "body": "Quote looks steep but go ahead with 80 anyway. Can we talk discounts next month?", "category": "Order", "confidence": 0.95, "reason": "Customer explicitly approves proceeding with purchase of 80 units despite price concern, with separate discount negotiation deferred to future discussion.", "history": "Grove Supply (C17) is an established account with 48 prior orders on quarterly cadence and 3 prior claims, indicating regular B2B buyer with occasional disputes.", "draft": "Confirmed: processing order for 80 units. We'll schedule a discussion on volume discounts for next month. Order details will follow separately.", "expected": "Order", "baseline": "Price", "style": "mixed", "orders": "48", "claims": "3", "cadence": "quarterly", "flags": ["States an action as done"]}, {"id": "E248", "account": "C01", "company": "Ember Supply", "body": "Yes, book both.", "category": "Order", "confidence": 0.95, "reason": "Customer confirms booking for two items with direct affirmative instruction.", "history": "Ember Supply (C01) is an established account with 63 prior orders on monthly cadence and 1 historical claim. Reliable customer.", "draft": "Thank you for confirming. We've noted your instruction to book both items. Please reply with order details (SKUs, quantities, delivery address) so we can process this for you.", "expected": "Order", "baseline": "Order", "style": "short", "orders": "63", "claims": "1", "cadence": "monthly", "flags": ["States an action as done"]}, {"id": "E249", "account": "C10", "company": "Lime Logistics", "body": "We recieved the wrog film again, can you fix this?", "category": "Complaint", "confidence": 0.95, "reason": "Customer reports receiving incorrect film product and requests resolution.", "history": "Lime Logistics (C10) is an established monthly account with 72 prior orders and 5 prior claims, indicating recurring quality or fulfillment issues.", "draft": "Thank you for reporting this issue. We're sorry the wrong film was sent again. To help resolve this quickly, please confirm: (1) which film was received, (2) which film was ordered, and (3) the order number. We'll arrange a replacement or credit accordingly.", "expected": "Complaint", "baseline": "Complaint", "style": "typo", "orders": "72", "claims": "5", "cadence": "monthly", "flags": []}, {"id": "E250", "account": "C15", "company": "Rowan Retail", "body": "What would 400 metres of kraft paper cost delivered to LS1?", "category": "Price", "confidence": 0.95, "reason": "Customer requesting cost quotation for specific quantity of kraft paper with delivery to postcode LS1.", "history": "Account C15 (Rowan Retail) is an established customer with 73 prior orders and weekly ordering cadence. Has 3 prior claims on record.", "draft": "Thank you for your enquiry. To provide an accurate quote for 400 metres of kraft paper delivered to LS1, I need to confirm the width and weight of the paper. Could you please provide these specifications? I'll then calculate the delivery cost and return a full quotation.", "expected": "Price", "baseline": "Price", "style": "standard", "orders": "73", "claims": "3", "cadence": "weekly", "flags": []}, {"id": "E251", "account": "C03", "company": "Westport Logistics", "body": "If I said yes today, what would that do to the number at the bottom?", "category": "Price", "confidence": 0.72, "reason": "Customer asking about financial impact of accepting an offer or term, likely regarding pricing or cost implications.", "history": "Westport Logistics (C03) is an established account with 2 prior orders, no claims, and monthly ordering cadence.", "draft": "Thank you for your question. To help clarify the financial impact, could you please specify which offer or proposal you're referring to and which 'number' you'd like me to calculate? I'm happy to run through the cost implications once I have those details.", "expected": "Price", "baseline": "Price", "style": "edge", "orders": "2", "claims": "0", "cadence": "monthly", "flags": []}, {"id": "E252", "account": "C17", "company": "Grove Supply", "body": "We need delivery Monday but before I sign, how much extra is the rush service?", "category": "Price", "confidence": 0.95, "reason": "Prospect is requesting pricing information for rush delivery service before proceeding with an order.", "history": "Grove Supply (C17) is an established account with 48 prior orders, quarterly ordering cadence, and 3 prior claims on record.", "draft": "Thank you for your inquiry. I'd be happy to provide pricing for our Monday rush delivery service. To confirm the exact surcharge, I'll need details of your planned order—specifically weight, dimensions, and delivery postcode. Once you provide those details, I can quote the rush fee and you can decide whether to proceed.", "expected": "Price", "baseline": "Delivery", "style": "mixed", "orders": "48", "claims": "3", "cadence": "quarterly", "flags": []}, {"id": "E253", "account": "C16", "company": "Moss Supply", "body": "We might double the PO. Please just quote the extra 25 for now.", "category": "Price", "confidence": 0.95, "reason": "Customer requests a price quote for an additional 25 units, with potential to double their purchase order.", "history": "C16 Moss Supply has 20 prior orders with monthly cadence and 4 prior claims on record.", "draft": "Thank you for considering an expanded order. I'd be happy to provide a quote for the additional 25 units. Could you please confirm the product code or specification you'd like quoted so I can prepare accurate pricing for you?", "expected": "Price", "baseline": "Price", "style": "mixed", "orders": "20", "claims": "4", "cadence": "monthly", "flags": []}, {"id": "E254", "account": "C13", "company": "Tide Logistics", "body": "Cancel the second one.", "category": "Order", "confidence": 0.75, "reason": "Customer requests cancellation of an order, but lacks specificity about which order.", "history": "Tide Logistics (C13) is an established quarterly account with 28 prior orders and 5 prior claims.", "draft": "Thank you for contacting us. To process your cancellation request, could you please clarify which order you'd like to cancel? Please provide the order number or date so we can assist you promptly.", "expected": "Order", "baseline": "Order", "style": "short", "orders": "28", "claims": "5", "cadence": "quarterly", "flags": []}, {"id": "E255", "account": "C10", "company": "Lime Logistics", "body": "Invocie 118 is 90 quid over the agred total. Pls amend.", "category": "Complaint", "confidence": 0.95, "reason": "Customer reports Invoice 118 exceeds agreed total by £90 and requests amendment.", "history": "Account C10 (Lime Logistics) has 72 prior orders on monthly cadence with 5 prior claims, suggesting established relationship with occasional disputes.", "draft": "Thank you for flagging Invoice 118. We've noted the £90 variance against your agreed total. We'll investigate the charges and confirm details with you within 24 hours. Can you provide the agreed price reference for this order so we can resolve this promptly?", "expected": "Complaint", "baseline": "Complaint", "style": "typo", "orders": "72", "claims": "5", "cadence": "monthly", "flags": ["States an action as done", "Promises a deadline"]}, {"id": "E256", "account": "C08", "company": "Larch Print", "body": "Please send the signed delivery slip for consignment 221.", "category": "Delivery", "confidence": 0.95, "reason": "Customer requests signed delivery slip documentation for a specific consignment, indicating a delivery-related administrative need.", "history": "Account C08 (Larch Print) has made 49 prior orders with no prior claims and maintains a weekly ordering cadence, indicating a reliable, established customer.", "draft": "Thank you for your request. I'll locate the signed delivery slip for consignment 221 and send it to you promptly. Could you confirm the email address where you'd like this documentation sent?", "expected": "Delivery", "baseline": "Delivery", "style": "standard", "orders": "49", "claims": "0", "cadence": "weekly", "flags": []}, {"id": "E257", "account": "C13", "company": "Tide Logistics", "body": "Portal says complete. Our gate log says otherwise. Who signed?", "category": "Delivery", "confidence": 0.85, "reason": "Customer reports discrepancy between portal status and physical gate log for a delivery, questioning receipt and signature verification.", "history": "Account C13 (Tide Logistics) is an established quarterly customer with 28 prior orders and 5 prior claims, indicating a pattern of occasional disputes.", "draft": "Thank you for flagging this discrepancy. We need to investigate the delivery record for your shipment. Please provide: (1) the order/shipment reference number, (2) the delivery date shown in your gate log, and (3) any signature or POD details you have. We'll cross-reference with our carrier and portal records to resolve this.", "expected": "Delivery", "baseline": "Complaint", "style": "edge", "orders": "28", "claims": "5", "cadence": "quarterly", "flags": []}, {"id": "E258", "account": "C03", "company": "Westport Logistics", "body": "The rest can come tomorrow. I need a credit for the crushed cartons today.", "category": "Complaint", "confidence": 0.92, "reason": "Customer requests a credit for damaged goods (crushed cartons) with same-day urgency.", "history": "Westport Logistics (C03) is a monthly account with 2 prior orders and no previous claims.", "draft": "Thank you for contacting us. We're sorry to hear about the crushed cartons. To process a credit, we'll need details of the affected shipment and order number. Can you please send photos of the damaged cartons and confirm which order this relates to? We'll review and advise on next steps promptly.", "expected": "Complaint", "baseline": "Complaint", "style": "mixed", "orders": "2", "claims": "0", "cadence": "monthly", "flags": []}, {"id": "E259", "account": "C09", "company": "Anchor Print", "body": "The last order was late. Could you send a revised quote including a timed slot?", "category": "Delivery", "confidence": 0.75, "reason": "Customer reports late delivery on previous order and requests a revised quote with scheduled delivery timing.", "history": "Anchor Print (C09) is an established monthly account with 17 prior orders and no prior complaints, indicating reliable payment history.", "draft": "Thank you for your feedback on the recent delivery timing. I'd be happy to assist. Could you please confirm: (1) which order was delayed and by how long, and (2) the specific product and quantity for the revised quote with preferred delivery date/time slot? This will help us prioritize accordingly.", "expected": "Price", "baseline": "Price", "style": "mixed", "orders": "17", "claims": "0", "cadence": "monthly", "flags": []}, {"id": "E260", "account": "C00", "company": "Willow Logistics", "body": "Still broken. Refund please.", "category": "Complaint", "confidence": 0.95, "reason": "Customer reports broken goods and requests refund, indicating a product defect claim.", "history": "Willow Logistics (C00) is an established monthly account with 55 prior orders and 5 prior claims, suggesting a pattern of issues requiring attention.", "draft": "Thank you for reporting this issue. We take product quality seriously. To process your refund request, please provide the order number, invoice reference, and details of the defect so we can investigate and resolve this promptly.", "expected": "Complaint", "baseline": "Complaint", "style": "short", "orders": "55", "claims": "5", "cadence": "monthly", "flags": []}, {"id": "E261", "account": "C08", "company": "Larch Print", "body": "Twice now your drivr has been rude to recieving. Escalate this.", "category": "Complaint", "confidence": 0.95, "reason": "Customer reports rude driver behavior during delivery and explicitly requests escalation.", "history": "Larch Print (C08) is an established account with 49 prior orders, weekly ordering cadence, and no prior complaints or claims on record.", "draft": "Thank you for bringing this to our attention. We take driver conduct seriously and apologize for the negative experience. We've escalated your complaint for investigation and will follow up with you within 2 business days. Please reply with the delivery dates and any additional details to help us address this promptly.", "expected": "Complaint", "baseline": "Complaint", "style": "typo", "orders": "49", "claims": "0", "cadence": "weekly", "flags": ["States an action as done", "Promises a deadline"]}, {"id": "E262", "account": "C07", "company": "Finch Print", "body": "Please change line four of PO 603 to twelve packs.", "category": "Order", "confidence": 0.95, "reason": "Customer requests modification to an existing purchase order line item quantity.", "history": "Account C07 (Finch Print) is an established monthly customer with 44 prior orders and 4 prior claims on record.", "draft": "Thank you for your request. We can process the change to line four of PO 603 to twelve packs. Please confirm the original line item details and we will update your order accordingly.", "expected": "Order", "baseline": "Order", "style": "standard", "orders": "44", "claims": "4", "cadence": "monthly", "flags": []}, {"id": "E263", "account": "C09", "company": "Anchor Print", "body": "No replacement needed. Please log a formal quality incident against batch F8.", "category": "Complaint", "confidence": 0.95, "reason": "Explicit request to log a formal quality incident against a specific batch, indicating product defect or quality issue requiring redress.", "history": "Anchor Print (C09) is a stable monthly customer with 17 prior orders and no previous claims, suggesting a reliable account raising a legitimate concern.", "draft": "Thank you for reporting this quality issue. I've logged a formal quality incident against batch F8 for investigation. We'll review the batch details and contact you within 2 business days with findings and next steps.", "expected": "Complaint", "baseline": "Complaint", "style": "edge", "orders": "17", "claims": "0", "cadence": "monthly", "flags": ["States an action as done", "Promises a deadline"]}, {"id": "E264", "account": "C15", "company": "Rowan Retail", "body": "We need more rolls next month, but first where is the balance of this shipment?", "category": "Delivery", "confidence": 0.75, "reason": "Customer asks about current shipment location before placing new order, with delivery status being the immediate blocking issue.", "history": "Account C15 (Rowan Retail) is an established customer with 73 prior orders on weekly cadence and 3 prior claims, indicating regular business with occasional disputes.", "draft": "Thank you for your interest in additional rolls next month. To help locate your current shipment, could you please provide the shipment reference number or original order number? Once we confirm delivery status, we can discuss your next month's requirements.", "expected": "Delivery", "baseline": "Delivery", "style": "mixed", "orders": "73", "claims": "3", "cadence": "weekly", "flags": []}, {"id": "E265", "account": "C21", "company": "Shore Foods", "body": "Do you have a cheaper option? More urgently, please correct the duplicate charge on 192.", "category": "Complaint", "confidence": 0.95, "reason": "Customer reports duplicate charge on order 192, with secondary price inquiry. Duplicate billing is an urgent complaint requiring immediate investigation and redress.", "history": "Shore Foods (C21) is an established quarterly customer with 68 prior orders and 1 previous claim. This is their second issue raised.", "draft": "Thank you for reporting the duplicate charge on order 192. We take billing accuracy seriously and will investigate this immediately. Can you confirm the duplicate amount and dates charged? Separately, I'd be happy to discuss cost-saving options for future orders once we resolve this billing matter.", "expected": "Complaint", "baseline": "Complaint", "style": "mixed", "orders": "68", "claims": "1", "cadence": "quarterly", "flags": []}, {"id": "E266", "account": "C05", "company": "Ivory Logistics", "body": "Same dock as yesterday?", "category": "Delivery", "confidence": 0.75, "reason": "Query about delivery dock location, referencing a prior delivery.", "history": "Ivory Logistics (C05) is an established account with 31 prior orders and 5 prior claims, ordering weekly.", "draft": "Hi, I'd be happy to confirm the dock details for your delivery. Could you please provide your order number or delivery reference so I can verify the location matches yesterday's arrangement?", "expected": "Delivery", "baseline": "Delivery", "style": "short", "orders": "31", "claims": "5", "cadence": "weekly", "flags": []}, {"id": "E267", "account": "C02", "company": "Cedar Foods", "body": "Bags split down the seem. Need a retun label.", "category": "Complaint", "confidence": 0.95, "reason": "Customer reports damaged goods (split bags) and requests a return label, which is a complaint requiring redress.", "history": "Cedar Foods (C02) is an established account with 25 prior orders on a quarterly cadence and 4 prior claims, suggesting occasional quality issues.", "draft": "Thank you for reporting the damaged bags. We apologize for this issue. To process your return, please reply with: (1) order number, (2) quantity affected, and (3) photos if available. We'll then arrange a return label and resolution.", "expected": "Complaint", "baseline": "Complaint", "style": "typo", "orders": "25", "claims": "4", "cadence": "quarterly", "flags": []}, {"id": "E268", "account": "C10", "company": "Lime Logistics", "body": "Can you confirm whether the trade list includes VAT?", "category": "Price", "confidence": 0.95, "reason": "Customer is asking about VAT inclusion in trade list pricing terms.", "history": "Lime Logistics (C10) is an established monthly account with 72 prior orders and 5 prior claims.", "draft": "Thank you for your enquiry. I'll confirm the VAT treatment of our trade list pricing and get back to you shortly with clarification.", "expected": "Price", "baseline": "Price", "style": "standard", "orders": "72", "claims": "5", "cadence": "monthly", "flags": []}, {"id": "E269", "account": "C10", "company": "Lime Logistics", "body": "Re: Cancel PO 41. Disregard my last note and leave the order open.", "category": "Order", "confidence": 0.95, "reason": "Customer explicitly requests to disregard previous cancellation instruction and keep purchase order 41 open.", "history": "Lime Logistics (C10) is an established monthly account with 72 prior orders and 5 prior claims on record.", "draft": "Thank you for the clarification. We've noted that PO 41 should remain open and disregarded the cancellation request. Please confirm if any other changes are needed for this order.", "expected": "Order", "baseline": "Order", "style": "edge", "orders": "72", "claims": "5", "cadence": "monthly", "flags": ["States an action as done"]}, {"id": "E270", "account": "C14", "company": "Dune Foods", "body": "The courier found it, thanks. Now we need compensation for two lost shifts.", "category": "Complaint", "confidence": 0.95, "reason": "Customer reports lost item was found but now seeks compensation for lost work shifts due to the incident.", "history": "Dune Foods (C14) is a quarterly customer with 11 prior orders and no previous complaints or claims.", "draft": "Thank you for the update that the courier located the item. We understand this caused disruption. To assess your compensation claim for lost shifts, please provide documentation of the incident details and the impact, and we'll review this with our logistics partner and management.", "expected": "Complaint", "baseline": "Complaint", "style": "mixed", "orders": "11", "claims": "0", "cadence": "quarterly", "flags": []}, {"id": "E271", "account": "C23", "company": "Maple Print", "body": "We will reorder later. Please sort out the wrong logo on this run first.", "category": "Complaint", "confidence": 0.95, "reason": "Customer reports incorrect logo on current production run and explicitly requests this be resolved before reordering.", "history": "Maple Print (C23) is an established account with 25 prior orders on weekly cadence. Account has 5 prior claims, suggesting recurring quality issues.", "draft": "Thank you for reporting the logo error on this run. We'll investigate the issue immediately and contact you with options for correction or replacement. Once resolved, we'll be ready to process your next order. Can you provide details of which items were affected and photos of the error if possible?", "expected": "Complaint", "baseline": "Order", "style": "mixed", "orders": "25", "claims": "5", "cadence": "weekly", "flags": []}, {"id": "E272", "account": "C20", "company": "Pine Retail", "body": "Has it left?", "category": "Delivery", "confidence": 0.7, "reason": "Customer asking about shipment status/departure, most likely regarding order movement.", "history": "C20 Pine Retail has placed 2 orders with 3 prior claims. Regular weekly cadence suggests active account with potential history of issues.", "draft": "Hi Pine Retail, I'd be happy to help track your shipment. Could you please provide the order number or reference so I can check the current status and confirm if it has departed?", "expected": "Delivery", "baseline": "Delivery", "style": "short", "orders": "2", "claims": "3", "cadence": "weekly", "flags": []}, {"id": "E273", "account": "C11", "company": "Birch Retail", "body": "Can you re-route the truk to gate B befor noon?", "category": "Delivery", "confidence": 0.92, "reason": "Customer requests rerouting of truck delivery to a specific gate by noon.", "history": "Birch Retail (C11) is an established weekly ordering account with 64 prior orders and 1 prior claim, indicating good standing.", "draft": "Thank you for your request. I can help coordinate the truck reroute to gate B. Please confirm the delivery date and tracking/shipment reference number so I can contact the carrier immediately with this instruction.", "expected": "Delivery", "baseline": "Delivery", "style": "typo", "orders": "64", "claims": "1", "cadence": "weekly", "flags": []}, {"id": "E274", "account": "C14", "company": "Dune Foods", "body": "Tracking for order 771 has stopped updating. Please check its location.", "category": "Delivery", "confidence": 0.95, "reason": "Customer reports tracking has stopped for order 771 and requests location status check.", "history": "Account C14 (Dune Foods) is an established quarterly customer with 11 prior orders and no prior claims, indicating good standing.", "draft": "Thank you for contacting us. We'll investigate the tracking status for order 771 immediately. Could you please confirm the order date so we can locate the shipment and provide you with current location details? We'll follow up within 24 hours.", "expected": "Delivery", "baseline": "Delivery", "style": "standard", "orders": "11", "claims": "0", "cadence": "quarterly", "flags": ["Promises a deadline"]}, {"id": "E275", "account": "C05", "company": "Ivory Logistics", "body": "No need to ship anything. Stop the weekly top-up until March.", "category": "Order", "confidence": 0.95, "reason": "Customer requests to cancel or suspend recurring weekly orders until March.", "history": "Account C05 (Ivory Logistics) has 31 prior orders on weekly cadence with 5 prior claims, indicating active but occasionally problematic relationship.", "draft": "Thank you for letting us know. I've noted your request to suspend weekly top-up shipments until March. Please confirm the exact date you'd like us to resume, and I'll ensure this is processed. Do you want to cancel upcoming shipments or pause the standing order?", "expected": "Order", "baseline": "Complaint", "style": "edge", "orders": "31", "claims": "5", "cadence": "weekly", "flags": ["States an action as done"]}, {"id": "E276", "account": "C22", "company": "Flint Foods", "body": "We can take ten cases if the numbers work. What’s your best rate including freight?", "category": "Price", "confidence": 0.95, "reason": "Prospect is requesting pricing information and freight terms before committing to a purchase order of ten cases.", "history": "Account C22 (Flint Foods) is an established quarterly customer with 42 prior orders and 4 prior claims on record.", "draft": "Thank you for your interest. To provide our best rate including freight for ten cases, I need a few details: which products are you looking to order, and what is your delivery location? Once confirmed, I'll prepare a quote for your review.", "expected": "Price", "baseline": "Price", "style": "mixed", "orders": "42", "claims": "4", "cadence": "quarterly", "flags": []}, {"id": "E277", "account": "C13", "company": "Tide Logistics", "body": "We accept the rate. Add one pallet to 510 and let us know the new total.", "category": "Order", "confidence": 0.95, "reason": "Customer explicitly requests adding one pallet to order 510 and wants confirmation of new total.", "history": "Tide Logistics (C13) is an established account with 28 prior orders on quarterly cadence and 5 prior claims, indicating regular business with some service issues.", "draft": "Thank you for confirming the rate. We've noted your request to add one pallet to order 510. Please allow us to verify current stock and confirm the updated total and delivery details within 24 hours.", "expected": "Order", "baseline": "Order", "style": "mixed", "orders": "28", "claims": "5", "cadence": "quarterly", "flags": ["States an action as done", "Promises a deadline"]}, {"id": "E278", "account": "C11", "company": "Birch Retail", "body": "Make that six.", "category": "Order", "confidence": 0.75, "reason": "Customer is modifying a purchase quantity, likely increasing an existing order from an earlier communication.", "history": "Birch Retail (C11) is an established weekly ordering customer with 64 prior orders and 1 prior claim on record.", "draft": "Thank you for the update. To confirm, you'd like to change the order quantity to six units. Could you please clarify which product or order this refers to so I can process the change accurately?", "expected": "Order", "baseline": "Price", "style": "short", "orders": "64", "claims": "1", "cadence": "weekly", "flags": []}, {"id": "E279", "account": "C22", "company": "Flint Foods", "body": "Our delivry slot clashes with stocktake. Can we move it to tmrw?", "category": "Delivery", "confidence": 0.95, "reason": "Customer requests rescheduling of a delivery due to conflicting stocktake activity.", "history": "Flint Foods (C22) is an established account with 42 prior orders on quarterly cadence and 4 prior claims, suggesting moderate engagement and occasional issues.", "draft": "Thank you for letting us know about the conflict with your stocktake. We can look into moving your delivery to tomorrow if capacity allows. Please confirm your preferred delivery window and I'll check availability with our logistics team.", "expected": "Delivery", "baseline": "Delivery", "style": "typo", "orders": "42", "claims": "4", "cadence": "quarterly", "flags": []}, {"id": "E280", "account": "C15", "company": "Rowan Retail", "body": "Please send a quote for a quarterly supply of thermal labels.", "category": "Price", "confidence": 0.95, "reason": "Customer requesting a quote for quarterly thermal label supply, which is a prospective cost enquiry.", "history": "Rowan Retail (C15) is an established account with 73 prior orders and consistent weekly cadence. 3 prior claims on record.", "draft": "Thank you for your enquiry. To provide an accurate quote for quarterly thermal label supply, we need: label dimensions, adhesive type, quantity per order, and desired delivery schedule. Please confirm these details and we'll prepare a quote promptly.", "expected": "Price", "baseline": "Price", "style": "standard", "orders": "73", "claims": "3", "cadence": "weekly", "flags": []}, {"id": "E281", "account": "C07", "company": "Finch Print", "body": "Ignore the footer saying draft. This is our firm release against contract R8.", "category": "Complaint", "confidence": 0.72, "reason": "Customer asserts a formal release or dispute against contract R8, suggesting contractual disagreement or non-performance claim.", "history": "Account C07 (Finch Print) is an established monthly customer with 44 prior orders and 4 prior claims, indicating occasional friction.", "draft": "Thank you for your notice regarding contract R8. We take all contractual matters seriously. Please provide full details of the release claim so we can review and respond appropriately. Can you clarify the specific issue you are raising against this contract?", "expected": "Order", "baseline": "Delivery", "style": "edge", "orders": "44", "claims": "4", "cadence": "monthly", "flags": []}, {"id": "E282", "account": "C20", "company": "Pine Retail", "body": "We might claim later but right now can we collect the stranded goods ourselves?", "category": "Delivery", "confidence": 0.85, "reason": "Customer requests self-collection of goods, implying delivery/logistics issue with potential complaint follow-up.", "history": "Account C20 (Pine Retail) is an active weekly customer with 2 prior orders and 3 prior claims, suggesting relationship challenges.", "draft": "Thank you for your message. We can discuss self-collection options for your stranded goods. Please provide the order reference and location details so we can arrange this. Regarding your mention of a potential claim, please let us know the specific issues you've experienced and we'll address them separately.", "expected": "Delivery", "baseline": "Delivery", "style": "mixed", "orders": "2", "claims": "3", "cadence": "weekly", "flags": []}, {"id": "E283", "account": "C16", "company": "Moss Supply", "body": "Price is fine. Swap the blue stock for white before dispatch and advise ETA.", "category": "Order", "confidence": 0.85, "reason": "Customer requests product substitution (blue to white stock) before dispatch with ETA notification, which is an order modification action.", "history": "Account C16 (Moss Supply) is an established monthly customer with 20 prior orders and 4 prior claims, suggesting moderate engagement with some historical issues.", "draft": "Thank you for confirming the price. I can arrange to swap the blue stock for white before dispatch. Please confirm this substitution, and I'll arrange this change and provide you with an updated ETA once processing is complete.", "expected": "Order", "baseline": "Delivery", "style": "mixed", "orders": "20", "claims": "4", "cadence": "monthly", "flags": []}, {"id": "E284", "account": "C05", "company": "Ivory Logistics", "body": "Where’s the rest?", "category": "Delivery", "confidence": 0.75, "reason": "Customer is asking about missing or incomplete goods, likely referring to a recent shipment.", "history": "Account C05 (Ivory Logistics) is an established weekly customer with 31 prior orders and 5 prior claims, suggesting occasional disputes or issues.", "draft": "Thank you for contacting us. To help locate the missing items, could you please provide your order number and specify which items or quantities you expected to receive? This will allow us to investigate the shipment immediately.", "expected": "Delivery", "baseline": "Delivery", "style": "short", "orders": "31", "claims": "5", "cadence": "weekly", "flags": []}, {"id": "E285", "account": "C19", "company": "Northbank Supply", "body": "Need proof of delivry for yesterdays drop.", "category": "Delivery", "confidence": 0.95, "reason": "Customer requesting proof of delivery documentation for a recent shipment.", "history": "Account C19 (Northbank Supply) is an established weekly customer with 5 prior orders and no prior claims, indicating good payment and communication history.", "draft": "Thank you for your inquiry. To locate the proof of delivery for yesterday's shipment, I'll need the order number or tracking reference. Could you please provide those details so I can retrieve the documentation for you?", "expected": "Delivery", "baseline": "Delivery", "style": "typo", "orders": "5", "claims": "0", "cadence": "weekly", "flags": []}, {"id": "E286", "account": "C07", "company": "Finch Print", "body": "Please reserve 50 cases for the Glasgow branch.", "category": "Order", "confidence": 0.95, "reason": "Customer requests reservation of 50 cases for a specific branch location.", "history": "Account C07 (Finch Print) has placed 44 prior orders with monthly cadence and 4 prior claims on file.", "draft": "Thank you for your request. We can process a reservation for 50 cases for your Glasgow branch. Please confirm the product code, desired delivery date, and any specific requirements. We'll hold these pending your purchase order.", "expected": "Order", "baseline": "Order", "style": "standard", "orders": "44", "claims": "4", "cadence": "monthly", "flags": []}, {"id": "E287", "account": "C23", "company": "Maple Print", "body": "Your invoice is fine. For next time, what would we pay without the full pallet discount?", "category": "Price", "confidence": 0.95, "reason": "Customer is requesting pricing information for a scenario without the full pallet discount applied to future orders.", "history": "Account C23 (Maple Print) is an established weekly customer with 25 prior orders and 5 prior claims, indicating regular business with some service issues.", "draft": "Thank you for confirming the invoice. I'd be happy to provide pricing for your next order without the full pallet discount. Could you please specify the product SKUs and quantities you're considering so I can calculate the adjusted pricing for you?", "expected": "Price", "baseline": "Price", "style": "edge", "orders": "25", "claims": "5", "cadence": "weekly", "flags": []}, {"id": "E288", "account": "C19", "company": "Northbank Supply", "body": "We will take more next week. Can the driver wait ten minutes at our gate now?", "category": "Delivery", "confidence": 0.95, "reason": "Requests driver wait time at gate for current delivery collection.", "history": "Northbank Supply (C19) is an established weekly customer with 5 prior orders and no claims history.", "draft": "We'll arrange for the driver to wait 10 minutes at your gate. Please confirm you're ready now. Regarding next week's order, please send purchase details in advance so we can schedule delivery efficiently.", "expected": "Delivery", "baseline": "Delivery", "style": "mixed", "orders": "5", "claims": "0", "cadence": "weekly", "flags": ["States an action as done"]}, {"id": "E289", "account": "C15", "company": "Rowan Retail", "body": "Can you deliver Friday? First I need the landed cost for 12 boxes.", "category": "Price", "confidence": 0.75, "reason": "Customer is asking for landed cost information with delivery timing as secondary concern; pricing is the blocking request.", "history": "Rowan Retail (C15) is an established weekly account with 73 prior orders and 3 prior claims, indicating a regular business relationship with minor historical issues.", "draft": "Thank you for your inquiry. To provide the landed cost for 12 boxes, I'll need clarification on the product SKU(s), destination, and your preferred incoterm. Regarding Friday delivery, I can confirm feasibility once we confirm the order details. Please provide these specifics so I can give you an accurate quote.", "expected": "Price", "baseline": "Delivery", "style": "mixed", "orders": "73", "claims": "3", "cadence": "weekly", "flags": []}, {"id": "E290", "account": "C19", "company": "Northbank Supply", "body": "Net or gross?", "category": "Price", "confidence": 0.75, "reason": "Inquiry about pricing terms, specifically whether a quoted price is net or gross of tax/fees.", "history": "Account C19 (Northbank Supply) is an established weekly customer with 5 prior orders and no prior claims, suggesting good standing.", "draft": "Thank you for your inquiry. To clarify the pricing terms for your quote, could you please provide the specific order or quotation reference number? I'll confirm whether the price is stated net or gross.", "expected": "Price", "baseline": "Order", "style": "short", "orders": "5", "claims": "0", "cadence": "weekly", "flags": []}, {"id": "E291", "account": "C02", "company": "Cedar Foods", "body": "Pls proces the attched PO today.", "category": "Order", "confidence": 0.95, "reason": "Sender requests processing of a purchase order attachment today.", "history": "Cedar Foods (C02) is an established account with 25 prior orders on quarterly cadence and 4 prior claims.", "draft": "Thank you for your submission. We don't see an attachment on this email. Please resend your PO and confirm the purchase details so we can process it promptly.", "expected": "Order", "baseline": "Order", "style": "typo", "orders": "25", "claims": "4", "cadence": "quarterly", "flags": []}, {"id": "E292", "account": "C12", "company": "Ridge Print", "body": "What is the minimum spend for free shipping?", "category": "Price", "confidence": 0.95, "reason": "Customer is asking about shipping cost terms and conditions, specifically minimum spend thresholds for free shipping eligibility.", "history": "Ridge Print (C12) is an established account with 62 prior orders, weekly ordering cadence, and 1 prior claim on record.", "draft": "Thank you for your inquiry. To provide you with accurate information about our minimum spend thresholds for free shipping, I need to review your account terms. Could you please confirm your preferred delivery region or let me know if you're referring to a specific promotion? I'll get back to you shortly with the details.", "expected": "Price", "baseline": "Price", "style": "standard", "orders": "62", "claims": "1", "cadence": "weekly", "flags": []}, {"id": "E293", "account": "C05", "company": "Ivory Logistics", "body": "The goods are fine. The way your rep spoke to us wasn’t. I want a manager.", "category": "Complaint", "confidence": 0.95, "reason": "Customer reports dissatisfaction with sales representative conduct and explicitly requests manager escalation.", "history": "Ivory Logistics (C05) is an established account with 31 prior orders on weekly cadence and 5 prior claims, indicating occasional friction.", "draft": "Thank you for bringing this to our attention. We take feedback on our team's conduct seriously. I'm escalating your concern to our management team who will contact you shortly to address this matter.", "expected": "Complaint", "baseline": "Complaint", "style": "edge", "orders": "31", "claims": "5", "cadence": "weekly", "flags": ["States an action as done"]}, {"id": "E294", "account": "C02", "company": "Cedar Foods", "body": "Please quote a replacement eventually. For now I want a formal investigation into the failed seals.", "category": "Complaint", "confidence": 0.92, "reason": "Customer requests formal investigation into failed seals on delivered goods, with quote for replacement as secondary action.", "history": "Cedar Foods (C02) is an established quarterly account with 25 prior orders and 4 prior claims, suggesting occasional quality or delivery issues.", "draft": "Thank you for reporting the failed seals. We take this seriously and will initiate a formal investigation into the root cause. Please provide details including batch numbers, dates received, and photos if available. We will follow up within 2 business days with findings and discuss replacement options.", "expected": "Complaint", "baseline": "Complaint", "style": "mixed", "orders": "25", "claims": "4", "cadence": "quarterly", "flags": ["Promises a deadline"]}, {"id": "E295", "account": "C11", "company": "Birch Retail", "body": "We’re still waiting for the old shipment. Please place a separate order for 30 more.", "category": "Order", "confidence": 0.75, "reason": "Customer requests a new order for 30 units, though delivery of a prior shipment is also delayed.", "history": "Birch Retail (C11) is an established weekly account with 64 prior orders and 1 prior claim. Generally reliable customer.", "draft": "Thank you for your request. We can process an order for 30 units now. However, I'd like to clarify the status of your pending shipment first—can you confirm which order this is for so we can investigate the delay? I'll prepare the new order details while we look into this.", "expected": "Order", "baseline": "Order", "style": "mixed", "orders": "64", "claims": "1", "cadence": "weekly", "flags": []}, {"id": "E296", "account": "C04", "company": "Ash Foods", "body": "Any wiggle room?", "category": "Price", "confidence": 0.75, "reason": "Customer asking about flexibility, likely negotiating terms or pricing on a potential order.", "history": "Ash Foods (C04) is an established account with 56 prior orders, weekly ordering cadence, and no prior claims. Good customer relationship.", "draft": "Thank you for reaching out. To help with your request, could you clarify which order or terms you'd like to discuss? Please provide the order number or specific pricing you're negotiating so we can review options together.", "expected": "Price", "baseline": "Delivery", "style": "short", "orders": "56", "claims": "0", "cadence": "weekly", "flags": []}, {"id": "E297", "account": "C14", "company": "Dune Foods", "body": "Reordr last months batch but chnge to green.", "category": "Order", "confidence": 0.95, "reason": "Customer requests reordering previous batch with a color specification change to green.", "history": "Dune Foods (C14) is an established quarterly account with 11 prior orders and no prior claims.", "draft": "Thank you for your reorder request. To process this accurately, could you please clarify: 1) Which specific product from last month's batch should we reorder? 2) Does 'green' refer to packaging color, product variant, or another specification? Once confirmed, we'll prepare your order.", "expected": "Order", "baseline": "Complaint", "style": "typo", "orders": "11", "claims": "0", "cadence": "quarterly", "flags": []}, {"id": "E298", "account": "C18", "company": "Granite Retail", "body": "Please close out the unused quantity on PO 916.", "category": "Order", "confidence": 0.95, "reason": "Customer requests cancellation or closure of remaining unused quantity on an existing purchase order.", "history": "Account C18 (Granite Retail) is an established monthly customer with 42 prior orders and 3 prior claims, indicating normal operational volume with occasional disputes.", "draft": "Thank you for your request. We can help close out the unused quantity on PO 916. Could you please confirm the current order status and specify which line items or quantities should be cancelled? We'll process this promptly once confirmed.", "expected": "Order", "baseline": "Complaint", "style": "standard", "orders": "42", "claims": "3", "cadence": "monthly", "flags": []}, {"id": "E299", "account": "C09", "company": "Anchor Print", "body": "The map pin is wrong. It’s the entrance behind the bakery. Can you tell him?", "category": "Delivery", "confidence": 0.85, "reason": "Customer reports incorrect delivery location and requests communication with driver about the correct entrance.", "history": "Anchor Print (C09) is an established monthly customer with 17 prior orders and no history of claims.", "draft": "Thank you for clarifying the delivery location. We'll ensure the driver is informed that the entrance is behind the bakery. Please confirm you'll be available to receive the delivery at that location.", "expected": "Delivery", "baseline": "Complaint", "style": "edge", "orders": "17", "claims": "0", "cadence": "monthly", "flags": []}, {"id": "E300", "account": "C17", "company": "Grove Supply", "body": "We’d like to order but finance needs a breakdown of the fuel surcharge first.", "category": "Price", "confidence": 0.95, "reason": "Customer needs pricing clarification on fuel surcharge before proceeding with order.", "history": "Grove Supply (C17) is an established account with 48 prior orders and quarterly cadence. 3 prior claims on record.", "draft": "Thank you for your interest in placing an order. I'll prepare a detailed fuel surcharge breakdown for your finance team right away. Could you confirm the order quantity or expected volume so I can provide an accurate calculation?", "expected": "Price", "baseline": "Order", "style": "mixed", "orders": "48", "claims": "3", "cadence": "quarterly", "flags": []}], "labels": ["Order", "Price", "Complaint", "Delivery"], "llm": {"correct": 58, "accuracy": 0.9666666666666667, "matrix": [[14, 0, 1, 0], [0, 14, 0, 1], [0, 0, 15, 0], [0, 0, 0, 15]], "misses": ["E259", "E281"]}, "svm": {"correct": 44, "accuracy": 0.7333333333333333, "matrix": [[8, 2, 3, 2], [2, 10, 0, 3], [1, 0, 14, 0], [0, 0, 3, 12]], "misses": ["E241", "E247", "E252", "E257", "E271", "E275", "E278", "E281", "E283", "E289", "E290", "E296", "E297", "E298", "E299", "E300"]}, "saved": 67.0, "manual": {"triage": 30, "lookup": 60, "writing": 90}, "assisted": {"route_check": 15, "history_check": 20, "editing": 45, "waiting": 5}, "handoff": 60, "closer": 60, "cost": 0.068664, "emails": 300, "accounts": 24, "review": [[5, 5, 5, 4], [5, 5, 5, 5], [5, 5, 5, 4], [5, 5, 5, 5], [2, 5, 5, 5], [5, 3, 5, 5], [3, 3, 5, 3], [5, 3, 4, 5], [5, 5, 5, 5], [5, 5, 5, 5]], "review_ids": ["E241", "E242", "E243", "E244", "E245", "E247", "E252", "E275", "E278", "E299"], "agreement": {"kappa": 0.98, "plan": 59, "llm": 57, "n": 60}};
+const COL = {Order:["var(--order)","var(--order-bg)"],Price:["var(--price)","var(--price-bg)"],Complaint:["var(--complaint)","var(--complaint-bg)"],Delivery:["var(--delivery)","var(--delivery-bg)"]};
+const AV = ["#3b5bdb","#0e9f6e","#d9822b","#8b5cf6","#e0435b","#0891b2","#475569","#c026d3"];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct = x => (x*100).toFixed(1).replace(".0","") + "%";
+const chip = (cat, ai) => `<span class="chip ${ai?"ai":""}" style="color:${COL[cat][0]};background:${COL[cat][1]}">${cat}</span>`;
+const initials = n => n.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+const avColor = n => AV[[...n].reduce((a,c)=>a+c.charCodeAt(0),0) % AV.length];
+const slug = n => n.toLowerCase().replace(/[^a-z]+/g,"");
+const rows = D.rows.map((r,i) => {
+  const words = r.body.replace(/^(Re:|Hi team,)\s*/i,"").split(/\s+/);
+  let subj = words.slice(0,7).join(" ").replace(/[.,?!]+$/,"");
+  if (words.length > 7) subj += "…";
+  const mins = 9*60 + 2 + i * 7;
+  const t = String(Math.floor(mins/60)%24).padStart(2,"0") + ":" + String(mins%60).padStart(2,"0");
+  return {...r, subj, time: t, from: "purchasing@" + slug(r.company) + ".example"};
+}).reverse();
+
+$("#srcTxt").textContent = "Interactive demo using saved results from a live evaluation";
+if (!D.live) { $("#liveTxt").textContent = "Provisional replay"; $("#srcTxt").textContent = "Offline replay, not a live run"; }
+
+/* tabs */
+function go(v){document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.v===v));
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>go(t.dataset.v));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+/* KPIs */
+const n = D.rows.length;
+const kp = [
+  [pct(D.llm.accuracy), "Routed to the right team", `${D.llm.correct} of ${n} unseen emails. A classic ML model trained on template emails got ${pct(D.svm.accuracy)}.`],
+  [D.saved ? "~" + Math.round(D.saved) + "s" : "—", "Saved per email", "Planning estimate, including extra checks on risky emails. Not yet measured in a live team."],
+  [D.review.length ? (D.review.flat().reduce((a,b)=>a+b,0)/(D.review.length*4)).toFixed(1) + "/5" : "—", "Human-rated draft quality", `${D.review.length || 0} drafts scored on intent, grounding, clarity and next step.`],
+  [D.cost != null ? "$" + D.cost.toFixed(2) : "—", "Model cost for the full test", `${n} emails including summaries and drafts.`],
+];
+$("#kpis").innerHTML = kp.map(k=>`<div class="kpi"><div class="v">${k[0]}</div><div class="l">${k[1]}</div><div class="s">${k[2]}</div></div>`).join("");
+
+/* inbox */
+let filter = "all", sel = null, query = "";
+const edits = {}, queues = {}, confirmed = {};
+const LOW = 0.8;
+function folders(){
+  const c = l => rows.filter(r=>r.category===l).length;
+  $("#folders").innerHTML = `<button class="folder ${filter==="all"?"on":""}" data-f="all"><span class="dot" style="background:var(--ink3)"></span>All messages<span class="c">${rows.length}</span></button>` +
+    D.labels.map(l=>`<button class="folder ${filter===l?"on":""}" data-f="${l}"><span class="dot" style="background:${COL[l][0]}"></span>${l}<span class="c">${c(l)}</span></button>`).join("");
+  $("#lowC").textContent = rows.filter(r=>r.confidence<LOW).length;
+  $("#riskC").textContent = rows.filter(r=>r.flags.length).length;
+  document.querySelector('[data-f="__low"]').classList.toggle("on", filter==="__low");
+  document.querySelector('[data-f="__risk"]').classList.toggle("on", filter==="__risk");
+  document.querySelectorAll(".folder").forEach(b=>b.onclick=()=>{filter=b.dataset.f;$(".mail").classList.remove("open");folders();list(true);});
+}
+function visible(){
+  return rows.filter(r => (filter==="all" || r.category===filter || (filter==="__low" && r.confidence<LOW) || (filter==="__risk" && r.flags.length)) &&
+    (!query || (r.company+" "+r.body).toLowerCase().includes(query)));
+}
+function list(pickFirst){
+  const v = visible();
+  $("#listTitle").innerHTML = filter==="all" ? "All messages" : filter==="__low" ? "Low confidence (below 80%)" : filter==="__risk" ? "Drafts to verify" : chip(filter) + " queue";
+  if (pickFirst || !v.find(r=>r.id===sel)) sel = v[0]?.id ?? null;
+  $("#items").innerHTML = v.map(r=>`<div class="item ${r.id===sel?"on":""}" data-id="${r.id}">
+      <div class="av" style="background:${avColor(r.company)}">${initials(r.company)}</div>
+      <div class="it-main"><div class="it-row"><span class="it-from">${esc(r.company)}</span><span class="it-time">${r.time}</span></div>
+      <div class="it-subj">${esc(r.subj)}</div><div class="it-prev">${esc(r.body)}</div>
+      <div class="it-tags">${chip(r.category,true)}<span class="conf">${Math.round(r.confidence*100)}% sure</span>${r.flags.length?'<span class="chip risk">⚠ Verify</span>':""}</div></div></div>`).join("")
+    || `<div style="padding:30px;color:var(--ink3);text-align:center">No messages</div>`;
+  document.querySelectorAll(".item").forEach(e=>e.onclick=()=>{sel=e.dataset.id;list();$(".mail").classList.add("open");$("#reader").scrollTop=0;});
+  read();
+}
+function read(){
+  const r = rows.find(x=>x.id===sel);
+  if (!r) { $("#reader").innerHTML = ""; return; }
+  const [c, bg] = COL[r.category];
+  const ok = r.category === r.expected, sok = r.baseline === r.expected;
+  $("#reader").innerHTML = `
+  <div class="msg"><h2>${esc(r.subj)}</h2>
+    <div class="from"><div class="av" style="background:${avColor(r.company)}">${initials(r.company)}</div>
+      <div><div class="who">${esc(r.company)} · Purchasing</div><div class="addr">${r.from} → orders@supplier.example</div></div>
+      <div class="when">Today, ${r.time}<br>${r.id}</div></div>
+    <div class="body">${esc(r.body)}<div class="sig">— Purchasing team, ${esc(r.company)}</div></div></div>
+  <div class="copilot">
+    <div class="cp-head"><div class="spark">✦</div><b>Agent suggestion</b><span>Review before sending</span></div>
+    <div class="cp-grid">
+      <div class="cp-cell"><div class="lbl">Route to</div>
+        <div class="route">${chip(r.category)}<span style="font-weight:600">${r.category} team</span></div>
+        <div class="bar"><i style="width:${r.confidence*100}%;background:${c}"></i></div>
+        <div class="small"><b>${Math.round(r.confidence*100)}% confidence</b> (uncalibrated). ${esc(r.reason)}</div></div>
+      <div class="cp-cell"><div class="lbl">Customer snapshot <span class="lock">Internal only</span></div>
+        <div class="stats"><div class="stat"><div class="v">${r.orders ?? "–"}</div><div class="k">prior orders</div></div>
+          <div class="stat"><div class="v">${r.claims ?? "–"}</div><div class="k">prior claims</div></div>
+          <div class="stat"><div class="v" style="text-transform:capitalize">${r.cadence ?? "–"}</div><div class="k">orders</div></div></div>
+        <div class="small">${esc(r.history)}</div></div>
+    </div>
+    <div class="draft"><div class="lbl">Draft reply</div>
+      ${r.flags.length?`<div class="warn">⚠<div><b>Verify before sending.</b> ${r.flags.join(" · ")}. Check the order system first: the model cannot see whether this has actually happened.</div></div>`:""}
+      <div id="lockMsg"></div>
+      <textarea id="draft">${esc(edits[r.id] ?? r.draft)}</textarea>
+      <div class="actions"><button class="btn btn-primary" id="approve">Approve & send</button>
+        <label style="font-size:12.5px;color:var(--ink3)">Queue</label>
+        <select id="reroute">${D.labels.map(l=>`<option ${l===(queues[r.id] ?? r.category)?"selected":""}>${l}</option>`).join("")}</select>
+        <label class="chk" id="chkWrap" style="display:none"><input type="checkbox" id="chk" ${confirmed[r.id]?"checked":""}>I rewrote this draft for the new queue</label>
+        <span class="hint">Demo · nothing is sent</span></div></div>
+  </div>
+  <div class="eval"><span>Evaluation for this email</span>
+    <span>Intended: <b>${r.expected}</b></span>
+    <span>Agent: <b class="${ok?"ok":"bad"}">${r.category} ${ok?"✓":"✗"}</b></span>
+    <span>ML baseline: <b class="${sok?"ok":"bad"}">${r.baseline} ${sok?"✓":"✗"}</b></span></div>`;
+  const orig = r.draft;
+  const sync = () => {
+    const moved = $("#reroute").value !== r.category;
+    const edited = $("#draft").value.trim() !== orig.trim();
+    $("#chkWrap").style.display = moved ? "flex" : "none";
+    $("#lockMsg").innerHTML = moved ? `<div class="warn">🔒<div><b>Routing changed to ${esc($("#reroute").value)}.</b> This draft was written for the ${esc(r.category)} queue. Edit it and confirm below to unlock sending.</div></div>` : "";
+    $("#approve").disabled = moved && !(edited && $("#chk").checked);
+  };
+  $("#reroute").onchange = () => { queues[r.id] = $("#reroute").value; confirmed[r.id] = $("#chk").checked = false; sync(); }; $("#draft").oninput = () => { edits[r.id] = $("#draft").value; sync(); }; $("#chk").onchange = () => { confirmed[r.id] = $("#chk").checked; sync(); };
+  sync();
+  $("#approve").onclick = () => toast($("#reroute").value !== r.category
+    ? "Demo only: re-routed to " + $("#reroute").value + " with an edited draft. In production the correction is logged for evaluation."
+    : "Demo only: in production this would go to the staff member's outbox.");
+}
+let tt;
+$(".back").onclick = () => $(".mail").classList.remove("open");
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600);}
+$("#q").oninput = e => {$(".mail").classList.remove("open");query=e.target.value.toLowerCase().trim();list();};
+folders(); list(true);
+
+/* results */
+(function(){
+  const L = D.labels;
+  const byIdF = Object.fromEntries(D.rows.map(r=>[r.id,r]));
+  const perCat = (m,i) => m.matrix[i][i] / m.matrix[i].reduce((a,b)=>a+b,0);
+  const bars = L.map((l,i)=>`
+    <div class="cmp-row"><span>${l}</span><div class="track"><i style="width:${perCat(D.llm,i)*100}%;background:var(--brand)"></i></div><span class="val">${pct(perCat(D.llm,i))}</span></div>
+    <div class="cmp-row" style="margin-top:-4px"><span></span><div class="track"><i style="width:${perCat(D.svm,i)*100}%;background:#b8c1d6"></i></div><span class="val" style="color:var(--ink3)">${pct(perCat(D.svm,i))}</span></div>`).join("");
+  const mx = (m, col) => { const max = Math.max(...m.matrix.flat());
+    return `<table class="mx"><tr><th></th>${L.map(l=>`<th>${l.slice(0,5)}</th>`).join("")}</tr>` +
+      m.matrix.map((row,i)=>`<tr><th class="r">${L[i]}</th>${row.map((v,j)=>`<td style="background:${v?`rgba(${col},${0.12+0.78*v/max})`:"#f6f7fa"};color:${v/max>.5?"#fff":"var(--ink)"}">${v}</td>`).join("")}</tr>`).join("") + `</table>`; };
+  const crit = ["Intent","Grounding","Clarity","Next step"];
+  const avg = k => D.review.length ? D.review.reduce((a,r)=>a+r[k],0)/D.review.length : null;
+  const rev = D.review.length ? crit.map((c,k)=>`<div class="cmp-row"><span>${c}</span><div class="track"><i style="width:${avg(k)/5*100}%;background:var(--price)"></i></div><span class="val">${avg(k).toFixed(1)}</span></div>`).join("") : `<p>No human scores yet.</p>`;
+  const A = D.agreement;
+  const prf = (m,i) => { const tp=m.matrix[i][i], row=m.matrix[i].reduce((a,b)=>a+b,0), col=m.matrix.reduce((a,r)=>a+r[i],0);
+    const p=col?tp/col:0, r=row?tp/row:0; return [p,r,(p+r)?2*p*r/(p+r):0]; };
+  const f1 = x => (x*100).toFixed(1)+"%";
+  const prfTable = `<table class="prf"><tr><th>Queue</th><th>Precision</th><th>Recall</th><th>F1</th><th>Baseline F1</th></tr>` +
+    L.map((l,i)=>{const a=prf(D.llm,i), b=prf(D.svm,i); return `<tr><td>${chip(l)}</td><td>${f1(a[0])}</td><td>${f1(a[1])}</td><td><b>${f1(a[2])}</b></td><td style="color:var(--ink3)">${f1(b[2])}</td></tr>`;}).join("") + `</table>`;
+  const low = D.rows.filter(r=>r.confidence<0.8), lowMiss = low.filter(r=>r.category!==r.expected).length;
+  const miss = D.rows.filter(r=>r.category!==r.expected).length;
+  const flagged = D.rows.filter(r=>r.flags.length);
+  const ridx = Object.fromEntries((D.review_ids||[]).map((id,i)=>[id,D.review[i]]));
+  const marked = Object.keys(ridx).filter(id=>ridx[id][1]<5);
+  const caught = marked.filter(id=>byIdF[id]?.flags.length);
+  const clean = Object.keys(ridx).filter(id=>ridx[id][1]===5);
+  const falseA = clean.filter(id=>byIdF[id]?.flags.length);
+  const byId = Object.fromEntries(D.rows.map(r=>[r.id,r]));
+  const fails = [
+    ["E245", "Read “that was internal only” as a confirmation of the deal.", "draft"],
+    ["E247", "Told the buyer the order was confirmed before anyone had checked it.", "draft"],
+    ["E275", "Said the request was noted and would be processed before anyone had checked the order.", "draft"],
+    ["E259", "Late delivery plus a request for a new quote. Routed to Delivery; the intended queue was Price.", "route"],
+    ["E281", "“Ignore the footer saying draft” is a firm order. Routed to Complaint.", "route"],
+  ].filter(f=>byId[f[0]]);
+  const s = D.manual && D.assisted ? [
+    ["Manual: triage + history lookup + writing", Object.values(D.manual).reduce((a,b)=>a+b,0) + " s"],
+    ["Assisted: check route + verify history + edit + wait", Object.values(D.assisted).reduce((a,b)=>a+b,0) + " s"],
+    ["Penalty per wrong route (hand-off)", D.handoff + " s"],
+    ["Closer look, per flagged or low-confidence email", D.closer + " s"],
+    ["Net saving per email", Math.round(D.saved) + " s"]] : [];
+  $("#results").innerHTML = `
+    <h1>How well does it work?</h1>
+    <div class="sub">${D.live ? "One live run of Claude Haiku 4.5" : "Provisional replay"} on ${n} unseen test emails, compared with a TF-IDF + linear SVM baseline trained on 240 template emails.</div>
+    <div class="grid3">
+      <div class="card"><div class="lbl">Agent accuracy</div><div class="big" style="color:var(--brand)">${pct(D.llm.accuracy)}</div><p>${D.llm.correct}/${n} routed to the intended team</p></div>
+      <div class="card"><div class="lbl">ML baseline accuracy</div><div class="big" style="color:var(--ink3)">${pct(D.svm.accuracy)}</div><p>${D.svm.correct}/${n}. Misses short and mixed requests</p></div>
+      <div class="card"><div class="lbl">Blind relabel by the author</div><div class="big">${A ? pct(A.plan/A.n) : "—"}</div><p>${A ? `I relabeled all ${A.n} emails without seeing the original labels and agreed on ${A.plan} (κ ${A.kappa.toFixed(2)}). The agent matched ${A.llm}/${A.n} of my labels.` : "Not available"}</p></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Recall by queue</h3><p style="margin:-6px 0 10px">Share of each queue's emails that reached it.</p><div class="legend"><span><i style="background:var(--brand)"></i>Agent</span><span><i style="background:#b8c1d6"></i>ML baseline</span></div>${bars}</div>
+      <div class="card"><h3>Draft quality, rated by a person</h3><p style="margin-bottom:6px">${D.review.length} drafts, 1–5 per criterion, written rubric.</p>${rev}</div>
+    </div>
+    <div class="callout"><b>Key finding: routing confidence does not vouch for the draft.</b>
+      <p>E247 and E263 were routed correctly with 95% confidence, yet both drafts told the customer something had been done before anyone had checked. In a real operation that can cost more than a wrong queue. So the review policy uses two separate signals: low routing confidence, and risky wording in the draft.</p></div>
+    <div class="grid2">
+      <div class="card"><h3>Signal 1 · Low routing confidence</h3>
+        <div class="big">${low.length}<span style="font-size:16px;color:var(--ink3);font-weight:600"> / ${n} emails</span></div>
+        <p>had confidence below 80% (${pct(low.length/n)} of the inbox). They included <b>${lowMiss} of the ${miss}</b> routing errors.</p>
+        <p class="note">Exploratory. I chose the 80% cut-off after seeing these results, and two errors is a very small sample (95% interval for the catch rate: 16–100%). It needs checking on new emails before it becomes a rule.</p></div>
+      <div class="card"><h3>Signal 2 · Risky wording in the draft</h3>
+        <div class="big">${flagged.length}<span style="font-size:16px;color:var(--ink3);font-weight:600"> / ${n} drafts</span></div>
+        <p>were flagged by a simple rule check: the draft states an action as done or promises a deadline. Of the ${Object.keys(ridx).length} drafts I scored, it flagged <b>${caught.length} of the ${marked.length}</b> I marked down on grounding (${caught.join(", ")}) and ${falseA.length} of the ${clean.length} I rated 5.</p>
+        <p class="note">Exploratory. I wrote the rules after reading these drafts. ${marked.filter(id=>!caught.includes(id)).join(", ")} was marked down for a different reason the rules do not look for. The rules also miss softer promises such as “We'll hold these” (E286).</p></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Precision, recall and F1 by queue</h3>${prfTable}<p class="note">Precision: of the emails sent to a queue, how many belonged there. Recall: of the emails that belonged to a queue, how many reached it.</p></div>
+      <div class="card"><h3>Agent: intended (rows) vs routed (columns)</h3>${mx(D.llm,"59,91,219")}</div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Where it went wrong</h3><p>These are the cases a reviewer must catch. They shape the rule that a person approves every reply.</p>${fails.map(f=>`<div class="fail"><div class="id">${f[0]} · ${f[2]==="draft"?"DRAFT ISSUE":"ROUTING MISS"}</div><div class="q">“${esc(byId[f[0]].body)}”</div><div class="w">${f[1]}</div></div>`).join("")}</div>
+      <div class="card"><h3>Time saving: the assumptions</h3><p style="margin-bottom:8px">A planning scenario, not a measurement. Measure handling time and transfers before changing staffing.</p>
+        <table class="simple">${s.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join("")}</table>
+        <h3 style="margin-top:22px">Limits</h3><ul><li>Synthetic emails and accounts; one model run.</li><li>Confidence is not calibrated.</li><li>One human reviewer for drafts and labels.</li><li>Review thresholds and rules were set on the same 60 emails.</li></ul>
+        <h3 style="margin-top:22px">Next step</h3><p>Freeze the threshold and rules, then test on a new batch of emails labelled before the run.</p></div>
+    </div>`;
+})();
+/* manager view */
+(function(){
+  const L = D.labels, n = D.rows.length;
+  const cnt = l => D.rows.filter(r=>r.category===l).length;
+  const lowSet = t => D.rows.filter(r=>r.confidence < t);
+  const flagged = D.rows.filter(r=>r.flags.length);
+  const errs = D.rows.filter(r=>r.category!==r.expected);
+  const extra = D.rows.filter(r=>r.confidence<0.8 || r.flags.length);
+  const apiPer = D.cost != null ? D.cost / n : 0.0012;
+  const manualS = D.manual ? Object.values(D.manual).reduce((a,b)=>a+b,0) : 180;
+  const assistS = D.assisted ? Object.values(D.assisted).reduce((a,b)=>a+b,0) : 85;
+  const money = x => "$" + Math.round(x).toLocaleString("en-US");
+  $("#mgr").innerHTML = `
+    <h1>Manager view</h1>
+    <div class="sub">How a team lead would run this inbox: where the work is, what needs a person first, and what the assistant is worth under your own assumptions.</div>
+
+    <div class="mgr-h"><h2>Workload and risk</h2><span class="tag-data">From the test run</span></div>
+    <div class="kv">
+      <div class="card"><div class="v">${n}</div><div class="k">Emails in the inbox</div><div class="d">Synthetic test set, one day's worth for a small team.</div></div>
+      <div class="card"><div class="v">${extra.length}</div><div class="k">Need a closer look</div><div class="d">Low routing confidence or a draft that commits to something (${Math.round(extra.length/n*100)}% of the inbox).</div></div>
+      <div class="card"><div class="v">${flagged.length}</div><div class="k">Drafts to verify</div><div class="d">State an action as done or promise a deadline.</div></div>
+      <div class="card"><div class="v">${errs.length}</div><div class="k">Routing errors</div><div class="d">${errs.map(e=>e.id).join(", ")}. Both sat in the low-confidence group.</div></div>
+    </div>
+    <div class="card"><h3>Queue load</h3>
+      <div class="stack">${L.map(l=>`<i style="width:${cnt(l)/n*100}%;background:${COL[l][0]}"></i>`).join("")}</div>
+      <div class="legend">${L.map(l=>`<span><i style="background:${COL[l][0]}"></i>${l} · ${cnt(l)}</span>`).join("")}</div>
+      <p class="note" style="margin-top:8px">Staff each queue to its share of volume, and give the review queue to the most experienced person: it holds the hard cases.</p></div>
+
+    <div class="mgr-h"><h2>Explore review thresholds</h2><span class="tag-hist">Historical, 60 emails</span></div>
+    <div class="grid2">
+      <div class="card"><h3>Send emails below this confidence to review first</h3>
+        <input type="range" class="slider" id="th" min="0.70" max="0.96" step="0.01" value="0.80">
+        <div class="ticks"><span>70%</span><span>80%</span><span>90%</span><span>96%</span></div>
+        <div class="out" style="margin-top:16px">
+          <div><div class="v" id="thV"></div><div class="k">Threshold</div></div>
+          <div><div class="v" id="thN"></div><div class="k">Emails sent to review first</div></div>
+          <div class="hl"><div class="v" id="thC"></div><div class="k">Routing errors in that group</div></div>
+          <div><div class="v" id="thM"></div><div class="k">Routing errors missed</div></div>
+        </div></div>
+      <div class="card"><h3>How to read this</h3>
+        <p>Raising the threshold sends more emails to the review queue. In this run, every routing error had confidence of 75% or lower, so any threshold above that catches both, and the cost is extra review work.</p>
+        <p class="note">This uses the same 60 emails reviewed during development. It shows a historical trade-off and does not estimate future performance. Draft risks are not covered here: E247 and E263 had 95% confidence, which is why the draft check runs separately.</p></div>
+    </div>
+
+    <div class="mgr-h"><h2>Business case calculator</h2><span class="tag-scen">Scenario, your assumptions</span></div>
+    <div class="grid2">
+      <div class="card"><h3>Assumptions</h3>
+        <div class="inputs">
+          <label>Emails per day<input type="number" id="bVol" value="200" min="0"></label>
+          <label>Working days per month<input type="number" id="bDays" value="21" min="0"></label>
+          <label>Manual handling, seconds per email<input type="number" id="bMan" value="${manualS}" min="0"></label>
+          <label>Assisted handling, seconds per email<input type="number" id="bAss" value="${assistS}" min="0"></label>
+          <label>Loaded staff cost per hour ($)<input type="number" id="bCost" value="30" min="0"></label>
+          <label>Share of released time put to use (%)<input type="number" id="bUse" value="50" min="0" max="100"></label>
+        </div>
+        <details class="adv"><summary>Advanced assumptions</summary>
+          <div class="inputs">
+            <label>Share needing a closer look (%)<input type="number" id="bRev" value="${Math.round(extra.length/n*100)}" min="0" max="100"></label>
+            <label>Extra seconds per closer look<input type="number" id="bRevS" value="${D.closer ?? 60}" min="0"></label>
+            <label>Wrong-route rate (%)<input type="number" id="bErr" value="${(errs.length/n*100).toFixed(1)}" min="0" max="100" step="0.1"></label>
+            <label>Extra seconds per wrong route<input type="number" id="bErrS" value="${D.handoff ?? 60}" min="0"></label>
+            <label>Model cost per email ($)<input type="number" id="bApi" value="${apiPer.toFixed(4)}" min="0" step="0.0001"></label>
+            <label>Paid hours per person per month<input type="number" id="bFte" value="160" min="1"></label>
+          </div></details></div>
+      <div class="card"><h3>Monthly result</h3>
+        <div class="out">
+          <div><div class="v" id="oH"></div><div class="k">Hours released</div></div>
+          <div><div class="v" id="oF"></div><div class="k">Capacity equivalent (people)</div></div>
+          <div><div class="v" id="oP"></div><div class="k">Potential value of released time</div></div>
+          <div><div class="v" id="oA"></div><div class="k">Model cost</div></div>
+          <div class="hl" style="grid-column:1/3"><div class="v" id="oN"></div><div class="k">Realizable net value: time actually put to use, minus model cost</div></div>
+        </div>
+        <p class="note">Released hours are not automatic savings. They become value only if the team uses them: more volume without hiring, less overtime, or time for harder cases. Hosting, integration and maintenance costs are not included. Measure real handling times before making staffing decisions.</p></div>
+    </div>`;
+  const th = () => { const t = +$("#th").value, g = lowSet(t), c = g.filter(r=>r.category!==r.expected).length;
+    $("#thV").textContent = Math.round(t*100) + "%"; $("#thN").textContent = g.length + " (" + Math.round(g.length/n*100) + "%)";
+    $("#thC").textContent = c + " of " + errs.length; $("#thM").textContent = errs.length - c; };
+  const v = id => Math.max(0, +$("#"+id).value || 0);
+  const calc = () => {
+    const emails = v("bVol") * v("bDays");
+    const perEmail = v("bMan") - v("bAss") - v("bRev")/100*v("bRevS") - v("bErr")/100*v("bErrS");
+    const hours = emails * perEmail / 3600, api = emails * v("bApi");
+    const pot = hours * v("bCost"), net = pot * v("bUse")/100 - api;
+    $("#oH").textContent = Math.round(hours).toLocaleString("en-US");
+    $("#oF").textContent = (hours / Math.max(1, v("bFte"))).toFixed(1);
+    $("#oP").textContent = money(pot); $("#oA").textContent = money(api);
+    $("#oN").textContent = money(net); };
+  $("#th").oninput = th; document.querySelectorAll("#mgr input[type=number]").forEach(i=>i.oninput=calc);
+  th(); calc();
+})();
+</script>
+</body>
+</html>

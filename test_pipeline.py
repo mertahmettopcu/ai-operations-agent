@@ -14,6 +14,7 @@ from streamlit.testing.v1 import AppTest
 
 from run import main
 from src.agent import Agent, validate
+from src.page import build
 from src.router import DATA, LABELS, read
 
 
@@ -38,6 +39,10 @@ class Checks(unittest.TestCase):
         app = AppTest.from_file(str(DATA.parent / "app.py")).run()
         self.assertFalse(app.exception)
 
+    def test_static_page_is_current(self):
+        page = (DATA.parent / "docs/index.html").read_text(encoding="utf8")
+        self.assertEqual(page, build(), "Run: python build_page.py")
+
     def test_live_paths(self):
         for provider in ["openai", "anthropic"]:
             with self.subTest(provider=provider), TemporaryDirectory() as folder:
@@ -48,28 +53,31 @@ class Checks(unittest.TestCase):
                      patch("src.agent.urlopen", side_effect=self.mock_api) as mock, \
                      redirect_stdout(io.StringIO()) as output:
                     main()
-                    sheet = root / "reports/human_review.csv"
+                    self.assertFalse((root / "reports").exists())
+                    sheet = root / "offline/reports/human_review.csv"
                     with sheet.open(encoding="utf-8-sig") as f:
                         reviews = list(csv.reader(f))[1:]
                     self.assertEqual(len(reviews), 10)
                     self.assertTrue(all(x[-5:] == [""] * 5 for x in reviews))
+                    sheet = root / "reports/human_review.csv"
+                    sheet.parent.mkdir()
                     sheet.write_text("completed review")
                     main(True)
                     self.assertEqual(mock.call_count, 60)
-                    result = json.loads((root / "reports/results.json").read_text())
+                    result = json.loads((root / "reports/results.json").read_text(encoding="utf8"))
                     self.assertEqual(result["metrics"]["category"]["correct"], 15)
-                    self.assertEqual(result["metrics"]["saved"], 50)
+                    self.assertEqual(result["metrics"]["saved"], -10)
                     self.assertAlmostEqual(result["estimated_usd"],
                                            .0099 if provider == "openai" else .012)
                     self.assertIn("Estimated API cost", output.getvalue())
-                    self.assertIn("25.0%", (root / "README.md").read_text())
+                    self.assertIn("25.0%", (root / "README.md").read_text(encoding="utf8"))
                     self.assertEqual(sheet.read_text(), "completed review")
                     self.assertTrue(list(sheet.parent.glob("review_new_*.csv")))
                     self.assertIn("E257", (root / "README.md").read_text(encoding="utf8"))
                     mock.side_effect = ValueError("provider failure")
                     with self.assertRaises(ValueError):
                         main(True)
-                    self.assertEqual(json.loads((root / "reports/results.json").read_text()), result)
+                    self.assertEqual(json.loads((root / "reports/results.json").read_text(encoding="utf8")), result)
 
     def mock_api(self, req, timeout):
         payload = json.loads(req.data)

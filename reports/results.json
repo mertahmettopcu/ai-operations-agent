@@ -958,6 +958,8 @@
       "waiting": 5
     },
     "handoff": 60,
-    "saved": 93.0
+    "saved": 67.0,
+    "closer": 60,
+    "closer_count": 26
   }
 }

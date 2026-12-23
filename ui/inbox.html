@@ -17,7 +17,8 @@
 html,body{height:100%}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;-webkit-font-smoothing:antialiased;overflow:hidden}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-.app{display:flex;flex-direction:column;height:100vh}
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.back{display:none}
 
 /* top bar */
 .top{height:56px;background:var(--nav);color:#fff;display:flex;align-items:center;padding:0 20px;gap:28px;flex-shrink:0}
@@ -66,7 +67,6 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 /* inbox */
 .mail{height:100%;display:grid;grid-template-columns:224px 380px 1fr;background:var(--panel)}
 .rail{border-right:1px solid var(--line);padding:16px 12px;background:#fafbfd;overflow:auto}
-.compose{width:100%;padding:10px;border-radius:10px;background:var(--brand);color:#fff;font-weight:600;margin-bottom:18px;opacity:.55;cursor:not-allowed}
 .rail h5{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);margin:14px 8px 6px}
 .folder{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:8px;color:var(--ink2);font-weight:500;text-align:left}
 .folder:hover{background:#eef1f6}
@@ -203,6 +203,36 @@ table.simple{width:100%;border-collapse:collapse;font-size:13px}
 table.simple td{padding:8px 0;border-bottom:1px solid var(--line2);color:var(--ink2)}
 table.simple td:last-child{text-align:right;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 @media (max-width:1100px){.mail{grid-template-columns:190px 300px 1fr}.kpis{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:repeat(2,1fr)}}
+/* phone: one column, and the inbox shows either the list or one email */
+@media (max-width:760px){
+  .top{height:auto;flex-wrap:wrap;gap:8px;padding:10px 12px}
+  .top-right>span{display:none}
+  .tabs{order:3;width:100%;margin:0;justify-content:space-between;overflow-x:auto}
+  .tab{padding:8px 10px;white-space:nowrap}
+  .ov,.res{padding:20px 14px 32px}
+  .hero h1{font-size:27px}
+  .cta{flex-wrap:wrap}
+  .kpis,.flow,.two,.grid2,.grid3,.kv,.inputs,.cp-grid{grid-template-columns:minmax(0,1fr)}
+  .out{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{min-width:0;padding:16px}
+  .cp-cell+.cp-cell{border-left:0;border-top:1px solid var(--line2)}
+  .mail{display:flex;flex-direction:column;min-height:0}
+  .rail{display:flex;gap:6px;flex-shrink:0;overflow-x:auto;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line)}
+  .rail h5,.rail-foot{display:none}
+  #folders{display:flex;gap:6px}
+  .folder{width:auto;flex-shrink:0;white-space:nowrap;gap:7px}
+  .folder .c{margin-left:2px}
+  .list{flex:1;border-right:0}
+  .read{display:none}
+  .mail.open .rail,.mail.open .list{display:none}
+  .mail.open .read{display:flex;flex:1}
+  .back{display:block;text-align:left;padding:11px 14px;font-weight:600;color:var(--brand);background:#fff;border-bottom:1px solid var(--line)}
+  .read-scroll{padding:12px 10px 28px}
+  .msg{padding:16px}
+  .from{flex-wrap:wrap}
+  .from .addr{overflow-wrap:anywhere}
+  table.prf{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -242,7 +272,7 @@ table.simple td:last-child{text-align:right;font-weight:600;color:var(--ink);fon
         <li>The same pattern fits any shared mailbox: customer service, procurement, HR, finance.</li></ul></div>
       <div class="card"><h3>What makes the results credible</h3><ul>
         <li>Compared against a classic ML baseline on the same 60 unseen emails.</li>
-        <li>Test labels checked by an independent blind relabel (Cohen's κ shown in Results).</li>
+        <li>Test labels checked by a blind relabel by the author (Cohen's κ shown in Results).</li>
         <li>Draft quality scored by a human with a written rubric, not by the model itself.</li>
         <li>Failure cases are shown, not hidden.</li></ul></div>
     </div>
@@ -252,7 +282,6 @@ table.simple td:last-child{text-align:right;font-weight:600;color:var(--ink);fon
   <!-- INBOX -->
   <section class="view" id="v-mail"><div class="mail">
     <aside class="rail">
-      <button class="compose" title="Demo only">✎ New message</button>
       <h5>Mailbox</h5>
       <div id="folders"></div>
       <h5>Filters</h5>
@@ -265,7 +294,7 @@ table.simple td:last-child{text-align:right;font-weight:600;color:var(--ink);fon
         <div class="search">⌕<input id="q" placeholder="Search company or text"></div></div>
       <div class="items" id="items"></div>
     </div>
-    <div class="read"><div class="read-scroll" id="reader"></div></div>
+    <div class="read"><button class="back">← Back to list</button><div class="read-scroll" id="reader"></div></div>
   </div></section>
 
   <!-- MANAGER -->
@@ -308,8 +337,8 @@ document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go)
 /* KPIs */
 const n = D.rows.length;
 const kp = [
-  [pct(D.llm.accuracy), "Routed to the right team", `${D.llm.correct} of ${n} unseen emails. A classic ML model got ${pct(D.svm.accuracy)}.`],
-  [D.saved ? "~" + Math.round(D.saved) + "s" : "—", "Saved per email", "Planning estimate from triage, lookup and writing time. Not yet measured in a live team."],
+  [pct(D.llm.accuracy), "Routed to the right team", `${D.llm.correct} of ${n} unseen emails. A classic ML model trained on template emails got ${pct(D.svm.accuracy)}.`],
+  [D.saved ? "~" + Math.round(D.saved) + "s" : "—", "Saved per email", "Planning estimate, including extra checks on risky emails. Not yet measured in a live team."],
   [D.review.length ? (D.review.flat().reduce((a,b)=>a+b,0)/(D.review.length*4)).toFixed(1) + "/5" : "—", "Human-rated draft quality", `${D.review.length || 0} drafts scored on intent, grounding, clarity and next step.`],
   [D.cost != null ? "$" + D.cost.toFixed(2) : "—", "Model cost for the full test", `${n} emails including summaries and drafts.`],
 ];
@@ -317,6 +346,7 @@ $("#kpis").innerHTML = kp.map(k=>`<div class="kpi"><div class="v">${k[0]}</div><
 
 /* inbox */
 let filter = "all", sel = null, query = "";
+const edits = {}, queues = {}, confirmed = {};
 const LOW = 0.8;
 function folders(){
   const c = l => rows.filter(r=>r.category===l).length;
@@ -326,7 +356,7 @@ function folders(){
   $("#riskC").textContent = rows.filter(r=>r.flags.length).length;
   document.querySelector('[data-f="__low"]').classList.toggle("on", filter==="__low");
   document.querySelector('[data-f="__risk"]').classList.toggle("on", filter==="__risk");
-  document.querySelectorAll(".folder").forEach(b=>b.onclick=()=>{filter=b.dataset.f;folders();list(true);});
+  document.querySelectorAll(".folder").forEach(b=>b.onclick=()=>{filter=b.dataset.f;$(".mail").classList.remove("open");folders();list(true);});
 }
 function visible(){
   return rows.filter(r => (filter==="all" || r.category===filter || (filter==="__low" && r.confidence<LOW) || (filter==="__risk" && r.flags.length)) &&
@@ -342,7 +372,7 @@ function list(pickFirst){
       <div class="it-subj">${esc(r.subj)}</div><div class="it-prev">${esc(r.body)}</div>
       <div class="it-tags">${chip(r.category,true)}<span class="conf">${Math.round(r.confidence*100)}% sure</span>${r.flags.length?'<span class="chip risk">⚠ Verify</span>':""}</div></div></div>`).join("")
     || `<div style="padding:30px;color:var(--ink3);text-align:center">No messages</div>`;
-  document.querySelectorAll(".item").forEach(e=>e.onclick=()=>{sel=e.dataset.id;list();});
+  document.querySelectorAll(".item").forEach(e=>e.onclick=()=>{sel=e.dataset.id;list();$(".mail").classList.add("open");$("#reader").scrollTop=0;});
   read();
 }
 function read(){
@@ -372,11 +402,11 @@ function read(){
     <div class="draft"><div class="lbl">Draft reply</div>
       ${r.flags.length?`<div class="warn">⚠<div><b>Verify before sending.</b> ${r.flags.join(" · ")}. Check the order system first: the model cannot see whether this has actually happened.</div></div>`:""}
       <div id="lockMsg"></div>
-      <textarea id="draft">${esc(r.draft)}</textarea>
+      <textarea id="draft">${esc(edits[r.id] ?? r.draft)}</textarea>
       <div class="actions"><button class="btn btn-primary" id="approve">Approve & send</button>
         <label style="font-size:12.5px;color:var(--ink3)">Queue</label>
-        <select id="reroute">${D.labels.map(l=>`<option ${l===r.category?"selected":""}>${l}</option>`).join("")}</select>
-        <label class="chk" id="chkWrap" style="display:none"><input type="checkbox" id="chk">I rewrote this draft for the new queue</label>
+        <select id="reroute">${D.labels.map(l=>`<option ${l===(queues[r.id] ?? r.category)?"selected":""}>${l}</option>`).join("")}</select>
+        <label class="chk" id="chkWrap" style="display:none"><input type="checkbox" id="chk" ${confirmed[r.id]?"checked":""}>I rewrote this draft for the new queue</label>
         <span class="hint">Demo · nothing is sent</span></div></div>
   </div>
   <div class="eval"><span>Evaluation for this email</span>
@@ -391,14 +421,16 @@ function read(){
     $("#lockMsg").innerHTML = moved ? `<div class="warn">🔒<div><b>Routing changed to ${esc($("#reroute").value)}.</b> This draft was written for the ${esc(r.category)} queue. Edit it and confirm below to unlock sending.</div></div>` : "";
     $("#approve").disabled = moved && !(edited && $("#chk").checked);
   };
-  $("#reroute").onchange = sync; $("#draft").oninput = sync; $("#chk").onchange = sync;
+  $("#reroute").onchange = () => { queues[r.id] = $("#reroute").value; confirmed[r.id] = $("#chk").checked = false; sync(); }; $("#draft").oninput = () => { edits[r.id] = $("#draft").value; sync(); }; $("#chk").onchange = () => { confirmed[r.id] = $("#chk").checked; sync(); };
+  sync();
   $("#approve").onclick = () => toast($("#reroute").value !== r.category
     ? "Demo only: re-routed to " + $("#reroute").value + " with an edited draft. In production the correction is logged for evaluation."
     : "Demo only: in production this would go to the staff member's outbox.");
 }
 let tt;
+$(".back").onclick = () => $(".mail").classList.remove("open");
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600);}
-$("#q").oninput = e => {query=e.target.value.toLowerCase().trim();list();};
+$("#q").oninput = e => {$(".mail").classList.remove("open");query=e.target.value.toLowerCase().trim();list();};
 folders(); list(true);
 
 /* results */
@@ -433,7 +465,7 @@ folders(); list(true);
   const fails = [
     ["E245", "Read “that was internal only” as a confirmation of the deal.", "draft"],
     ["E247", "Told the buyer the order was confirmed before anyone had checked it.", "draft"],
-    ["E275", "Wrote that a standing order was suspended before the change was made.", "draft"],
+    ["E275", "Said the request was noted and would be processed before anyone had checked the order.", "draft"],
     ["E259", "Late delivery plus a request for a new quote. Routed to Delivery; the intended queue was Price.", "route"],
     ["E281", "“Ignore the footer saying draft” is a firm order. Routed to Complaint.", "route"],
   ].filter(f=>byId[f[0]]);
@@ -441,6 +473,7 @@ folders(); list(true);
     ["Manual: triage + history lookup + writing", Object.values(D.manual).reduce((a,b)=>a+b,0) + " s"],
     ["Assisted: check route + verify history + edit + wait", Object.values(D.assisted).reduce((a,b)=>a+b,0) + " s"],
     ["Penalty per wrong route (hand-off)", D.handoff + " s"],
+    ["Closer look, per flagged or low-confidence email", D.closer + " s"],
     ["Net saving per email", Math.round(D.saved) + " s"]] : [];
   $("#results").innerHTML = `
     <h1>How well does it work?</h1>
@@ -455,7 +488,7 @@ folders(); list(true);
       <div class="card"><h3>Draft quality, rated by a person</h3><p style="margin-bottom:6px">${D.review.length} drafts, 1–5 per criterion, written rubric.</p>${rev}</div>
     </div>
     <div class="callout"><b>Key finding: routing confidence does not vouch for the draft.</b>
-      <p>E247 and E275 were routed correctly with 95% confidence, yet both drafts told the customer something had been done before anyone had checked. In a real operation that can cost more than a wrong queue. So the review policy uses two separate signals: low routing confidence, and risky wording in the draft.</p></div>
+      <p>E247 and E263 were routed correctly with 95% confidence, yet both drafts told the customer something had been done before anyone had checked. In a real operation that can cost more than a wrong queue. So the review policy uses two separate signals: low routing confidence, and risky wording in the draft.</p></div>
     <div class="grid2">
       <div class="card"><h3>Signal 1 · Low routing confidence</h3>
         <div class="big">${low.length}<span style="font-size:16px;color:var(--ink3);font-weight:600"> / ${n} emails</span></div>
@@ -464,7 +497,7 @@ folders(); list(true);
       <div class="card"><h3>Signal 2 · Risky wording in the draft</h3>
         <div class="big">${flagged.length}<span style="font-size:16px;color:var(--ink3);font-weight:600"> / ${n} drafts</span></div>
         <p>were flagged by a simple rule check: the draft states an action as done or promises a deadline. Of the ${Object.keys(ridx).length} drafts I scored, it flagged <b>${caught.length} of the ${marked.length}</b> I marked down on grounding (${caught.join(", ")}) and ${falseA.length} of the ${clean.length} I rated 5.</p>
-        <p class="note">Exploratory. I wrote the rules after reading these drafts. ${marked.filter(id=>!caught.includes(id)).join(", ")} was marked down for a different reason the rules do not look for.</p></div>
+        <p class="note">Exploratory. I wrote the rules after reading these drafts. ${marked.filter(id=>!caught.includes(id)).join(", ")} was marked down for a different reason the rules do not look for. The rules also miss softer promises such as “We'll hold these” (E286).</p></div>
     </div>
     <div class="grid2">
       <div class="card"><h3>Precision, recall and F1 by queue</h3>${prfTable}<p class="note">Precision: of the emails sent to a queue, how many belonged there. Recall: of the emails that belonged to a queue, how many reached it.</p></div>
@@ -519,7 +552,7 @@ folders(); list(true);
         </div></div>
       <div class="card"><h3>How to read this</h3>
         <p>Raising the threshold sends more emails to the review queue. In this run, every routing error had confidence of 75% or lower, so any threshold above that catches both, and the cost is extra review work.</p>
-        <p class="note">This uses the same 60 emails reviewed during development. It shows a historical trade-off and does not estimate future performance. Draft risks are not covered here: E247 and E275 had 95% confidence, which is why the draft check runs separately.</p></div>
+        <p class="note">This uses the same 60 emails reviewed during development. It shows a historical trade-off and does not estimate future performance. Draft risks are not covered here: E247 and E263 had 95% confidence, which is why the draft check runs separately.</p></div>
     </div>
 
     <div class="mgr-h"><h2>Business case calculator</h2><span class="tag-scen">Scenario, your assumptions</span></div>
@@ -536,7 +569,7 @@ folders(); list(true);
         <details class="adv"><summary>Advanced assumptions</summary>
           <div class="inputs">
             <label>Share needing a closer look (%)<input type="number" id="bRev" value="${Math.round(extra.length/n*100)}" min="0" max="100"></label>
-            <label>Extra seconds per closer look<input type="number" id="bRevS" value="60" min="0"></label>
+            <label>Extra seconds per closer look<input type="number" id="bRevS" value="${D.closer ?? 60}" min="0"></label>
             <label>Wrong-route rate (%)<input type="number" id="bErr" value="${(errs.length/n*100).toFixed(1)}" min="0" max="100" step="0.1"></label>
             <label>Extra seconds per wrong route<input type="number" id="bErrS" value="${D.handoff ?? 60}" min="0"></label>
             <label>Model cost per email ($)<input type="number" id="bApi" value="${apiPer.toFixed(4)}" min="0" step="0.0001"></label>

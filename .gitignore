@@ -1,5 +1,6 @@
 .env
 .venv/
 __pycache__/
+offline/
 reports/live*
 reports/review_backup_*.csv

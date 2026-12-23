@@ -10,12 +10,15 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from sklearn.metrics import confusion_matrix
 
+from .risk import flags
 from .router import DATA, LABELS
 
 ROOT = DATA.parent
 MANUAL = dict(triage=30, lookup=60, writing=90)
 ASSISTED = dict(route_check=15, history_check=20, editing=45, waiting=5)
 HANDOFF = 60
+CLOSER = 60
+LOW_CONFIDENCE = 0.8
 SAMPLE = ("E241", "E242", "E243", "E244", "E245", "E247", "E252", "E275", "E278", "E299")
 
 
@@ -103,10 +106,13 @@ def readme(report):
 def publish(report):
     test = [x for x in report["rows"].values() if "expected" in x]
     m = report["metrics"] = {field: metrics(test, field) for field in ("category", "baseline")}
-    m.update(test=len(test), python=platform.python_version(), labels=LABELS,
+    closer = sum(x["confidence"] < LOW_CONFIDENCE or bool(flags(x["draft"])) for x in test)
+    m.update(closer=CLOSER, closer_count=closer, test=len(test), python=platform.python_version(), labels=LABELS,
              manual=MANUAL, assisted=ASSISTED, handoff=HANDOFF,
              saved=round(sum(MANUAL.values()) - sum(ASSISTED.values()) -
-                         HANDOFF * len(m["category"]["misses"]) / len(test), 2))
+                         HANDOFF * len(m["category"]["misses"]) / len(test) -
+                         CLOSER * closer / len(test), 2))
+    target = ROOT if report["live"] else ROOT / "offline"
     with TemporaryDirectory(dir=ROOT) as folder:
         stage = Path(folder)
         out = stage / "reports"
@@ -116,9 +122,9 @@ def publish(report):
         (out / "errors.md").write_text(details(report, test), encoding="utf8")
         (out / "results.json").write_text(json.dumps(report, indent=2), encoding="utf8")
         (stage / "README.md").write_text(readme(report), encoding="utf8")
-        (ROOT / "reports").mkdir(exist_ok=True)
-        current = ROOT / "reports/human_review.csv"
+        (target / "reports").mkdir(parents=True, exist_ok=True)
+        current = target / "reports/human_review.csv"
         if current.exists() and current.read_bytes() != (out / current.name).read_bytes():
             (out / current.name).rename(out / f"review_new_{uuid4().hex}.csv")
         for file in [*out.iterdir(), stage / "README.md"]:
-            file.replace(ROOT / file.relative_to(stage))
+            file.replace(target / file.relative_to(stage))

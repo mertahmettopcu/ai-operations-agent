@@ -47,7 +47,7 @@ class Agent:
         self.live = live
         self.tokens = [0, 0]
         if not live:
-            self.cache = json.loads((DATA / "llm_cache/replies.json").read_text())
+            self.cache = json.loads((DATA / "llm_cache/replies.json").read_text(encoding="utf8"))
             self.source = PROVISIONAL
             return
         load_dotenv(DATA.parent / ".env")
