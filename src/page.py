@@ -34,7 +34,9 @@ def payload():
     review, review_ids = [], []
     for r in read_csv(REPORTS / "human_review.csv"):
         scores = [r.get(k) for k in ("intent_1_5", "grounding_1_5", "clarity_1_5", "next_step_1_5")]
-        if all(s not in (None, "") for s in scores):
+        shown = run["rows"].get(r["id"], {}).get("draft")
+        same = shown is not None and (r.get("draft") or "").replace("\r\n", "\n") == shown.replace("\r\n", "\n")
+        if same and all(s not in (None, "") for s in scores):
             review.append([int(float(s)) for s in scores])
             review_ids.append(r["id"])
 
