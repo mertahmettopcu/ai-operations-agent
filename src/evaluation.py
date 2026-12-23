@@ -96,10 +96,10 @@ def batch_line():
         return intro + "`python experiment.py batch2` runs them once, after their labels have been checked without seeing the assigned queues."
     n = m["test"]
     return intro + (f"**Run once:** the model routed {m['category']['correct']}/{n} as assigned and the baseline "
-                    f"{m['baseline']['correct']}/{n}. Claude Haiku, a small model related to the one tested, labelled them and I reviewed each label, both without seeing the assigned queues; the reviewed labels agreed with them on "
+                    f"{m['baseline']['correct']}/{n}. Claude Haiku, a small model related to the one tested, labelled them and I reviewed each label, both without seeing the assigned queues; the reviewed labels matched the assigned queues on "
                     f"{m['my_labels_match_plan']}/{n}. Of {m['misroutes']} misrouted emails, "
-                    f"{m['misroutes_low_confidence']} were below the confidence threshold and "
-                    f"{m['misroutes_in_queue']} were in the review queue, which held {m['review_queue']} emails.")
+                    f"{m['misroutes_low_confidence']} fell below the confidence threshold and "
+                    f"{m['misroutes_in_queue']} reached the review queue, which held {m['review_queue']} emails.")
 
 
 def readme(report):

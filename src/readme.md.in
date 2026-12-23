@@ -91,7 +91,7 @@ The most useful finding is that routing confidence does not vouch for the draft.
 | Routing confidence below 80% | 14 emails (23%), including both routing errors |
 | Draft states an action as done or promises a deadline ([rules](src/risk.py)) | 12 drafts. Of my 10 scored drafts, it flagged E247 and E275 and none of the 7 I rated 5 on grounding. It missed E252, which had a different problem. It also misses softer promises such as “We'll hold these” (E286). |
 
-Both are exploratory. I chose the 80% cut-off and wrote the rules after seeing these results, and two routing errors is a very small sample (95% interval for the catch rate: 16–100%). Both are now frozen, to be tested on the new batch described below.
+Both are exploratory. I chose the 80% cut-off and wrote the rules after seeing these results, and two routing errors is a very small sample (95% interval for the catch rate: 16–100%). Both were then frozen and run once on a second batch (see Extra checks).
 
 [Routing errors](reports/errors.md) · [Full results](reports/results.json) · [Human review sheet](reports/human_review.csv)
 
@@ -126,7 +126,7 @@ The figures above do not depend on these.
 
 ## Limitations and next steps
 
-Assigned intent can be unclear to a reader. “Make that six” lacks its original thread. Confidence is uncalibrated. The review threshold and draft rules were set on the same 60 emails. Both are frozen, with a second batch for testing them (see Extra checks). After that, test on independently labeled customer threads before automating any routing.
+Assigned intent can be unclear to a reader. “Make that six” lacks its original thread. Confidence is uncalibrated. The review threshold and draft rules were set on the same 60 emails. Both were then frozen and run once on a second batch (see Extra checks). After that, test on independently labeled customer threads before automating any routing.
 
 ### Decisions
 
