@@ -3,6 +3,7 @@ import csv
 import json
 from pathlib import Path
 
+from .evaluation import second_batch
 from .risk import flags
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,7 +74,7 @@ def payload():
         "saved": m.get("saved"), "manual": m.get("manual"), "assisted": m.get("assisted"),
         "handoff": m.get("handoff"), "closer": m.get("closer"), "cost": run.get("estimated_usd"),
         "emails": run.get("emails"), "accounts": run.get("accounts"),
-        "review": review, "review_ids": review_ids, "agreement": labels, "lookups": lookups,
+        "review": review, "review_ids": review_ids, "agreement": labels, "lookups": lookups, "batch2": second_batch(),
     }
 
 

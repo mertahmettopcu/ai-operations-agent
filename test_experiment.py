@@ -1,11 +1,15 @@
 import json
+import os
 import unittest
 from contextlib import redirect_stdout
-from io import StringIO
+from io import BytesIO, StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from urllib.error import HTTPError
 
 import experiment
+from src import frozen
 from src.agent import PROMPT
 from src.orders import load, lookup
 from src.router import read
@@ -83,6 +87,43 @@ class Runner(unittest.TestCase):
             path = Path(folder) / "labels.csv"
             path.write_bytes("id;my_label\r\nE1;Sipariş\r\n".encode("cp1254"))
             self.assertEqual(by_id(path)["E1"]["my_label"], "Sipariş")
+
+
+class RealAgent(unittest.TestCase):
+    """The class that does the paid calls, with only the network and the key replaced."""
+
+    def test_both_runs_send_the_right_request_and_keep_progress_on_errors(self):
+        sent = []
+
+        def answer(request, timeout):
+            body = json.loads(request.data)
+            sent.append(body)
+            if len(sent) == 3:
+                raise HTTPError(request.full_url, 401, "no", {}, None)
+            reply = dict(category="Order", confidence=.9, reason="r", history="h", draft="d")
+            return BytesIO(json.dumps(dict(usage=dict(input_tokens=100, output_tokens=20),
+                                           content=[dict(type="text", text=json.dumps(reply))])).encode())
+
+        plan = experiment.table(experiment.BATCH / "plan.csv")
+        env = dict(ANTHROPIC_API_KEY="mock", LLM_PROVIDER="anthropic")
+        for name, prompt in (("orders", PROMPT + experiment.ORDER_NOTE), ("batch2", PROMPT)):
+            sent.clear()
+            with self.subTest(name), TemporaryDirectory() as folder, redirect_stdout(StringIO()), \
+                    patch.dict(os.environ, env), patch("src.agent.load_dotenv"), \
+                    patch("src.agent.urlopen", answer), \
+                    patch("experiment.my_labels", return_value={k: v["label"] for k, v in plan.items()}):
+                out = Path(folder) / "results.json"
+                with self.assertRaises(HTTPError):
+                    experiment.run(name, out=out)
+                self.assertEqual(len(json.loads(out.read_text(encoding="utf8"))["rows"]), 2)
+                done = experiment.run(name, out=out)
+                self.assertTrue(done["complete"])
+                self.assertEqual(sent[0]["system"], prompt)
+                self.assertEqual(sent[0]["model"], frozen.current()["model"])
+                self.assertAlmostEqual(done["estimated_usd"], .012)
+                m = done["metrics"]
+                self.assertEqual(m["misroutes"], 60 - m["category"]["correct"])
+                self.assertLessEqual(m["misroutes_low_confidence"], m["misroutes_in_queue"])
 
 
 if __name__ == "__main__":

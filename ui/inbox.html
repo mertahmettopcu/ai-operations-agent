@@ -205,6 +205,8 @@ table.simple td:last-child{text-align:right;font-weight:600;color:var(--ink);fon
 @media (max-width:1100px){.mail{grid-template-columns:190px 300px 1fr}.kpis{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:repeat(2,1fr)}}
 .tab,.logo,.gh,.pill-eval{white-space:nowrap}
 @media (max-width:1500px){#srcTxt{display:none}}
+@media (min-width:761px) and (max-width:1100px){.top{height:auto;flex-wrap:wrap;gap:12px;padding:10px 16px}.tabs{order:3;width:100%;margin:0}}
+@media (min-width:761px) and (max-width:900px){.mail{grid-template-columns:150px 230px minmax(0,1fr)}.mail>*{min-width:0}.cp-grid{grid-template-columns:minmax(0,1fr)}.cp-cell+.cp-cell{border-left:0;border-top:1px solid var(--line2)}}
 
 /* shift */
 .shift{max-width:760px}
@@ -268,6 +270,7 @@ table.simple td:last-child{text-align:right;font-weight:600;color:var(--ink);fon
       <h1>An AI teammate that reads the shared inbox, routes every email and drafts the reply.</h1>
       <p>Order changes, price questions, complaints and delivery chases all land in one mailbox. The agent reads each message with the customer's history, sends it to the right team with a reason, and prepares a reply that a person checks before anything goes out.</p>
       <div class="cta"><button class="btn btn-primary" data-go="shift">Try a 5-email shift →</button><button class="btn btn-ghost" data-go="mail">Open the inbox</button><button class="btn btn-ghost" data-go="res">See how it was evaluated</button></div>
+      <p class="note" id="srcNote"></p>
     </div>
     <div class="kpis" id="kpis"></div>
     <div class="sec-title">How it works</div>
@@ -341,8 +344,8 @@ const rows = D.rows.map((r,i) => {
   return {...r, subj, time: t, from: "purchasing@" + slug(r.company) + ".example"};
 }).reverse();
 
-$("#srcTxt").textContent = "Interactive demo using saved results from a live evaluation";
-if (!D.live) { $("#liveTxt").textContent = "Provisional replay"; $("#srcTxt").textContent = "Offline replay, not a live run"; }
+$("#srcTxt").textContent = $("#srcNote").textContent = "Interactive demo using saved results from a live evaluation";
+if (!D.live) { $("#liveTxt").textContent = "Provisional replay"; $("#srcTxt").textContent = $("#srcNote").textContent = "Offline replay, not a live run"; }
 
 /* tabs */
 function go(v){document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.v===v));
@@ -606,11 +609,14 @@ folders(); list(true);
         <h3 style="margin-top:22px">Limits</h3><ul><li>Synthetic emails and accounts; one model run.</li><li>Confidence is not calibrated.</li><li>One human reviewer for drafts and labels.</li><li>Review thresholds and rules were set on the same 60 emails.</li></ul>
         <h3 style="margin-top:22px">Next step</h3><p>Freeze the threshold and rules, then test on a new batch of emails labelled before the run.</p></div>
     </div>`;
+  const B = D.batch2;
+  if (B) $("#results").insertAdjacentHTML("beforeend", `<div class="card"><h3>Second batch, run once</h3>
+    <p>${B.test} new synthetic emails, with the prompt, rules and threshold unchanged. The model routed ${B.category.correct} as assigned, the baseline ${B.baseline.correct}. Of ${B.misroutes} misrouted emails, ${B.misroutes_in_queue} were in the review queue of ${B.review_queue}.</p></div>`);
   const L2 = D.lookups || [];
   if (L2.length) {
     const count = s => L2.filter(x => x.lookup.status === s).length;
     $("#results").insertAdjacentHTML("beforeend", `<div class="card"><h3>With order lookup</h3>
-      <p>A second run gave the model the result of a read-only order lookup next to each email. The order records are synthetic. Lookup found a record for ${count("found")} of ${L2.length} emails; ${count("no_reference")} name no reference the lookup recognises, ${count("not_found")} name one that is not on file and ${count("ambiguous")} are ambiguous. The drafts below are shown side by side; they have not been scored.</p>
+      <p>A second run gave the model the result of a read-only order lookup next to each email. The order records are synthetic, and that run's prompt also told the model to use only the record's facts and, without one, not to say anything was done. Lookup found a record for ${count("found")} of ${L2.length} emails; ${count("no_reference")} name no reference the lookup recognises, ${count("not_found")} name one that is not on file and ${count("ambiguous")} are ambiguous. The drafts below are shown side by side; they have not been scored.</p>
       ${L2.filter(x => x.lookup.status !== "no_reference").map(x => `<div class="fail"><div class="id">${x.id} · ${esc(x.lookup.status.replace("_"," "))}</div><div class="q">“${esc(x.email)}”</div><div class="w"><b>Without lookup:</b> ${esc(x.before)}</div><div class="w"><b>With lookup:</b> ${esc(x.after)}</div></div>`).join("")}</div>`);
   }
 })();

@@ -11,6 +11,7 @@ import argparse
 import json
 import os
 import time
+from urllib.error import URLError
 
 from dotenv import load_dotenv
 
@@ -186,13 +187,17 @@ def summarise(report, emails, labels):
     rows = report["rows"]
     plan = table(BATCH / "plan.csv") if report["name"] == "batch2" else read("plan")
     test = [dict(r, expected=plan[k]["label"]) for k, r in rows.items()]
+    wrong = {r["id"] for r in test if r["category"] != r["expected"]}
+    low = {r["id"] for r in test if r["confidence"] < LOW_CONFIDENCE}
+    queue = low | {r["id"] for r in test if flags(r["draft"])}
     old = baseline(emails)
     for item in test:
         item["baseline"] = old[item["id"]]
     report["metrics"] = dict(
         category=metrics(test, "category"), baseline=metrics(test, "baseline"), test=len(test),
         flagged=sum(bool(flags(r["draft"])) for r in test),
-        low_confidence=sum(r["confidence"] < LOW_CONFIDENCE for r in test))
+        low_confidence=len(low), review_queue=len(queue), misroutes=len(wrong),
+        misroutes_low_confidence=len(wrong & low), misroutes_in_queue=len(wrong & queue))
     if labels:
         report["metrics"]["matches_my_labels"] = sum(rows[k]["category"] == v for k, v in labels.items())
         report["metrics"]["my_labels_match_plan"] = sum(plan[k]["label"] == v for k, v in labels.items())
@@ -206,4 +211,15 @@ if __name__ == "__main__":
     parser.add_argument("name", choices=["batch2", "orders"])
     parser.add_argument("--check", action="store_true", help="free: show what would run")
     args = parser.parse_args()
-    check(args.name) if args.check else run(args.name)
+    if args.check:
+        check(args.name)
+    else:
+        try:
+            report = run(args.name)
+        except (URLError, TimeoutError, ConnectionError) as error:  # HTTPError is a URLError
+            raise SystemExit(f"Stopped: {error}. Answers received so far are saved; run the same command again. "
+                             "(401 means the API key is wrong.)")
+        if report["complete"]:
+            import build_page
+            build_page.main()
+            print("README.md and docs/index.html now include this run.")

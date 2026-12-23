@@ -104,7 +104,7 @@ The most useful finding is that routing confidence does not vouch for the draft.
 | Routing confidence below 80% | 14 emails (23%), including both routing errors |
 | Draft states an action as done or promises a deadline ([rules](src/risk.py)) | 12 drafts. Of my 10 scored drafts, it flagged E247 and E275 and none of the 7 I rated 5 on grounding. It missed E252, which had a different problem. It also misses softer promises such as “We'll hold these” (E286). |
 
-Both are exploratory. I chose the 80% cut-off and wrote the rules after seeing these results, and two routing errors is a very small sample (95% interval for the catch rate: 16–100%). Both are now frozen; the next step is to test them on the new batch below.
+Both are exploratory. I chose the 80% cut-off and wrote the rules after seeing these results, and two routing errors is a very small sample (95% interval for the catch rate: 16–100%). Both are now frozen, to be tested on the new batch described below.
 
 [Routing errors](reports/errors.md) · [Full results](reports/results.json) · [Human review sheet](reports/human_review.csv)
 
@@ -129,17 +129,17 @@ The demo's **Manager view** turns this into a calculator: enter your own volume,
 
 Subtract assisted time, the average handoff penalty and the average closer look from manual time. This assumes perfect manual routing. Measure actual handling time, reopens and transfers before changing staffing.
 
-## Prepared, not yet run
+## Extra checks
 
-These are ready but have produced no results, so nothing above depends on them.
+The figures above do not depend on these.
 
 - **A second synthetic batch.** [60 new emails](study/batch2/emails.csv), written by a different AI from the category definitions alone, with queues [assigned before writing](study/batch2/plan.csv). The prompt, review rules and threshold are fingerprinted in [frozen.json](frozen.json). `python experiment.py batch2` runs them once, after they have been relabelled blind.
-- **Order lookup.** A read-only lookup over [synthetic order records](data/orders.csv) that returns one customer's record or says why it cannot. `python experiment.py orders` drafts the 60 test emails again with that result, and the demo then shows both drafts side by side (run `python build_page.py` afterwards to refresh the static page).
+- **Order lookup.** A read-only lookup over [synthetic order records](data/orders.csv) that returns one customer's record or says why it cannot. `python experiment.py orders` drafts the 60 test emails again with that result, and the demo then shows both drafts side by side.
 - **Human judgement.** `python study.py rate` builds a page for judging drafts without seeing what the rules flagged, and `python study.py timer` one for timing replies by hand and with the assistant.
 
 ## Limitations and next steps
 
-Assigned intent can be unclear to a reader. “Make that six” lacks its original thread. Confidence is uncalibrated. The review threshold and draft rules were set on the same 60 emails. Both are frozen and a new batch is written; next it gets relabelled blind and evaluated once. After that, test on independently labeled customer threads before automating any routing.
+Assigned intent can be unclear to a reader. “Make that six” lacks its original thread. Confidence is uncalibrated. The review threshold and draft rules were set on the same 60 emails. Both are frozen, with a second batch for testing them (see Extra checks). After that, test on independently labeled customer threads before automating any routing.
 
 ### Decisions
 

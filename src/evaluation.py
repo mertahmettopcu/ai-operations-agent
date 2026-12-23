@@ -78,6 +78,30 @@ def details(report, test):
     return "\n\n".join(lines)
 
 
+def second_batch():
+    """Metrics of the second batch, only once that run is complete."""
+    path = ROOT / "experiments" / "batch2" / "results.json"
+    if path.exists():
+        saved = json.loads(path.read_text(encoding="utf8"))
+        if saved.get("complete"):
+            return saved["metrics"]
+
+
+def batch_line():
+    intro = ("- **A second synthetic batch.** [60 new emails](study/batch2/emails.csv), written by a different AI "
+             "from the category definitions alone, with queues [assigned before writing](study/batch2/plan.csv). "
+             "The prompt, review rules and threshold are fingerprinted in [frozen.json](frozen.json). ")
+    m = second_batch()
+    if not m:
+        return intro + "`python experiment.py batch2` runs them once, after they have been relabelled blind."
+    n = m["test"]
+    return intro + (f"**Run once:** the model routed {m['category']['correct']}/{n} as assigned and the baseline "
+                    f"{m['baseline']['correct']}/{n}. My blind labels matched the assigned queue on "
+                    f"{m['my_labels_match_plan']}/{n}. Of {m['misroutes']} misrouted emails, "
+                    f"{m['misroutes_low_confidence']} were below the confidence threshold and "
+                    f"{m['misroutes_in_queue']} were in the review queue, which held {m['review_queue']} emails.")
+
+
 def readme(report):
     m = report["metrics"]
     llm, svm = m["category"], m["baseline"]
@@ -100,7 +124,7 @@ def readme(report):
         table = [f"Offline fixtures are {report['source']}.", "", status]
     text = (ROOT / "src/readme.md.in").read_text(encoding="utf8")
     return text.format(table="\n".join(table), **m, **{k: report[k] for k in
-                       ("training_size", "accounts", "emails")}, sample=len(SAMPLE))
+                       ("training_size", "accounts", "emails")}, sample=len(SAMPLE), batch2=batch_line())
 
 
 def publish(report):
