@@ -287,7 +287,7 @@ table.simple td:last-child{text-align:right;font-weight:600;color:var(--ink);fon
         <li>A first draft in seconds; the person's time goes into judgement, not typing.</li>
         <li>The same pattern fits any shared mailbox: customer service, procurement, HR, finance.</li></ul></div>
       <div class="card"><h3>What makes the results credible</h3><ul>
-        <li>Compared against a classic ML baseline on the same 60 unseen emails.</li>
+        <li>Tested on 60 emails the model had not seen.</li>
         <li>Test labels checked by a blind relabel by the author (Cohen's κ shown in Results).</li>
         <li>Draft quality scored by a human with a written rubric, not by the model itself.</li>
         <li>Failure cases are shown, not hidden.</li></ul></div>
@@ -356,7 +356,7 @@ document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go)
 /* KPIs */
 const n = D.rows.length;
 const kp = [
-  [pct(D.llm.accuracy), "Routed to the right team", `${D.llm.correct} of ${n} unseen emails. A classic ML model trained on template emails got ${pct(D.svm.accuracy)}.`],
+  [pct(D.llm.accuracy), "Routed to the right team", `${D.llm.correct} of ${n} unseen emails.`],
   [D.saved ? "~" + Math.round(D.saved) + "s" : "—", "Saved per email", "Planning estimate, including extra checks on risky emails. Not yet measured in a live team."],
   [D.review.length ? (D.review.flat().reduce((a,b)=>a+b,0)/(D.review.length*4)).toFixed(1) + "/5" : "—", "Human-rated draft quality", `${D.review.length || 0} drafts scored on intent, grounding, clarity and next step.`],
   [D.cost != null ? "$" + D.cost.toFixed(2) : "—", "Model cost for the full test", `${n} emails including summaries and drafts.`],
@@ -398,7 +398,7 @@ function read(){
   const r = rows.find(x=>x.id===sel);
   if (!r) { $("#reader").innerHTML = ""; return; }
   const [c, bg] = COL[r.category];
-  const ok = r.category === r.expected, sok = r.baseline === r.expected;
+  const ok = r.category === r.expected;
   $("#reader").innerHTML = `
   <div class="msg"><h2>${esc(r.subj)}</h2>
     <div class="from"><div class="av" style="background:${avColor(r.company)}">${initials(r.company)}</div>
@@ -430,8 +430,7 @@ function read(){
   </div>
   <div class="eval"><span>Evaluation for this email</span>
     <span>Intended: <b>${r.expected}</b></span>
-    <span>Agent: <b class="${ok?"ok":"bad"}">${r.category} ${ok?"✓":"✗"}</b></span>
-    <span>ML baseline: <b class="${sok?"ok":"bad"}">${r.baseline} ${sok?"✓":"✗"}</b></span></div>`;
+    <span>Agent: <b class="${ok?"ok":"bad"}">${r.category} ${ok?"✓":"✗"}</b></span></div>`;
   const orig = r.draft;
   const sync = () => {
     const moved = $("#reroute").value !== r.category;
@@ -538,8 +537,7 @@ folders(); list(true);
   const byIdF = Object.fromEntries(D.rows.map(r=>[r.id,r]));
   const perCat = (m,i) => m.matrix[i][i] / m.matrix[i].reduce((a,b)=>a+b,0);
   const bars = L.map((l,i)=>`
-    <div class="cmp-row"><span>${l}</span><div class="track"><i style="width:${perCat(D.llm,i)*100}%;background:var(--brand)"></i></div><span class="val">${pct(perCat(D.llm,i))}</span></div>
-    <div class="cmp-row" style="margin-top:-4px"><span></span><div class="track"><i style="width:${perCat(D.svm,i)*100}%;background:#b8c1d6"></i></div><span class="val" style="color:var(--ink3)">${pct(perCat(D.svm,i))}</span></div>`).join("");
+    <div class="cmp-row"><span>${l}</span><div class="track"><i style="width:${perCat(D.llm,i)*100}%;background:var(--brand)"></i></div><span class="val">${pct(perCat(D.llm,i))}</span></div>`).join("");
   const mx = (m, col) => { const max = Math.max(...m.matrix.flat());
     return `<table class="mx"><tr><th></th>${L.map(l=>`<th>${l.slice(0,5)}</th>`).join("")}</tr>` +
       m.matrix.map((row,i)=>`<tr><th class="r">${L[i]}</th>${row.map((v,j)=>`<td style="background:${v?`rgba(${col},${0.12+0.78*v/max})`:"#f6f7fa"};color:${v/max>.5?"#fff":"var(--ink)"}">${v}</td>`).join("")}</tr>`).join("") + `</table>`; };
@@ -550,8 +548,8 @@ folders(); list(true);
   const prf = (m,i) => { const tp=m.matrix[i][i], row=m.matrix[i].reduce((a,b)=>a+b,0), col=m.matrix.reduce((a,r)=>a+r[i],0);
     const p=col?tp/col:0, r=row?tp/row:0; return [p,r,(p+r)?2*p*r/(p+r):0]; };
   const f1 = x => (x*100).toFixed(1)+"%";
-  const prfTable = `<table class="prf"><tr><th>Queue</th><th>Precision</th><th>Recall</th><th>F1</th><th>Baseline F1</th></tr>` +
-    L.map((l,i)=>{const a=prf(D.llm,i), b=prf(D.svm,i); return `<tr><td>${chip(l)}</td><td>${f1(a[0])}</td><td>${f1(a[1])}</td><td><b>${f1(a[2])}</b></td><td style="color:var(--ink3)">${f1(b[2])}</td></tr>`;}).join("") + `</table>`;
+  const prfTable = `<table class="prf"><tr><th>Queue</th><th>Precision</th><th>Recall</th><th>F1</th></tr>` +
+    L.map((l,i)=>{const a=prf(D.llm,i); return `<tr><td>${chip(l)}</td><td>${f1(a[0])}</td><td>${f1(a[1])}</td><td><b>${f1(a[2])}</b></td></tr>`;}).join("") + `</table>`;
   const low = D.rows.filter(r=>r.confidence<0.8), lowMiss = low.filter(r=>r.category!==r.expected).length;
   const miss = D.rows.filter(r=>r.category!==r.expected).length;
   const flagged = D.rows.filter(r=>r.flags.length);
@@ -576,14 +574,13 @@ folders(); list(true);
     ["Net saving per email", Math.round(D.saved) + " s"]] : [];
   $("#results").innerHTML = `
     <h1>How well does it work?</h1>
-    <div class="sub">${D.live ? "One live run of Claude Haiku 4.5" : "Provisional replay"} on ${n} unseen test emails, compared with a TF-IDF + linear SVM baseline trained on 240 template emails.</div>
-    <div class="grid3">
+    <div class="sub">${D.live ? "One live run of Claude Haiku 4.5" : "Provisional replay"} on ${n} unseen test emails.</div>
+    <div class="grid2">
       <div class="card"><div class="lbl">Agent accuracy</div><div class="big" style="color:var(--brand)">${pct(D.llm.accuracy)}</div><p>${D.llm.correct}/${n} routed to the intended team</p></div>
-      <div class="card"><div class="lbl">ML baseline accuracy</div><div class="big" style="color:var(--ink3)">${pct(D.svm.accuracy)}</div><p>${D.svm.correct}/${n}. Misses short and mixed requests</p></div>
       <div class="card"><div class="lbl">Blind relabel by the author</div><div class="big">${A ? pct(A.plan/A.n) : "—"}</div><p>${A ? `I relabeled all ${A.n} emails without seeing the original labels and agreed on ${A.plan} (κ ${A.kappa.toFixed(2)}). The agent matched ${A.llm}/${A.n} of my labels.` : "Not available"}</p></div>
     </div>
     <div class="grid2">
-      <div class="card"><h3>Recall by queue</h3><p style="margin:-6px 0 10px">Share of each queue's emails that reached it.</p><div class="legend"><span><i style="background:var(--brand)"></i>Agent</span><span><i style="background:#b8c1d6"></i>ML baseline</span></div>${bars}</div>
+      <div class="card"><h3>Recall by queue</h3><p style="margin:-6px 0 10px">Share of each queue's emails that reached it.</p>${bars}</div>
       <div class="card"><h3>Draft quality, rated by a person</h3><p style="margin-bottom:6px">${D.review.length} drafts, 1–5 per criterion, written rubric.</p>${rev}</div>
     </div>
     <div class="callout"><b>Key finding: routing confidence does not vouch for the draft.</b>
@@ -611,7 +608,7 @@ folders(); list(true);
     </div>`;
   const B = D.batch2;
   if (B) $("#results").insertAdjacentHTML("beforeend", `<div class="card"><h3>Second batch, run once</h3>
-    <p>${B.test} new synthetic emails, with the prompt, rules and threshold unchanged. The model routed ${B.category.correct} as assigned, the baseline ${B.baseline.correct}. Of ${B.misroutes} misrouted emails, the review queue of ${B.review_queue} caught ${B.misroutes_in_queue}.</p></div>`);
+    <p>${B.test} new synthetic emails, with the prompt, rules and threshold unchanged. The model routed ${B.category.correct} of ${B.test} to the assigned queue. Of ${B.misroutes} misrouted emails, the review queue of ${B.review_queue} caught ${B.misroutes_in_queue}.</p></div>`);
   const L2 = D.lookups || [];
   if (L2.length) {
     const count = s => L2.filter(x => x.lookup.status === s).length;

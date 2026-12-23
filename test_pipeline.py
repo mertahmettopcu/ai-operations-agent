@@ -4,6 +4,9 @@ import json
 import os
 import random
 import unittest
+import re
+from shutil import which
+from subprocess import run
 from contextlib import redirect_stdout
 from pathlib import Path
 from shutil import copytree
@@ -42,6 +45,15 @@ class Checks(unittest.TestCase):
     def test_static_page_is_current(self):
         page = (DATA.parent / "docs/index.html").read_text(encoding="utf8")
         self.assertEqual(page, build(), "Run: python build_page.py")
+
+    @unittest.skipUnless(which("node"), "node is not installed")
+    def test_page_script_parses(self):
+        scripts = re.findall(r"<script>(.*?)</script>", build(), re.S)
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "page.js"
+            path.write_text("\n".join(scripts), encoding="utf8")
+            done = run([which("node"), "--check", str(path)], capture_output=True, text=True, encoding="utf8")
+        self.assertEqual(done.returncode, 0, done.stderr)
 
     def test_live_paths(self):
         for provider in ["openai", "anthropic"]:
