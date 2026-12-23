@@ -210,7 +210,7 @@ table.simple td:last-child{text-align:right;font-weight:600;color:var(--ink);fon
 .shift .progress i.done{background:var(--brand)}
 .shift .card{margin-bottom:14px}
 .shift .reveal{border-color:#dfe4fb;background:#f7f8ff}
-.shift table.simple td:last-child{text-align:left;padding-left:12px}
+.shift table.simple td:last-child{text-align:left;padding-left:12px;overflow-wrap:anywhere}
 
 /* phone: one column, and the inbox shows either the list or one email */
 @media (max-width:760px){
@@ -222,7 +222,7 @@ table.simple td:last-child{text-align:right;font-weight:600;color:var(--ink);fon
   .hero h1{font-size:27px}
   .cta{flex-wrap:wrap}
   .kpis,.flow,.two,.grid2,.grid3,.kv,.inputs,.cp-grid{grid-template-columns:minmax(0,1fr)}
-  .out{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .out,.shift .kv{grid-template-columns:repeat(2,minmax(0,1fr))}
   .card{min-width:0;padding:16px}
   .cp-cell+.cp-cell{border-left:0;border-top:1px solid var(--line2)}
   .mail{display:flex;flex-direction:column;min-height:0}
@@ -450,8 +450,8 @@ folders(); list(true);
 (function(){
   const CASES = [
     ["E254", "“Cancel the second one” names no order. The draft asks which one, so nothing is cancelled on a guess."],
-    ["E247", "The draft says “Confirmed: processing order” although nobody has checked the order. It needs rewording before it goes out."],
-    ["E259", "Two requests in one: a late delivery and a revised quote. The intended queue is Price. The agent chose Delivery, with 75% confidence."],
+    ["E247", "The draft says “Confirmed: processing order”, and nothing shows that anyone checked the order. Reword it before it goes out."],
+    ["E259", "A late delivery is the background; the request is a revised quote. The intended queue is Price. The agent chose Delivery, with 75% confidence."],
     ["E250", "The draft asks for width and weight before quoting and invents no price."],
     ["E263", "“I've logged a formal quality incident” states something that may not have happened. Log it first, or reword."]
   ].map(([id, note]) => ({r: rows.find(x => x.id === id), note})).filter(c => c.r);
@@ -521,7 +521,9 @@ folders(); list(true);
     $("#sAgain").onclick = start; $("#sMore").onclick = () => go("res");
     box.parentElement.scrollTop = 0;
   }
-  start();
+  // The notes describe the saved live run, so they are not shown next to anything else.
+  if (D.live && CASES.length === 5) start();
+  else box.innerHTML = "<p>The guided shift needs the saved live run.</p>";
 })();
 
 /* results */
@@ -601,6 +603,13 @@ folders(); list(true);
         <h3 style="margin-top:22px">Limits</h3><ul><li>Synthetic emails and accounts; one model run.</li><li>Confidence is not calibrated.</li><li>One human reviewer for drafts and labels.</li><li>Review thresholds and rules were set on the same 60 emails.</li></ul>
         <h3 style="margin-top:22px">Next step</h3><p>Freeze the threshold and rules, then test on a new batch of emails labelled before the run.</p></div>
     </div>`;
+  const L2 = D.lookups || [];
+  if (L2.length) {
+    const count = s => L2.filter(x => x.lookup.status === s).length;
+    $("#results").insertAdjacentHTML("beforeend", `<div class="card"><h3>With order lookup</h3>
+      <p>A second run gave the model a read-only order record next to each email. The records are synthetic. Lookup found a record for ${count("found")} of ${L2.length} emails; ${count("no_reference")} name no reference, ${count("not_found")} name one that is not on file and ${count("ambiguous")} are ambiguous. The drafts below are shown side by side; they have not been scored.</p>
+      ${L2.filter(x => x.lookup.status !== "no_reference").map(x => `<div class="fail"><div class="id">${x.id} · ${esc(x.lookup.status.replace("_"," "))}</div><div class="q">“${esc(x.email)}”</div><div class="w"><b>Without the record:</b> ${esc(x.before)}</div><div class="w"><b>With the record:</b> ${esc(x.after)}</div></div>`).join("")}</div>`);
+  }
 })();
 /* manager view */
 (function(){

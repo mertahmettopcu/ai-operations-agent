@@ -18,7 +18,7 @@ def read(name, key="id"):
     return result
 
 
-def baseline():
+def baseline(targets=None):
     emails, train = read("emails"), read("train")
     features = FeatureUnion([
         ("words", TfidfVectorizer(ngram_range=(1, 2), stop_words="english")),
@@ -26,4 +26,5 @@ def baseline():
     ])
     model = make_pipeline(features, LinearSVC(random_state=42))
     model.fit([emails[k]["body"] for k in train], [v["label"] for v in train.values()])
-    return dict(zip(emails, model.predict([v["body"] for v in emails.values()])))
+    targets = emails if targets is None else targets
+    return dict(zip(targets, model.predict([v["body"] for v in targets.values()])))

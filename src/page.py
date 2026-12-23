@@ -34,7 +34,7 @@ def payload():
     review, review_ids = [], []
     for r in read_csv(REPORTS / "human_review.csv"):
         scores = [r.get(k) for k in ("intent_1_5", "grounding_1_5", "clarity_1_5", "next_step_1_5")]
-        shown = run["rows"].get(r["id"], {}).get("draft")
+        shown = next((x["draft"] for x in rows if x["id"] == r["id"]), None)
         same = shown is not None and (r.get("draft") or "").replace("\r\n", "\n") == shown.replace("\r\n", "\n")
         if same and all(s not in (None, "") for s in scores):
             review.append([int(float(s)) for s in scores])
@@ -56,6 +56,16 @@ def payload():
             "n": len(plan),
         }
 
+    lookups = []
+    path = ROOT / "experiments" / "orders" / "results.json"
+    if path.exists():
+        extra = json.loads(path.read_text(encoding="utf8"))
+        if extra.get("complete"):
+            for key, row in extra["rows"].items():
+                if key in run["rows"] and "draft" in row:
+                    lookups.append({"id": key, "lookup": row["lookup"], "after": row["draft"],
+                                    "before": run["rows"][key]["draft"], "email": run["rows"][key]["body"]})
+
     m = run["metrics"]
     return {
         "live": run["live"], "source": run["source"], "rows": rows,
@@ -63,7 +73,7 @@ def payload():
         "saved": m.get("saved"), "manual": m.get("manual"), "assisted": m.get("assisted"),
         "handoff": m.get("handoff"), "closer": m.get("closer"), "cost": run.get("estimated_usd"),
         "emails": run.get("emails"), "accounts": run.get("accounts"),
-        "review": review, "review_ids": review_ids, "agreement": labels,
+        "review": review, "review_ids": review_ids, "agreement": labels, "lookups": lookups,
     }
 
 

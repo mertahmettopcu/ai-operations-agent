@@ -14,6 +14,10 @@
 
 </details>
 
+## Try a shift
+
+The demo opens with a five-email shift: approve a draft, reword one that promises too much, hand a misrouted email to the right team, hold a claim until the records are checked. It ends with a summary and a correction log built from your own decisions. The five emails are picked to show those situations, so the shift is a walkthrough and not a measure of accuracy.
+
 ## Why I built this
 
 While leading a remote academic support team at Masterschool, I worked with my manager to set quality thresholds from past conversation data: a maximum first-response time and a minimum customer rating. Intercom alerted me when a conversation crossed either one, so I could review it and give the advisor targeted feedback.
@@ -124,6 +128,14 @@ This run implies **67 seconds saved per email** under the assumptions below. Thi
 The demo's **Manager view** turns this into a calculator: enter your own volume, handling times, staff cost and the share of released time a team can actually use. It separates released hours from realizable value and subtracts model cost.
 
 Subtract assisted time, the average handoff penalty and the average closer look from manual time. This assumes perfect manual routing. Measure actual handling time, reopens and transfers before changing staffing.
+
+## Prepared, not yet run
+
+These are ready but have produced no results, so nothing above depends on them.
+
+- **A second synthetic batch.** [60 new emails](study/batch2/emails.csv), written by a different AI from the category definitions alone, with queues [assigned before writing](study/batch2/plan.csv). The prompt, review rules and threshold are fingerprinted in [frozen.json](frozen.json). `python experiment.py batch2` runs them once, after they have been relabelled blind.
+- **Order lookup.** A read-only lookup over [synthetic order records](data/orders.csv) that returns one customer's record or says why it cannot. `python experiment.py orders` drafts the 60 test emails again with that result, and the demo then shows both drafts side by side.
+- **Human judgement.** `python study.py rate` builds a page for judging drafts without seeing what the rules flagged, and `python study.py timer` one for timing replies by hand and with the assistant.
 
 ## Limitations and next steps
 

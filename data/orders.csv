@@ -1,0 +1,8 @@
+account,reference,type,status,item,quantity,total_gbp,date
+C07,603,purchase order,open,mailing tape,48 rolls,312.00,2026-12-18
+C10,41,purchase order,open,printed cartons,500 units,640.00,2026-12-11
+C10,118,invoice,unpaid,pallet wrap,20 rolls,690.00,2026-12-02
+C14,771,order,dispatched,thermal labels,30 boxes,455.00,2026-12-19
+C14,771,order,awaiting stock,thermal labels,10 boxes,151.00,2026-12-22
+C18,916,purchase order,part delivered,kraft paper,12 of 20 reels,980.00,2026-12-15
+C08,212,consignment,delivered,shipping sacks,15 bales,540.00,2026-12-09

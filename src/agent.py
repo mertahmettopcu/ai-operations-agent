@@ -45,6 +45,7 @@ def validate(obj):
 class Agent:
     def __init__(self, live=False):
         self.live = live
+        self.prompt = PROMPT
         self.tokens = [0, 0]
         if not live:
             self.cache = json.loads((DATA / "llm_cache/replies.json").read_text(encoding="utf8"))
@@ -76,13 +77,13 @@ class Agent:
         if self.provider == "openai":
             url = "https://api.openai.com/v1/chat/completions"
             headers["Authorization"] = f"Bearer {self.key}"
-            messages.insert(0, dict(role="system", content=PROMPT))
+            messages.insert(0, dict(role="system", content=self.prompt))
             body.update(response_format=dict(type="json_schema", json_schema=dict(
                 name="inbox", strict=True, schema=SCHEMA)))
         else:
             url = "https://api.anthropic.com/v1/messages"
             headers.update({"x-api-key": self.key, "anthropic-version": "2023-06-01"})
-            body.update(system=PROMPT, max_tokens=768,
+            body.update(system=self.prompt, max_tokens=768,
                         output_config={"format": {"type": "json_schema", "schema": SCHEMA}})
         req = Request(url, json.dumps(body).encode(), headers)
         for attempt in range(4):
