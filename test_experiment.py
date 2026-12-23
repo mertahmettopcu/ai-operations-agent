@@ -167,6 +167,29 @@ class RealAgent(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 experiment.run("sonnet", out=out)
 
+    def test_the_larger_model_on_the_other_two_sets(self):
+        sent = []
+
+        def answer(request, timeout):
+            sent.append(json.loads(request.data))
+            reply = dict(category="Order", confidence=.9, reason="r", history="h", draft="d")
+            return BytesIO(json.dumps(dict(usage=dict(input_tokens=100, output_tokens=20),
+                                           content=[dict(type="text", text=json.dumps(reply))])).encode())
+
+        plan = experiment.table(experiment.BATCH / "plan.csv")
+        env = dict(ANTHROPIC_API_KEY="mock", LLM_PROVIDER="anthropic")
+        for name, prompt in (("sonnet-orders", PROMPT + experiment.ORDER_NOTE), ("sonnet-batch2", PROMPT)):
+            sent.clear()
+            with self.subTest(name), TemporaryDirectory() as folder, redirect_stdout(StringIO()), \
+                    patch.dict(os.environ, env), patch("src.agent.load_dotenv"), patch("src.agent.urlopen", answer), \
+                    patch("experiment.my_labels", return_value={k: v["label"] for k, v in plan.items()}):
+                done = experiment.run(name, out=Path(folder) / "results.json")
+                self.assertTrue(done["complete"])
+                self.assertEqual((sent[0]["model"], sent[0]["system"], sent[0]["max_tokens"]),
+                                 ("claude-sonnet-5-6", prompt, 2000))
+                self.assertEqual("order_lookup" in sent[0]["messages"][0]["content"], name == "sonnet-orders")
+                self.assertEqual(sent[0]["messages"][0]["content"].count("E3"), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

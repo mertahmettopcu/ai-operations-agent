@@ -5,6 +5,8 @@
     python experiment.py orders            the 60 test emails again, with the order record
     python experiment.py sonnet            the 60 test emails with a larger model
     python experiment.py haiku55           the 60 test emails with a newer small model
+    python experiment.py sonnet-batch2     the new emails with the larger model
+    python experiment.py sonnet-orders     the order lookup run with the larger model
     python experiment.py compare           free: put the saved drafts side by side
 
 Results go to experiments/<name>/results.json. Each answer is saved as it
@@ -61,8 +63,15 @@ def my_labels():
     return labels
 
 
+def parts(name):
+    """Which emails a run uses, and which other model (None is the reviewed one)."""
+    if name.startswith("sonnet-"):
+        return name[len("sonnet-"):], "sonnet"
+    return ("test", name) if name in OTHER_MODELS else (name, None)
+
+
 def inputs(name):
-    if name == "batch2":
+    if parts(name)[0] == "batch2":
         return table(BATCH / "emails.csv")
     emails = read("emails")
     return {k: emails[k] for k in read("plan")}
@@ -71,12 +80,13 @@ def inputs(name):
 def fingerprint(name, emails, accounts, labels):
     """Everything a run depends on. A resumed run must match what it started with."""
     used = [frozen.current(), emails, {k: accounts[v["account"]] for k, v in emails.items()}]
-    if name == "orders":
+    emails_from, other = parts(name)
+    if emails_from == "orders":
         used += [ORDER_NOTE, load()]
-    elif name in OTHER_MODELS:
-        used += [OTHER_MODELS[name]]
-    else:
+    elif emails_from == "batch2":
         used += [labels, table(BATCH / "plan.csv")]
+    if other:
+        used += [OTHER_MODELS[other]]
     return frozen.digest(json.dumps(used, sort_keys=True))
 
 
@@ -96,26 +106,27 @@ def saved_progress(out):
 
 def check(name):
     emails = inputs(name)
+    emails_from, other = parts(name)
     before = saved_progress(ROOT / "experiments" / name / "results.json")
     left = len(emails) - len(before["rows"] if before else {})
     saved = json.loads((ROOT / "reports/results.json").read_text(encoding="utf8"))
     model, price = frozen.current()["model"], 1.0
-    if name in OTHER_MODELS:
-        model, price = OTHER_MODELS[name][0], OTHER_MODELS[name][1] * 1.3  # newer models count about 30% more tokens
+    if other:
+        model, price = OTHER_MODELS[other][0], OTHER_MODELS[other][1] * 1.3  # newer models count about 30% more tokens
     print(f"{name}: {left} of {len(emails)} requests still to send, model {model}")
     print(f"Rough cost: USD {saved['estimated_usd'] * price * left / 60:.2f}")
-    if name == "sonnet":
-        ceiling = left * OTHER_MODELS[name][3]["max_tokens"] * OTHER_MODELS[name][2] / 1_000_000
+    if other == "sonnet":
+        ceiling = left * OTHER_MODELS[other][3]["max_tokens"] * OTHER_MODELS[other][2] / 1_000_000
         print(f"Thinking is billed too. Even if every reply used the full limit, output would be at most USD {ceiling:.2f}.")
     unchanged = frozen.current() == json.loads((ROOT / "frozen.json").read_text(encoding="utf8"))
     print("Prompt, rules and saved results unchanged since freezing:", "yes" if unchanged else "NO")
     load_dotenv(ROOT / ".env")
     print("API key found:", "yes" if os.environ.get("ANTHROPIC_API_KEY") else "NO (put .env in the project folder)")
-    if name == "orders":
+    if emails_from == "orders":
         records = load()
         states = [lookup(v["account"], v["body"], records)["status"] for v in emails.values()]
         print({s: states.count(s) for s in sorted(set(states))})
-    elif name == "batch2":
+    elif emails_from == "batch2":
         try:
             my_labels()
             print("Your labels: complete")
@@ -140,7 +151,8 @@ def run(name, agent=None, out=None):
 
 
 def collect(name, agent, out):
-    labels = my_labels() if name == "batch2" else None
+    emails_from, other = parts(name)
+    labels = my_labels() if emails_from == "batch2" else None
     emails, accounts = inputs(name), read("accounts", "account")
     mark = fingerprint(name, emails, accounts, labels)
     report = saved_progress(out) or dict(name=name, complete=False, inputs=mark, tokens=[0, 0], rows={}, failures=[])
@@ -152,12 +164,12 @@ def collect(name, agent, out):
     if agent is None:
         os.environ["LLM_PROVIDER"] = "anthropic"
         agent = Agent(live=True)
-        if name in OTHER_MODELS:
-            model, into, out_of, settings = OTHER_MODELS[name]
+        if other:
+            model, into, out_of, settings = OTHER_MODELS[other]
             agent.model, agent.rates = model, (into, out_of)
             for key, value in settings.items():
                 setattr(agent, key, value)
-    records = load() if name == "orders" else None
+    records = load() if emails_from == "orders" else None
     if records is not None:
         agent.prompt = PROMPT + ORDER_NOTE
     spent = list(report["tokens"])
@@ -212,7 +224,7 @@ def collect(name, agent, out):
 
 def summarise(report, emails, labels):
     rows = report["rows"]
-    plan = table(BATCH / "plan.csv") if report["name"] == "batch2" else read("plan")
+    plan = table(BATCH / "plan.csv") if parts(report["name"])[0] == "batch2" else read("plan")
     test = [dict(r, expected=plan[k]["label"]) for k, r in rows.items()]
     wrong = {r["id"] for r in test if r["category"] != r["expected"]}
     low = {r["id"] for r in test if r["confidence"] < LOW_CONFIDENCE}
@@ -272,7 +284,7 @@ def compare():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("name", choices=["batch2", "orders", *OTHER_MODELS, "compare"])
+    parser.add_argument("name", choices=["batch2", "orders", *OTHER_MODELS, "sonnet-batch2", "sonnet-orders", "compare"])
     parser.add_argument("--check", action="store_true", help="free: show what would run")
     args = parser.parse_args()
     if args.name == "compare":
@@ -285,7 +297,7 @@ if __name__ == "__main__":
         except (URLError, TimeoutError, ConnectionError) as error:  # HTTPError is a URLError
             raise SystemExit(f"Stopped: {error}. Answers received so far are saved; run the same command again. "
                              "(401 means the API key is wrong.)")
-        if report["complete"] and args.name not in OTHER_MODELS:
+        if report["complete"] and not parts(args.name)[1]:
             import build_page
             build_page.main()
             print("README.md and docs/index.html now include this run.")
