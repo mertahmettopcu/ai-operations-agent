@@ -289,7 +289,7 @@ table.simple td:last-child{text-align:right;font-weight:600;color:var(--ink);fon
       <div class="card"><h3>What makes the results credible</h3><ul>
         <li>Tested on 60 emails the model had not seen.</li>
         <li>I sorted the test emails myself without seeing the planned answers.</li>
-        <li>Draft quality scored by a human against written criteria, not by the model itself.</li>
+        <li>A second set of 60 new emails was run after the model was chosen.</li>
         <li>Failure cases are shown, not hidden.</li></ul></div>
     </div>
     <p class="note">All companies, emails and accounts are synthetic. The demo shows saved output from one live model run, so it makes no API calls and sends no email.</p>
@@ -568,7 +568,7 @@ folders(); list(true);
     <div class="grid2">
       <div class="card"><h3>Correct by team</h3><p style="margin:-6px 0 10px">Of the emails meant for each team, the share that reached it.</p>${bars}</div>
       ${D.review.length ? `<div class="card"><h3>Draft quality, rated by a person</h3><p style="margin-bottom:6px">${D.review.length} drafts, scored 1–5 against written criteria.</p>${rev}</div>`
-        : D.previous ? `<div class="card"><h3>Better than the first version</h3><p>A smaller model sent ${D.previous.correct} of ${D.previous.n} to the right team; this one ${D.llm.correct}. To “${esc(byId[D.previous.id].body)}”:</p>
+        : D.previous ? `<div class="card"><h3>What changed from the first version</h3><p>A smaller model sent ${D.previous.correct} of ${D.previous.n} to the right team; this one ${D.llm.correct}. To “${esc(byId[D.previous.id].body)}”:</p>
           <p class="small"><b>Before:</b> ${esc(D.previous.draft)}</p><p class="small"><b>Now:</b> ${esc(byId[D.previous.id].draft)}</p></div>` : ""}
     </div>
     <div class="callout"><b>The right team is not the same as a safe reply.</b>

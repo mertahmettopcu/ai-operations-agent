@@ -11,7 +11,7 @@ from .router import DATA
 
 ROOT = DATA.parent
 FILES = ("src/risk.py", "src/router.py", "data/emails.csv", "data/plan.csv", "data/train.csv", "data/accounts.csv", "data/llm_cache/replies.json",
-         "reports/results.json", "reports/human_review.csv")
+         "reports/results.json")
 
 
 def digest(text):

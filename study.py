@@ -107,7 +107,7 @@ $("#save").onclick = () => {
   if (open) return alert(open + " e-posta henüz bitmedi.");
   const cols = KIND === "score" ? ["source","email","history","draft",...SCORES.map(s => s[0]),"notes"] : KIND === "label" ? ["my_label"] : KIND === "rate" ? ["draft_id","action_claimed","deadline_promised","needs_change"] : ["mode","seconds","queue","reply"];
   const cell = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
-  const lines = [["id",...cols].join(",")].concat(ITEMS.map(x => [x.id, ...cols.map(c => cell(c === "mode" ? x.mode : c === "draft_id" ? x.draft_id : c in x ? x[c] : (answers[x.id]||{})[c]))].join(",")));
+  const lines = [["id",...cols].join(",")].concat(ITEMS.map(x => [x.id, ...cols.map(c => cell(c === "mode" ? x.mode : c === "draft_id" ? x.draft_id : KIND === "score" && c in x ? x[c] : (answers[x.id]||{})[c]))].join(",")));
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob([lines.join("\\r\\n")], {type:"text/csv"}));
   link.download = FILE; link.click(); };
