@@ -591,12 +591,12 @@ folders(); list(true);
       <div class="card"><h3>Where it went wrong</h3><p>These are the cases a reviewer must catch. They shape the rule that a person approves every reply.</p>${fails.map(f=>`<div class="fail"><div class="id">${f[0]} · ${f[2]==="draft"?"DRAFT ISSUE":"ROUTING MISS"}</div><div class="q">“${esc(byId[f[0]].body)}”</div><div class="w">${f[1]}</div></div>`).join("")}</div>
       <div class="card"><h3>Time saving: the assumptions</h3><p style="margin-bottom:8px">A planning scenario, not a measurement. Measure handling time and transfers before changing staffing.</p>
         <table class="simple">${s.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join("")}</table>
-        <h3 style="margin-top:22px">Limits</h3><ul><li>The emails and customer accounts are made up.</li><li>The confidence figure is the model's own estimate, not a measured probability.</li><li>One human reviewer for drafts and labels.</li><li>Review thresholds and rules were set on the same 60 emails.</li></ul>
+        <h3 style="margin-top:22px">Limits</h3><ul><li>The emails and customer accounts are made up.</li><li>The confidence figure is the model's own estimate, not a measured probability.</li><li>One human reviewer for drafts and labels.</li><li>The 80% line and the wording rules were set on the same 60 emails.</li></ul>
         <h3 style="margin-top:22px">Next step</h3><p>Try it on real customer emails, checked by someone other than me.</p></div>
     </div>`;
   const B = D.batch2;
   if (B) $("#results").insertAdjacentHTML("beforeend", `<div class="card"><h3>Second batch, run once</h3>
-    <p>${B.test} new synthetic emails, with the prompt, rules and threshold unchanged. The model routed ${B.category.correct} of ${B.test} to the assigned queue. Of ${B.misroutes} misrouted emails, the review queue of ${B.review_queue} caught ${B.misroutes_in_queue}.</p></div>`);
+    <p>${B.test} new synthetic emails, with the instructions, the wording rules and the 80% line unchanged. The model routed ${B.category.correct} of ${B.test} to the assigned queue. Of ${B.misroutes} misrouted emails, the review queue of ${B.review_queue} caught ${B.misroutes_in_queue}.</p></div>`);
   const L2 = D.lookups || [];
   if (L2.length) {
     const count = s => L2.filter(x => x.lookup.status === s).length;
