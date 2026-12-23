@@ -9,6 +9,7 @@ import experiment
 from src.agent import PROMPT
 from src.orders import load, lookup
 from src.router import read
+from src.tables import by_id
 
 
 class FakeAgent:
@@ -56,6 +57,32 @@ class Runner(unittest.TestCase):
             self.assertNotIn("label", json.dumps(again.sent[0]))
             with self.assertRaises(SystemExit):
                 experiment.run("orders", FakeAgent(), out)
+
+    def test_changed_inputs_stop_a_resume_and_bad_replies_stop_the_run(self):
+        with TemporaryDirectory() as folder, redirect_stdout(StringIO()):
+            out = Path(folder) / "results.json"
+
+            class Broken(FakeAgent):
+                def _request(self, payload):
+                    self.sent.append(payload)
+                    raise ValueError("broken reply")
+
+            broken = Broken()
+            experiment.run("orders", broken, out)
+            self.assertEqual(len(broken.sent), 3)
+            saved = json.loads(out.read_text(encoding="utf8"))
+            out.write_text(json.dumps(dict(saved, inputs="something else")), encoding="utf8")
+            with self.assertRaises(SystemExit):
+                experiment.run("orders", FakeAgent(), out)
+            out.with_suffix(".lock").touch()
+            with self.assertRaises(SystemExit):
+                experiment.run("orders", FakeAgent(), out)
+
+    def test_reads_a_file_saved_by_turkish_excel(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "labels.csv"
+            path.write_bytes("id;my_label\r\nE1;Sipariş\r\n".encode("cp1254"))
+            self.assertEqual(by_id(path)["E1"]["my_label"], "Sipariş")
 
 
 if __name__ == "__main__":

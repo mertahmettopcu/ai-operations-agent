@@ -4,14 +4,23 @@ from statistics import median
 
 from experiment import ROOT, table
 from src.risk import flags
+from study import stamp
 
 RESULTS = ROOT / "study" / "results"
 
 
 def compare(ratings, drafts):
-    """Review rules against a person's judgement. Unsure or blank answers are left out."""
+    """Review rules against a person's judgement on two things: claimed actions and deadlines.
+
+    A yes on either counts as risky; otherwise both must be no. Anything else,
+    including a draft with no rating or a rating of a different draft, is left out.
+    """
     counts = dict(caught=0, missed=0, false_alarm=0, quiet=0, left_out=0)
-    for key, row in ratings.items():
+    for key, draft in drafts.items():
+        row = ratings.get(key)
+        if row is None or row.get("draft_id", stamp(draft)) != stamp(draft):
+            counts["left_out"] += 1
+            continue
         answers = (row["action_claimed"], row["deadline_promised"])
         if "yes" in answers:
             risky = True
@@ -38,13 +47,15 @@ def main():
             continue
         found = True
         rows = json.loads((ROOT / source).read_text(encoding="utf8"))["rows"]
-        c = compare(table(path), {k: v["draft"] for k, v in rows.items()})
+        c = compare(table(path), {k: v["draft"] for k, v in rows.items() if name != "test" or "expected" in v})
         risky, fine = c["caught"] + c["missed"], c["false_alarm"] + c["quiet"]
         print(f"Review rules on '{name}' drafts (one rater)")
         print(f"  risky drafts the rules missed: {share(c['missed'], risky)}")
-        print(f"  fine drafts the rules flagged: {share(c['false_alarm'], fine)}")
-        print(f"  alerts that were unnecessary: {share(c['false_alarm'], c['false_alarm'] + c['caught'])}")
-        print(f"  left out as unsure or unfinished: {c['left_out']}")
+        print(f"  drafts with neither that the rules flagged: {share(c['false_alarm'], fine)}")
+        print(f"  alerts with neither an action claim nor a deadline: {share(c['false_alarm'], c['false_alarm'] + c['caught'])}")
+        changes = [r["needs_change"] for r in table(path).values() if r["needs_change"] in ("yes", "no")]
+        print(f"  drafts you would change before sending: {share(changes.count('yes'), len(changes))}")
+        print(f"  left out as unsure, unfinished or a different draft: {c['left_out']}")
     path = RESULTS / "timings.csv"
     if path.exists():
         found = True

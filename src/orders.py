@@ -3,18 +3,20 @@
 The lookup is plain code, not a model decision: it takes the reference an email
 names and returns that customer's record, or says why there is none.
 """
-import csv
 import re
 
 from .router import DATA
+from .tables import rows
 
 # A number counts only when a word says what it is. "80 anyway" is a quantity.
 REFERENCE = re.compile(r"\b(?:po|order|invoice|invocie|consignment)\s*(?:no\.?|number|ref\.?)?\s*#?\s*(\d{2,6})\b", re.I)
 
 
+FIELDS = ("reference", "type", "status", "item", "quantity", "total_gbp", "date")
+
+
 def load(path=DATA / "orders.csv"):
-    with path.open(encoding="utf8") as f:
-        return list(csv.DictReader(f))
+    return rows(path)
 
 
 def references(body):
@@ -30,5 +32,5 @@ def lookup(account, body, records):
         return {"status": "not_found", "references": refs}
     if len(hits) > 1 or len(refs) > 1:
         return {"status": "ambiguous", "references": refs}
-    record = {k: v for k, v in hits[0].items() if k != "account"}
+    record = {k: hits[0][k] for k in FIELDS}
     return {"status": "found", "record": record}

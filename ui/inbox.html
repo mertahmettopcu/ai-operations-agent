@@ -203,6 +203,9 @@ table.simple{width:100%;border-collapse:collapse;font-size:13px}
 table.simple td{padding:8px 0;border-bottom:1px solid var(--line2);color:var(--ink2)}
 table.simple td:last-child{text-align:right;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 @media (max-width:1100px){.mail{grid-template-columns:190px 300px 1fr}.kpis{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:repeat(2,1fr)}}
+.tab,.logo,.gh,.pill-eval{white-space:nowrap}
+@media (max-width:1500px){#srcTxt{display:none}}
+
 /* shift */
 .shift{max-width:760px}
 .shift .progress{display:flex;gap:6px;margin:0 0 16px}
@@ -607,8 +610,8 @@ folders(); list(true);
   if (L2.length) {
     const count = s => L2.filter(x => x.lookup.status === s).length;
     $("#results").insertAdjacentHTML("beforeend", `<div class="card"><h3>With order lookup</h3>
-      <p>A second run gave the model a read-only order record next to each email. The records are synthetic. Lookup found a record for ${count("found")} of ${L2.length} emails; ${count("no_reference")} name no reference, ${count("not_found")} name one that is not on file and ${count("ambiguous")} are ambiguous. The drafts below are shown side by side; they have not been scored.</p>
-      ${L2.filter(x => x.lookup.status !== "no_reference").map(x => `<div class="fail"><div class="id">${x.id} · ${esc(x.lookup.status.replace("_"," "))}</div><div class="q">“${esc(x.email)}”</div><div class="w"><b>Without the record:</b> ${esc(x.before)}</div><div class="w"><b>With the record:</b> ${esc(x.after)}</div></div>`).join("")}</div>`);
+      <p>A second run gave the model the result of a read-only order lookup next to each email. The order records are synthetic. Lookup found a record for ${count("found")} of ${L2.length} emails; ${count("no_reference")} name no reference the lookup recognises, ${count("not_found")} name one that is not on file and ${count("ambiguous")} are ambiguous. The drafts below are shown side by side; they have not been scored.</p>
+      ${L2.filter(x => x.lookup.status !== "no_reference").map(x => `<div class="fail"><div class="id">${x.id} · ${esc(x.lookup.status.replace("_"," "))}</div><div class="q">“${esc(x.email)}”</div><div class="w"><b>Without lookup:</b> ${esc(x.before)}</div><div class="w"><b>With lookup:</b> ${esc(x.after)}</div></div>`).join("")}</div>`);
   }
 })();
 /* manager view */

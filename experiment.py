@@ -8,9 +8,11 @@ Results go to experiments/<name>/results.json. Each answer is saved as it
 arrives, so a failed run continues where it stopped.
 """
 import argparse
-import csv
 import json
 import os
+import time
+
+from dotenv import load_dotenv
 
 from src import frozen
 from src.agent import PROMPT, Agent, validate
@@ -18,6 +20,7 @@ from src.evaluation import LOW_CONFIDENCE, metrics
 from src.orders import load, lookup
 from src.risk import flags
 from src.router import DATA, LABELS, baseline, read
+from src.tables import by_id as table
 
 ROOT = DATA.parent
 BATCH = ROOT / "study" / "batch2"
@@ -25,13 +28,6 @@ ORDER_NOTE = """
 The payload also has order_lookup, a read-only result from the order system.
 Use only the facts in its record. If its status is not "found", say what you
 need in order to check, and do not state that anything was done or confirmed."""
-
-
-def table(path):
-    with path.open(encoding="utf-8-sig") as f:
-        text = f.read().splitlines()
-    delimiter = ";" if text[0].count(";") > text[0].count(",") else ","
-    return {r["id"]: r for r in csv.DictReader(text, delimiter=delimiter)}
 
 
 def my_labels():
@@ -45,9 +41,11 @@ def my_labels():
         value = short.get(value.lower(), value.capitalize())
         if value in LABELS:
             labels[key] = value
-    missing = set(table(BATCH / "emails.csv")) - set(labels)
-    if missing:
-        raise SystemExit(f"{len(missing)} new emails have no label yet, e.g. {sorted(missing)[:5]}")
+    emails = set(table(BATCH / "emails.csv"))
+    if set(labels) - emails:
+        raise SystemExit(f"my_labels.csv has ids that are not in the batch: {sorted(set(labels) - emails)[:5]}")
+    if emails - set(labels):
+        raise SystemExit(f"{len(emails - set(labels))} new emails have no label yet, e.g. {sorted(emails - set(labels))[:5]}")
     return labels
 
 
@@ -58,30 +56,76 @@ def inputs(name):
     return {k: emails[k] for k in read("plan")}
 
 
+def fingerprint(name, emails, accounts, labels):
+    """Everything a run depends on. A resumed run must match what it started with."""
+    used = [frozen.current(), emails, {k: accounts[v["account"]] for k, v in emails.items()}]
+    if name == "orders":
+        used += [ORDER_NOTE, load()]
+    else:
+        used += [labels, table(BATCH / "plan.csv")]
+    return frozen.digest(json.dumps(used, sort_keys=True))
+
+
+def saved_progress(out):
+    """The newest readable checkpoint, including one that could not be renamed."""
+    found = []
+    for path in (out, out.with_suffix(".part")):
+        try:
+            found.append(json.loads(path.read_text(encoding="utf8")))
+        except (OSError, ValueError):
+            pass
+    return max(found, key=lambda r: len(r["rows"]), default=None)
+
+
 def check(name):
     emails = inputs(name)
+    before = saved_progress(ROOT / "experiments" / name / "results.json")
+    left = len(emails) - len(before["rows"] if before else {})
     saved = json.loads((ROOT / "reports/results.json").read_text(encoding="utf8"))
-    print(f"{name}: {len(emails)} requests to {frozen.current()['model']}")
-    print(f"Rough cost: USD {saved['estimated_usd'] * len(emails) / 60:.2f} (the reviewed 60-email run)")
+    print(f"{name}: {left} of {len(emails)} requests still to send, model {frozen.current()['model']}")
+    print(f"Rough cost: USD {saved['estimated_usd'] * left / 60:.2f}")
     unchanged = frozen.current() == json.loads((ROOT / "frozen.json").read_text(encoding="utf8"))
     print("Prompt, rules and saved results unchanged since freezing:", "yes" if unchanged else "NO")
+    load_dotenv(ROOT / ".env")
+    print("API key found:", "yes" if os.environ.get("ANTHROPIC_API_KEY") else "NO (put .env in the project folder)")
     if name == "orders":
         records = load()
         states = [lookup(v["account"], v["body"], records)["status"] for v in emails.values()]
         print({s: states.count(s) for s in sorted(set(states))})
+    else:
+        try:
+            my_labels()
+            print("Your labels: complete")
+        except SystemExit as missing:
+            print("Your labels:", missing)
 
 
 def run(name, agent=None, out=None):
     if frozen.current() != json.loads((ROOT / "frozen.json").read_text(encoding="utf8")):
         raise SystemExit("The prompt, rules or saved results changed since freezing (frozen.json).")
+    out = out or ROOT / "experiments" / name / "results.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    lock = out.with_suffix(".lock")
+    try:
+        lock.open("x").close()
+    except FileExistsError:
+        raise SystemExit(f"Another run seems to be active. If not, delete {lock} and try again.")
+    try:
+        return collect(name, agent, out)
+    finally:
+        lock.unlink()
+
+
+def collect(name, agent, out):
     labels = my_labels() if name == "batch2" else None
     emails, accounts = inputs(name), read("accounts", "account")
-    out = out or ROOT / "experiments" / name / "results.json"
-    report = dict(name=name, complete=False, tokens=[0, 0], rows={}, failures=[])
-    if out.exists():
-        report = json.loads(out.read_text(encoding="utf8"))
-        if report["complete"]:
-            raise SystemExit(f"{out} is already complete. The first result is the one that counts.")
+    mark = fingerprint(name, emails, accounts, labels)
+    report = saved_progress(out) or dict(name=name, complete=False, inputs=mark, tokens=[0, 0], rows={}, failures=[])
+    if report["inputs"] != mark:
+        raise SystemExit(f"Emails, labels or records changed after this run started. Keep {out} as it is, "
+                         "or move it aside and say why when you report the new one.")
+    if report["complete"]:
+        raise SystemExit(f"{out} is already complete. The first result is the one that counts.")
     if agent is None:
         os.environ["LLM_PROVIDER"] = "anthropic"
         agent = Agent(live=True)
@@ -93,11 +137,17 @@ def run(name, agent=None, out=None):
     def save():
         report.update(tokens=[a + b for a, b in zip(spent, agent.tokens)], model=agent.model)
         report["estimated_usd"] = sum(n * r for n, r in zip(report["tokens"], agent.rates)) / 1_000_000
-        out.parent.mkdir(parents=True, exist_ok=True)
         part = out.with_suffix(".part")
         part.write_text(json.dumps(report, indent=2), encoding="utf8")
-        part.replace(out)
+        for attempt in range(5):
+            try:
+                return part.replace(out)
+            except PermissionError:  # an antivirus or editor holds the file for a moment
+                time.sleep(1)
+        print(f"Could not rename {part}; it is kept and will be read next time.")
 
+    save()  # fail here, before paying, if the folder cannot be written
+    in_a_row = 0
     for key, email in emails.items():
         if key in report["rows"]:
             continue
@@ -111,7 +161,12 @@ def run(name, agent=None, out=None):
             report["failures"].append(dict(id=key, error=str(error)[:200]))
             save()
             print(key, "failed; run the same command again to retry")
+            in_a_row += 1
+            if in_a_row == 3:
+                print("Three bad replies in a row, stopping so no more money is spent.")
+                break
             continue
+        in_a_row = 0
         row = dict(result, id=key, body=email["body"], account=email["account"], company=account["company"])
         if records is not None:
             row["lookup"] = payload["order_lookup"]

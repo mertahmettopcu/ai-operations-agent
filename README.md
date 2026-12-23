@@ -16,7 +16,7 @@
 
 ## Try a shift
 
-The demo opens with a five-email shift: approve a draft, reword one that promises too much, hand a misrouted email to the right team, hold a claim until the records are checked. It ends with a summary and a correction log built from your own decisions. The five emails are picked to show those situations, so the shift is a walkthrough and not a measure of accuracy.
+The demo has a five-email shift: approve a draft, reword one that promises too much, hand a misrouted email to the right team, hold a claim until the records are checked. It ends with a summary and a correction log built from your own decisions. The five emails are picked to show those situations, so the shift is a walkthrough and not a measure of accuracy.
 
 ## Why I built this
 
@@ -104,7 +104,7 @@ The most useful finding is that routing confidence does not vouch for the draft.
 | Routing confidence below 80% | 14 emails (23%), including both routing errors |
 | Draft states an action as done or promises a deadline ([rules](src/risk.py)) | 12 drafts. Of my 10 scored drafts, it flagged E247 and E275 and none of the 7 I rated 5 on grounding. It missed E252, which had a different problem. It also misses softer promises such as “We'll hold these” (E286). |
 
-Both are exploratory. I chose the 80% cut-off and wrote the rules after seeing these results, and two routing errors is a very small sample (95% interval for the catch rate: 16–100%). The next step is to freeze both and test them on a new batch of emails labelled before the run.
+Both are exploratory. I chose the 80% cut-off and wrote the rules after seeing these results, and two routing errors is a very small sample (95% interval for the catch rate: 16–100%). Both are now frozen; the next step is to test them on the new batch below.
 
 [Routing errors](reports/errors.md) · [Full results](reports/results.json) · [Human review sheet](reports/human_review.csv)
 
@@ -134,12 +134,12 @@ Subtract assisted time, the average handoff penalty and the average closer look 
 These are ready but have produced no results, so nothing above depends on them.
 
 - **A second synthetic batch.** [60 new emails](study/batch2/emails.csv), written by a different AI from the category definitions alone, with queues [assigned before writing](study/batch2/plan.csv). The prompt, review rules and threshold are fingerprinted in [frozen.json](frozen.json). `python experiment.py batch2` runs them once, after they have been relabelled blind.
-- **Order lookup.** A read-only lookup over [synthetic order records](data/orders.csv) that returns one customer's record or says why it cannot. `python experiment.py orders` drafts the 60 test emails again with that result, and the demo then shows both drafts side by side.
+- **Order lookup.** A read-only lookup over [synthetic order records](data/orders.csv) that returns one customer's record or says why it cannot. `python experiment.py orders` drafts the 60 test emails again with that result, and the demo then shows both drafts side by side (run `python build_page.py` afterwards to refresh the static page).
 - **Human judgement.** `python study.py rate` builds a page for judging drafts without seeing what the rules flagged, and `python study.py timer` one for timing replies by hand and with the assistant.
 
 ## Limitations and next steps
 
-Assigned intent can be unclear to a reader. “Make that six” lacks its original thread. Confidence is uncalibrated. The review threshold and draft rules were set on the same 60 emails. Next: freeze them, generate a new batch of emails with labels fixed before the run, relabel it blind, and evaluate once. After that, test on independently labeled customer threads before automating any routing.
+Assigned intent can be unclear to a reader. “Make that six” lacks its original thread. Confidence is uncalibrated. The review threshold and draft rules were set on the same 60 emails. Both are frozen and a new batch is written; next it gets relabelled blind and evaluated once. After that, test on independently labeled customer threads before automating any routing.
 
 ### Decisions
 

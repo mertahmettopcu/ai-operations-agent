@@ -8,6 +8,7 @@ Pages go to study/ (not docs/, so they are never published by GitHub Pages).
 Answers stay in the browser until you press "Download CSV".
 """
 import argparse
+import hashlib
 import json
 import random
 from pathlib import Path
@@ -37,7 +38,7 @@ textarea{width:100%;min-height:150px;font:inherit;padding:10px;box-sizing:border
 <script>
 const KIND = "__KIND__", ITEMS = __ITEMS__, FILE = "__FILE__";
 const QUEUES = ["Order","Price","Complaint","Delivery"];
-const store = "study-" + FILE;
+const store = "study-" + FILE + "-__STAMP__";
 const answers = JSON.parse(localStorage.getItem(store) || "{}");
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -55,6 +56,12 @@ function buttons(field, values){
   const a = answers[ITEMS[at].id] || {};
   return values.map(v => `<button data-f="${field}" data-v="${v}" class="${a[field]===v?"on":""}">${v}</button>`).join("");
 }
+function pause(){
+  const r = started && answers[started];
+  if (r && r.began) { r.spent = (r.spent || 0) + Date.now() - r.began; r.began = null; keep(); }
+  started = null;
+}
+window.onpagehide = () => { pause(); };
 function show(){
   const x = ITEMS[at], a = answers[x.id] || {};
   $("#count").textContent = `Item ${at+1} of ${ITEMS.length} · ${ITEMS.filter(i => done(i.id)).length} finished`;
@@ -82,14 +89,14 @@ function show(){
   if ($("#finish")) $("#finish").onclick = () => {
     const r = answers[x.id] ||= {};
     if (!r.queue || !$("#reply").value.trim()) return alert("Choose a queue and write a reply first.");
-    r.reply = $("#reply").value; r.seconds = Math.round((Date.now() - r.began) / 1000); started = null; keep(); show(); };
+    r.reply = $("#reply").value; r.seconds = Math.round(((r.spent || 0) + Date.now() - r.began) / 1000); started = null; keep(); show(); };
 }
-$("#prev").onclick = () => { at = Math.max(0, at-1); started = null; show(); };
-$("#next").onclick = () => { at = Math.min(ITEMS.length-1, at+1); started = null; show(); };
+$("#prev").onclick = () => { pause(); at = Math.max(0, at-1); show(); };
+$("#next").onclick = () => { pause(); at = Math.min(ITEMS.length-1, at+1); show(); };
 $("#save").onclick = () => {
-  const cols = KIND === "label" ? ["my_label"] : KIND === "rate" ? ["action_claimed","deadline_promised","needs_change"] : ["mode","seconds","queue","reply"];
+  const cols = KIND === "label" ? ["my_label"] : KIND === "rate" ? ["draft_id","action_claimed","deadline_promised","needs_change"] : ["mode","seconds","queue","reply"];
   const cell = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
-  const lines = [["id",...cols].join(",")].concat(ITEMS.map(x => [x.id, ...cols.map(c => cell(c === "mode" ? x.mode : (answers[x.id]||{})[c]))].join(",")));
+  const lines = [["id",...cols].join(",")].concat(ITEMS.map(x => [x.id, ...cols.map(c => cell(c === "mode" ? x.mode : c === "draft_id" ? x.draft_id : (answers[x.id]||{})[c]))].join(",")));
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob([lines.join("\\r\\n")], {type:"text/csv"}));
   link.download = FILE; link.click(); };
@@ -98,11 +105,16 @@ show();
 """
 
 
+def stamp(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+
+
 def page(name, title, help_text, kind, items, filename):
     STUDY.mkdir(exist_ok=True)
     data = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
     html = (PAGE.replace("__TITLE__", title).replace("__HELP__", help_text).replace("__KIND__", kind)
             .replace("__FILE__", filename).replace("__ITEMS__", data))
+    html = html.replace("__STAMP__", stamp(data))
     path = STUDY / name
     path.write_text(html, encoding="utf8")
     return path
@@ -130,11 +142,14 @@ def label():
 def rate(path):
     report = json.loads(Path(path).read_text(encoding="utf8"))
     name = report.get("name", "test")
+    if name != "test" and not report.get("complete"):
+        raise SystemExit("That run is not finished. Complete it before rating.")
     accounts, items = read("accounts", "account"), []
     for key, row in report["rows"].items():
         if name == "test" and "expected" not in row:
             continue
-        item = {"id": key, "body": row["body"], "draft": row["draft"], "account": facts(accounts, row["account"])}
+        item = {"id": key, "body": row["body"], "draft": row["draft"], "account": facts(accounts, row["account"]),
+                "draft_id": stamp(row["draft"])}
         if "lookup" in row:
             item["record"] = json.dumps(row["lookup"])
         items.append(item)
