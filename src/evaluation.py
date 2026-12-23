@@ -93,10 +93,10 @@ def batch_line():
              "The prompt, review rules and threshold are fingerprinted in [frozen.json](frozen.json). ")
     m = second_batch()
     if not m:
-        return intro + "`python experiment.py batch2` runs them once, after they have been relabelled blind."
+        return intro + "`python experiment.py batch2` runs them once, after a second model has labelled them without seeing the assigned queues."
     n = m["test"]
     return intro + (f"**Run once:** the model routed {m['category']['correct']}/{n} as assigned and the baseline "
-                    f"{m['baseline']['correct']}/{n}. My blind labels matched the assigned queue on "
+                    f"{m['baseline']['correct']}/{n}. Claude Haiku, a small model related to the one tested, labelled them without seeing the assigned queues and agreed on "
                     f"{m['my_labels_match_plan']}/{n}. Of {m['misroutes']} misrouted emails, "
                     f"{m['misroutes_low_confidence']} were below the confidence threshold and "
                     f"{m['misroutes_in_queue']} were in the review queue, which held {m['review_queue']} emails.")
