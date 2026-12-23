@@ -52,6 +52,7 @@ The estimator multiplies reported input and output tokens by standard rates per 
 | Model and pricing source | Input | Output |
 |---|---:|---:|
 | [OpenAI GPT-5.4 mini](https://developers.openai.com/api/docs/models/gpt-5.4-mini) | 0.75 | 4.50 |
+| [Anthropic Claude Sonnet 5.6](https://platform.claude.com/docs/en/about-claude/pricing) (used in the demo) | 2.00 | 10.00 |
 | [Anthropic Claude Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/overview) | 1.00 | 5.00 |
 
 A successful run requests one structured response per test email. Transient provider errors can trigger retries. Usage absent from an error response cannot be included. Both adapters use the same schema. Credentials stay in the environment. Run `python -m unittest` to exercise both adapters with simulated responses and no network calls.

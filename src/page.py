@@ -69,7 +69,15 @@ def payload():
                                     "before": run["rows"][key]["draft"], "email": run["rows"][key]["body"]})
 
     m = run["metrics"]
+    previous = None
+    path = ROOT / "experiments" / "haiku45" / "results.json"
+    if path.exists():
+        old = json.loads(path.read_text(encoding="utf8"))
+        previous = {"id": "E263", "draft": old["rows"]["E263"]["draft"], "n": old["metrics"]["test"],
+                    "correct": old["metrics"]["category"]["correct"]}
+
     return {
+        "previous": previous,
         "live": run["live"], "source": run["source"], "rows": rows,
         "labels": m["labels"], "llm": m["category"], "svm": m["baseline"],
         "saved": m.get("saved"), "manual": m.get("manual"), "assisted": m.get("assisted"),

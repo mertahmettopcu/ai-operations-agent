@@ -1,12 +1,12 @@
 # Label agreement
 
-LLM source: Live API run with claude-haiku-4-5-20251001
+LLM source: Live API run with claude-sonnet-5-6
 
 | Comparison | Match | Rate |
 |---|---:|---:|
 | My labels vs assignment plan | 59/60 | 98.3% (kappa 0.98) |
-| LLM vs my labels | 57/60 | 95.0% |
-| LLM vs assignment plan | 58/60 | 96.7% |
+| LLM vs my labels | 59/60 | 98.3% |
+| LLM vs assignment plan | 60/60 | 100.0% |
 
 ## Where I disagreed with the plan
 

@@ -3,6 +3,7 @@
     python study.py label                 label the new emails without seeing the plan
     python study.py review                check another model's labels, without seeing the plan
     python study.py rate [results.json]   judge drafts without seeing what the rules flagged
+    python study.py score                 score the ten sample drafts from 1 to 5
     python study.py timer                 time replies by hand and with the assistant
 
 Pages go to study/ (not docs/, so they are never published by GitHub Pages).
@@ -14,6 +15,7 @@ import json
 import random
 from pathlib import Path
 
+from src.evaluation import SAMPLE
 from src.router import DATA, read
 
 ROOT = DATA.parent
@@ -40,6 +42,7 @@ textarea{width:100%;min-height:150px;font:inherit;padding:10px;box-sizing:border
 <script>
 const KIND = "__KIND__", ITEMS = __ITEMS__, FILE = "__FILE__";
 const QUEUES = ["Order","Price","Complaint","Delivery"];
+const SCORES = [["intent_1_5","İsteği anlamış mı?"],["grounding_1_5","Uydurmadan, bilinene mi dayanıyor?"],["clarity_1_5","Açık ve kibar mı?"],["next_step_1_5","Sırada ne olacağını söylüyor mu?"]];
 const store = "study-" + FILE + "-__STAMP__";
 const answers = JSON.parse(localStorage.getItem(store) || "{}");
 const $ = s => document.querySelector(s);
@@ -51,6 +54,7 @@ let started = null;
 function done(id){
   const a = answers[id] || {};
   if (KIND === "label") return !!a.my_label;
+  if (KIND === "score") return SCORES.every(([f]) => a[f]);
   if (KIND === "rate") return !!(a.action_claimed && a.deadline_promised && a.needs_change);
   return a.seconds != null;
 }
@@ -77,6 +81,7 @@ function show(){
     if (x.record) html += `<div class="card small">Order system: ${esc(x.record)}</div>`;
     if (x.suggest) html += `<p class="small">Haiku'nun seçimi: <b>${x.suggest}</b>. Katılıyorsan ona, katılmıyorsan doğrusuna bas.</p>`;
     if (KIND === "label") html += buttons("my_label", QUEUES);
+    if (KIND === "score") html += `<div class="card">${esc(x.draft)}</div>` + SCORES.map(([f,q]) => `<p>${q}<br>${buttons(f, ["1","2","3","4","5"])}</p>`).join("");
     if (KIND === "rate") html += `<div class="card">${esc(x.draft)}</div>
       <p>Does the reply say something was done that nobody has checked?<br>${buttons("action_claimed", ["yes","no","unsure"])}</p>
       <p>Does it promise a time or deadline?<br>${buttons("deadline_promised", ["yes","no","unsure"])}</p>
@@ -98,11 +103,11 @@ function show(){
 $("#prev").onclick = () => { pause(); at = Math.max(0, at-1); show(); };
 $("#next").onclick = () => { pause(); at = Math.min(ITEMS.length-1, at+1); show(); };
 $("#save").onclick = () => {
-  const open = ITEMS.filter(x => x.suggest && !done(x.id)).length;
-  if (open) return alert(open + " e-posta henüz gözden geçirilmedi.");
-  const cols = KIND === "label" ? ["my_label"] : KIND === "rate" ? ["draft_id","action_claimed","deadline_promised","needs_change"] : ["mode","seconds","queue","reply"];
+  const open = ITEMS.filter(x => (x.suggest || KIND === "score") && !done(x.id)).length;
+  if (open) return alert(open + " e-posta henüz bitmedi.");
+  const cols = KIND === "score" ? ["source","email","history","draft",...SCORES.map(s => s[0]),"notes"] : KIND === "label" ? ["my_label"] : KIND === "rate" ? ["draft_id","action_claimed","deadline_promised","needs_change"] : ["mode","seconds","queue","reply"];
   const cell = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
-  const lines = [["id",...cols].join(",")].concat(ITEMS.map(x => [x.id, ...cols.map(c => cell(c === "mode" ? x.mode : c === "draft_id" ? x.draft_id : (answers[x.id]||{})[c]))].join(",")));
+  const lines = [["id",...cols].join(",")].concat(ITEMS.map(x => [x.id, ...cols.map(c => cell(c === "mode" ? x.mode : c === "draft_id" ? x.draft_id : c in x ? x[c] : (answers[x.id]||{})[c]))].join(",")));
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob([lines.join("\\r\\n")], {type:"text/csv"}));
   link.download = FILE; link.click(); };
@@ -176,6 +181,19 @@ def rate(path):
                 f"ratings-{name}.csv")
 
 
+def score():
+    """The ten fixed drafts of the demo, scored 1 to 5. The download replaces reports/human_review.csv."""
+    report = json.loads((ROOT / "reports/results.json").read_text(encoding="utf8"))
+    accounts, items = read("accounts", "account"), []
+    for key in SAMPLE:
+        row = report["rows"][key]
+        items.append({"id": key, "body": row["body"], "email": row["body"], "history": row["history"],
+                      "draft": row["draft"], "account": facts(accounts, row["account"]), "source": report["source"]})
+    return page("score.html", "Cevapları puanla",
+                "10 cevap, her biri için 4 soru. 1 = kötü, 3 = idare eder, 5 = sorunsuz. Bitince Download CSV.",
+                "score", items, "human_review.csv")
+
+
 def timer():
     accounts, emails = read("accounts", "account"), read("emails")
     saved = json.loads((ROOT / "reports/results.json").read_text(encoding="utf8"))["rows"]
@@ -195,7 +213,7 @@ def timer():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("what", choices=["label", "review", "rate", "timer"])
+    parser.add_argument("what", choices=["label", "review", "rate", "score", "timer"])
     parser.add_argument("results", nargs="?", default=ROOT / "reports/results.json")
     args = parser.parse_args()
-    print(rate(args.results) if args.what == "rate" else {"label": label, "review": review, "timer": timer}[args.what]())
+    print(rate(args.results) if args.what == "rate" else {"label": label, "review": review, "score": score, "timer": timer}[args.what]())

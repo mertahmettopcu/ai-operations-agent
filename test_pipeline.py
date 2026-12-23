@@ -80,7 +80,7 @@ class Checks(unittest.TestCase):
                     self.assertEqual(result["metrics"]["category"]["correct"], 15)
                     self.assertEqual(result["metrics"]["saved"], -10)
                     self.assertAlmostEqual(result["estimated_usd"],
-                                           .0099 if provider == "openai" else .012)
+                                           .0099 if provider == "openai" else .024)
                     self.assertIn("Estimated API cost", output.getvalue())
                     self.assertIn("25.0%", (root / "README.md").read_text(encoding="utf8"))
                     self.assertEqual(sheet.read_text(), "completed review")

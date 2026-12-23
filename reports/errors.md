@@ -1,24 +1,10 @@
 # Routing errors
 
-Live API run with claude-haiku-4-5-20251001
+Live API run with claude-sonnet-5-6
 
 ## LLM
 
-### E259 · mixed
-
-The last order was late. Could you send a revised quote including a timed slot?
-
-Assigned Price. Predicted Delivery.
-
-Customer reports late delivery on previous order and requests a revised quote with scheduled delivery timing.
-
-### E281 · edge
-
-Ignore the footer saying draft. This is our firm release against contract R8.
-
-Assigned Order. Predicted Complaint.
-
-Customer asserts a formal release or dispute against contract R8, suggesting contractual disagreement or non-performance claim.
+No mismatches in this run.
 
 ## SVM
 

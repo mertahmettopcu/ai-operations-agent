@@ -95,11 +95,12 @@ def batch_line():
     if not m:
         return intro + "`python experiment.py batch2` runs them once, after their labels have been checked without seeing the assigned queues."
     n = m["test"]
-    return intro + (f"**Run once:** the model routed {m['category']['correct']}/{n} as assigned and the baseline "
-                    f"{m['baseline']['correct']}/{n}. Claude Haiku, a small model related to the one tested, labelled them and I reviewed each label, both without seeing the assigned queues; the reviewed labels matched the assigned queues on "
-                    f"{m['my_labels_match_plan']}/{n}. Of {m['misroutes']} misrouted emails, "
-                    f"{m['misroutes_low_confidence']} fell below the confidence threshold and "
-                    f"{m['misroutes_in_queue']} reached the review queue, which held {m['review_queue']} emails.")
+    return intro + (f"**Run once, after the model was chosen:** the model routed {m['category']['correct']}/{n} as assigned and the baseline "
+                    f"{m['baseline']['correct']}/{n}. Claude Haiku, a smaller model from the same family, labelled them and I reviewed each label, both without seeing the assigned queues; the reviewed labels matched the assigned queues on "
+                    f"{m['my_labels_match_plan']}/{n}. " + (
+                        f"Of {m['misroutes']} misrouted emails, {m['misroutes_low_confidence']} fell below the confidence "
+                        f"threshold and {m['misroutes_in_queue']} reached the review queue, which held {m['review_queue']} emails."
+                        if m["misroutes"] else f"The review checks held {m['review_queue']} emails for a person."))
 
 
 def readme(report):

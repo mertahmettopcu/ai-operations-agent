@@ -1,0 +1,990 @@
+{
+  "name": "orders",
+  "complete": true,
+  "inputs": "58e183e8753c8741513b8725b4cf51029ea21fad23e24036b53619d3d9882f69",
+  "tokens": [
+    35177,
+    8035
+  ],
+  "rows": {
+    "E241": {
+      "category": "Delivery",
+      "confidence": 0.85,
+      "reason": "Customer requests tracing of two missing pallets from order 841 and hints at potential credit claim.",
+      "history": "Shore Foods (C21) is an established quarterly account with 68 prior orders and 1 prior claim on record.",
+      "draft": "Thank you for contacting us. To trace the two missing pallets from order 841, I need to locate that order in our system. Could you please provide the complete order number or PO reference? Once confirmed, I can investigate the shipment status and advise on next steps regarding the missing pallets and any potential credit.",
+      "id": "E241",
+      "body": "We may need a credit later. For now can you trace the two missing pallets from 841?",
+      "account": "C21",
+      "company": "Shore Foods",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E242": {
+      "category": "Delivery",
+      "confidence": 0.85,
+      "reason": "Sender is asking for estimated time of arrival, indicating concern about delivery status or timing.",
+      "history": "Account C20 (Pine Retail) is an active weekly customer with 2 prior orders and 3 prior claims on record.",
+      "draft": "Thank you for your inquiry. To provide you with an accurate ETA, could you please provide the order number or reference? This will allow us to check the current delivery status for you.",
+      "id": "E242",
+      "body": "Any ETA yet?",
+      "account": "C20",
+      "company": "Pine Retail",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E243": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "Customer reports product defect (labels peeling in cold) and requests replacement, indicating faulty goods requiring redress.",
+      "history": "Account C07 (Finch Print) has 44 prior orders with monthly cadence and 4 prior claims, suggesting established relationship with moderate complaint history.",
+      "draft": "Thank you for reporting this issue. To process your replacement quickly, could you please provide: (1) the order number or invoice reference for the affected labels, (2) quantity affected, and (3) the specific product name or SKU? This will help us verify the batch and arrange your replacement immediately.",
+      "id": "E243",
+      "body": "Lables peel off in the cold. Need a replacment asap.",
+      "account": "C07",
+      "company": "Finch Print",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E244": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "Customer reports duplicate line items on invoice requiring billing correction.",
+      "history": "Ash Foods (C04) is an established account with 56 prior orders, weekly cadence, and no prior claims\u2014reliable customer.",
+      "draft": "Thank you for reporting the duplicate invoice line. To process this correction, please provide the invoice number and date so we can verify the charge and reverse the extra line promptly.",
+      "id": "E244",
+      "body": "Our invoice lists three cases twice. Please reverse the extra line.",
+      "account": "C04",
+      "company": "Ash Foods",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E245": {
+      "category": "Price",
+      "confidence": 0.72,
+      "reason": "Customer seeks confirmation on rate hold duration following an internal approval; primary concern is pricing terms and timeline.",
+      "history": "Account C16 (Moss Supply) is an established monthly customer with 20 prior orders and 4 prior claims, suggesting moderate engagement with some service issues.",
+      "draft": "Thank you for confirming. To help you with rate hold details, could you please provide the specific order or quote reference number? This will allow me to check the terms and duration of the rate commitment for you.",
+      "id": "E245",
+      "body": "Re: APPROVED. That was internal only. How long can you hold the rate?",
+      "account": "C16",
+      "company": "Moss Supply",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E246": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "Customer prioritizes refund for faulty goods (leaky cans from May) despite also requesting pricing for a new batch.",
+      "history": "Moss Supply (C16) is an established monthly account with 20 prior orders and 4 prior claims, suggesting a pattern of issues requiring attention.",
+      "draft": "Thank you for contacting us. I'm prioritizing your refund request for the leaky cans from May. To process this, I need the original order reference number or invoice date. Once confirmed, we'll arrange the refund. I'll also prepare pricing for your next batch\u2014please provide quantities and specifications needed.",
+      "id": "E246",
+      "body": "Can you price another batch too? Priority is a refund on the leaky cans from May.",
+      "account": "C16",
+      "company": "Moss Supply",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E247": {
+      "category": "Order",
+      "confidence": 0.92,
+      "reason": "Customer requests to proceed with an order of 80 units despite price concerns, with a separate request to discuss discounts later.",
+      "history": "Grove Supply (C17) is an established account with 48 prior orders and quarterly ordering cadence. 3 prior claims on record.",
+      "draft": "Thank you for confirming the order of 80 units. I'll process this now. Regarding discount discussion next month\u2014I've noted your interest and we can review pricing options at that time. Please confirm the product reference and delivery details so I can create the order.",
+      "id": "E247",
+      "body": "Quote looks steep but go ahead with 80 anyway. Can we talk discounts next month?",
+      "account": "C17",
+      "company": "Grove Supply",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E248": {
+      "category": "Order",
+      "confidence": 0.6,
+      "reason": "Customer confirms booking for two items but lacks order reference details needed to process.",
+      "history": "Ember Supply (C01) is an established account with 63 prior orders and monthly cadence. One prior claim on record.",
+      "draft": "Thank you for confirming. To book both items, I need clarification: could you please provide the order reference, product codes, or quote number you're referring to? This will help me process your request accurately.",
+      "id": "E248",
+      "body": "Yes, book both.",
+      "account": "C01",
+      "company": "Ember Supply",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E249": {
+      "category": "Complaint",
+      "confidence": 0.92,
+      "reason": "Customer reports receiving incorrect film and requests resolution; prior claims history suggests pattern of issues.",
+      "history": "Lime Logistics (C10) is an established monthly account with 72 prior orders and 5 prior claims, indicating recurring quality or fulfillment concerns.",
+      "draft": "Thank you for reporting this issue. To investigate the wrong film delivery and arrange a replacement, please provide the original order number or reference, along with details of what was received versus what was ordered. We'll prioritize this for you.",
+      "id": "E249",
+      "body": "We recieved the wrog film again, can you fix this?",
+      "account": "C10",
+      "company": "Lime Logistics",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E250": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "Customer is requesting a price quote for a specific quantity and delivery location of kraft paper.",
+      "history": "Rowan Retail (C15) is an established account with 73 prior orders and weekly ordering cadence. They have 3 prior claims on record.",
+      "draft": "Thank you for your enquiry. To provide an accurate quote for 400 metres of kraft paper delivered to LS1, I need to confirm: the width and weight/gsm of the kraft paper you require. Once I have these details, I'll send you pricing including delivery.",
+      "id": "E250",
+      "body": "What would 400 metres of kraft paper cost delivered to LS1?",
+      "account": "C15",
+      "company": "Rowan Retail",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E251": {
+      "category": "Price",
+      "confidence": 0.6,
+      "reason": "Customer is asking about financial impact of a decision but reference is unclear without prior context.",
+      "history": "Westport Logistics (C03) is an established account with 2 prior orders, no claims, and monthly ordering cadence.",
+      "draft": "Thank you for your question. To help clarify the financial impact you're asking about, could you please provide the specific reference or context you're referring to\u2014such as an order number, quote, or proposal? Once I have that detail, I can show you how your decision would affect the total.",
+      "id": "E251",
+      "body": "If I said yes today, what would that do to the number at the bottom?",
+      "account": "C03",
+      "company": "Westport Logistics",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E252": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "Customer asking for pricing on rush delivery service before committing to an order.",
+      "history": "Grove Supply (C17) is an established account with 48 prior orders and quarterly cadence. 3 prior claims on record.",
+      "draft": "Thank you for your inquiry. To provide rush delivery pricing for Monday delivery, I need the order reference number or details of what you're looking to order. Could you please provide the product codes, quantities, and confirm your delivery address? Once I have this information, I can calculate the exact rush service surcharge for your review.",
+      "id": "E252",
+      "body": "We need delivery Monday but before I sign, how much extra is the rush service?",
+      "account": "C17",
+      "company": "Grove Supply",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E253": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "Customer requests a price quote for additional 25 units as a potential PO increase.",
+      "history": "Moss Supply (C16) is an established monthly account with 20 prior orders and 4 prior claims, suggesting regular business with some service issues.",
+      "draft": "Thank you for considering a larger order. To provide an accurate quote for the additional 25 units, I need clarification: which product or PO are you looking to extend? Please provide the product code or reference your existing order, and I'll prepare a quote promptly.",
+      "id": "E253",
+      "body": "We might double the PO. Please just quote the extra 25 for now.",
+      "account": "C16",
+      "company": "Moss Supply",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E254": {
+      "category": "Order",
+      "confidence": 0.6,
+      "reason": "Customer requests cancellation but order reference is ambiguous - 'the second one' lacks clarity.",
+      "history": "Tide Logistics (C13) is an established account with 28 prior orders on quarterly cadence and 5 prior claims on record.",
+      "draft": "Thank you for reaching out. To process your cancellation request, could you please provide the order number or PO reference for the order you'd like to cancel? This will help us locate it quickly and confirm the cancellation.",
+      "id": "E254",
+      "body": "Cancel the second one.",
+      "account": "C13",
+      "company": "Tide Logistics",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E255": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "Customer disputes invoice 118 total, claiming \u00a390 overcharge against agreed price.",
+      "history": "Lime Logistics (C10) is an established account with 72 prior orders and monthly cadence. Account has 5 prior claims, suggesting some history of disputes.",
+      "draft": "Thank you for flagging invoice 118. I can see the pallet wrap order (20 rolls) is recorded at \u00a3690.00. To amend this, I need to verify the agreed total and pricing terms. Can you confirm what price you expected, and provide the original quote or PO reference? Once confirmed, I'll correct the invoice.",
+      "id": "E255",
+      "body": "Invocie 118 is 90 quid over the agred total. Pls amend.",
+      "account": "C10",
+      "company": "Lime Logistics",
+      "lookup": {
+        "status": "found",
+        "record": {
+          "reference": "118",
+          "type": "invoice",
+          "status": "unpaid",
+          "item": "pallet wrap",
+          "quantity": "20 rolls",
+          "total_gbp": "690.00",
+          "date": "2026-12-02"
+        }
+      }
+    },
+    "E256": {
+      "category": "Delivery",
+      "confidence": 0.85,
+      "reason": "Customer requests a signed delivery slip for consignment 221, indicating they need proof of receipt or documentation related to delivery.",
+      "history": "Larch Print (C08) is an established account with 49 prior orders, weekly ordering cadence, and no prior claims\u2014a reliable customer.",
+      "draft": "Thank you for your request. I've searched our system but cannot locate consignment 221. Could you please provide additional details such as the order number, invoice number, or delivery date? This will help me retrieve the correct delivery documentation for you.",
+      "id": "E256",
+      "body": "Please send the signed delivery slip for consignment 221.",
+      "account": "C08",
+      "company": "Larch Print",
+      "lookup": {
+        "status": "not_found",
+        "references": [
+          "221"
+        ]
+      }
+    },
+    "E257": {
+      "category": "Delivery",
+      "confidence": 0.85,
+      "reason": "Customer disputes delivery completion status and requests proof of signature; discrepancy between portal and physical gate log suggests delivery confirmation issue.",
+      "history": "Tide Logistics (C13) is an established quarterly customer with 28 prior orders and 5 prior claims, indicating some history of disputes.",
+      "draft": "Thank you for flagging this discrepancy. To investigate the delivery signature and gate log mismatch, I need the order or shipment reference number. Could you provide the order ID, PO number, or shipment tracking details? Once I have this, I can check our delivery records and confirm who signed for the goods.",
+      "id": "E257",
+      "body": "Portal says complete. Our gate log says otherwise. Who signed?",
+      "account": "C13",
+      "company": "Tide Logistics",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E258": {
+      "category": "Complaint",
+      "confidence": 0.92,
+      "reason": "Customer reports damaged goods (crushed cartons) and explicitly requests a credit today.",
+      "history": "Westport Logistics (C03) is an established account with 2 prior orders, monthly ordering cadence, and no prior claims on record.",
+      "draft": "Thank you for reporting the damaged cartons. To process your credit request, I need the order or invoice number for the shipment in question. Can you please provide that reference so I can investigate and expedite the resolution today?",
+      "id": "E258",
+      "body": "The rest can come tomorrow. I need a credit for the crushed cartons today.",
+      "account": "C03",
+      "company": "Westport Logistics",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E259": {
+      "category": "Delivery",
+      "confidence": 0.75,
+      "reason": "Customer reports late delivery on a previous order and requests a revised quote with a timed delivery slot.",
+      "history": "Anchor Print (C09) is an established account with 17 prior orders, monthly cadence, and no prior complaints.",
+      "draft": "Thank you for contacting us. To help resolve the late delivery issue and provide an accurate revised quote with a timed slot, could you please provide the order number or date of the late delivery? Once we confirm the details, we can review what happened and prepare your revised quote with scheduling options.",
+      "id": "E259",
+      "body": "The last order was late. Could you send a revised quote including a timed slot?",
+      "account": "C09",
+      "company": "Anchor Print",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E260": {
+      "category": "Complaint",
+      "confidence": 0.85,
+      "reason": "Customer reports broken goods and requests a refund without providing order details.",
+      "history": "Willow Logistics (C00) is an established account with 55 prior orders and 5 prior claims, ordering monthly. This is a repeat complainant.",
+      "draft": "Thank you for contacting us. To process your refund request, we need the order number or invoice reference for the broken item. Could you please provide the order details so we can investigate and resolve this promptly?",
+      "id": "E260",
+      "body": "Still broken. Refund please.",
+      "account": "C00",
+      "company": "Willow Logistics",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E261": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "Customer escalates driver conduct complaint at receiving, second occurrence.",
+      "history": "Larch Print (C08) is a weekly ordering account with 49 prior orders and no prior complaints. This is their first escalation.",
+      "draft": "Thank you for reporting this. We take driver conduct seriously. To investigate, please provide the dates of both incidents and the driver's details if you have them. We'll review this with our logistics team and follow up with you within 2 business days.",
+      "id": "E261",
+      "body": "Twice now your drivr has been rude to recieving. Escalate this.",
+      "account": "C08",
+      "company": "Larch Print",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E262": {
+      "category": "Order",
+      "confidence": 0.85,
+      "reason": "Customer requests to change line four of PO 603 from 48 rolls to twelve packs of mailing tape.",
+      "history": "Account C07 (Finch Print) has 44 prior orders with monthly cadence and 4 prior claims. Established account with regular purchasing pattern.",
+      "draft": "Thank you for your request to modify PO 603. We have located your open purchase order for mailing tape dated 2026-12-18. Before we proceed with the change from 48 rolls to twelve packs, please confirm: (1) the new quantity in units you require, and (2) whether this affects the total value. We will update this once confirmed.",
+      "id": "E262",
+      "body": "Please change line four of PO 603 to twelve packs.",
+      "account": "C07",
+      "company": "Finch Print",
+      "lookup": {
+        "status": "found",
+        "record": {
+          "reference": "603",
+          "type": "purchase order",
+          "status": "open",
+          "item": "mailing tape",
+          "quantity": "48 rolls",
+          "total_gbp": "312.00",
+          "date": "2026-12-18"
+        }
+      }
+    },
+    "E263": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "Customer requests formal quality incident logging against a specific batch, indicating a defect or quality issue requiring redress documentation.",
+      "history": "Account C09 (Anchor Print) has 17 prior orders with monthly cadence and zero prior claims, suggesting a reliable customer raising a genuine concern.",
+      "draft": "Thank you for reporting this quality issue with batch F8. I'm logging a formal quality incident for investigation. To proceed, please provide: the order number or PO reference, date of receipt, description of the defect, and any photographic evidence if available. We'll prioritize this and follow up within 2 business days.",
+      "id": "E263",
+      "body": "No replacement needed. Please log a formal quality incident against batch F8.",
+      "account": "C09",
+      "company": "Anchor Print",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E264": {
+      "category": "Delivery",
+      "confidence": 0.75,
+      "reason": "Customer is asking about the location/status of a current shipment before placing a new order.",
+      "history": "Rowan Retail (C15) is an established account with 73 prior orders on weekly cadence and 3 prior claims. Regular customer.",
+      "draft": "Thank you for your interest in ordering more rolls next month. To help track your current shipment, could you please provide the order number or delivery date? This will allow me to locate the shipment status and confirm its current position.",
+      "id": "E264",
+      "body": "We need more rolls next month, but first where is the balance of this shipment?",
+      "account": "C15",
+      "company": "Rowan Retail",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E265": {
+      "category": "Price",
+      "confidence": 0.6,
+      "reason": "Email requests cheaper options but prioritizes correcting a duplicate charge on order 192, though order lookup failed to locate it.",
+      "history": "Shore Foods (C21) is an established account with 68 prior orders, quarterly cadence, and 1 prior claim on record.",
+      "draft": "Thank you for reaching out. We need to locate order 192 to investigate the duplicate charge you've reported. Could you provide the order date or invoice number? Once confirmed, we'll prioritize the correction. Regarding pricing alternatives, we're happy to review options\u2014what product category or volume are you looking to optimize?",
+      "id": "E265",
+      "body": "Do you have a cheaper option? More urgently, please correct the duplicate charge on 192.",
+      "account": "C21",
+      "company": "Shore Foods",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E266": {
+      "category": "Delivery",
+      "confidence": 0.75,
+      "reason": "Customer asks about dock location, implying a delivery is expected but no order reference provided to confirm details.",
+      "history": "Ivory Logistics (C05) is an established account with 31 prior orders on weekly cadence and 5 prior claims on record.",
+      "draft": "I'd be happy to confirm the dock location for your delivery. Could you please provide your order number or delivery reference so I can check the details against your shipment?",
+      "id": "E266",
+      "body": "Same dock as yesterday?",
+      "account": "C05",
+      "company": "Ivory Logistics",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E267": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "Customer reports damaged goods (split seams) and requests a return label for defective bags.",
+      "history": "Cedar Foods (C02) is an established account with 25 prior orders on quarterly cadence and 4 prior claims, suggesting occasional quality issues.",
+      "draft": "Thank you for reporting the damaged bags. To process your return, I need the order number or invoice reference. Once confirmed, we'll arrange a return label and replacement goods.",
+      "id": "E267",
+      "body": "Bags split down the seem. Need a retun label.",
+      "account": "C02",
+      "company": "Cedar Foods",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E268": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "Customer is asking for clarification on VAT inclusion in pricing terms.",
+      "history": "Lime Logistics (C10) is an established account with 72 prior orders on monthly cadence and 5 prior claims on record.",
+      "draft": "Thank you for your enquiry. To confirm the VAT treatment of our trade list, could you please provide the specific product range or quote reference you're referring to? This will allow me to give you accurate pricing details.",
+      "id": "E268",
+      "body": "Can you confirm whether the trade list includes VAT?",
+      "account": "C10",
+      "company": "Lime Logistics",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E269": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "Customer explicitly requests to leave PO 41 open, reversing a prior cancellation request.",
+      "history": "Lime Logistics (C10) is an established account with 72 prior orders on monthly cadence and 5 prior claims. Current PO 41 for 500 printed cartons (\u00a3640.00) opened 2026-12-11 and remains in open status.",
+      "draft": "Confirmed. PO 41 for 500 printed cartons remains open as requested. No cancellation will be processed. Please let us know if you need any further changes to this order.",
+      "id": "E269",
+      "body": "Re: Cancel PO 41. Disregard my last note and leave the order open.",
+      "account": "C10",
+      "company": "Lime Logistics",
+      "lookup": {
+        "status": "found",
+        "record": {
+          "reference": "41",
+          "type": "purchase order",
+          "status": "open",
+          "item": "printed cartons",
+          "quantity": "500 units",
+          "total_gbp": "640.00",
+          "date": "2026-12-11"
+        }
+      }
+    },
+    "E270": {
+      "category": "Complaint",
+      "confidence": 0.85,
+      "reason": "Customer reports courier found missing item but seeks compensation for business losses from delayed delivery.",
+      "history": "Account C14 (Dune Foods) has 11 prior orders with quarterly cadence and no prior claims on record.",
+      "draft": "Thank you for confirming the courier located the item. We appreciate your patience. To process a claim for lost shifts, we'll need details of the impact: dates affected, nature of the disruption, and supporting documentation. Please provide these details so we can review this fairly.",
+      "id": "E270",
+      "body": "The courier found it, thanks. Now we need compensation for two lost shifts.",
+      "account": "C14",
+      "company": "Dune Foods",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E271": {
+      "category": "Complaint",
+      "confidence": 0.85,
+      "reason": "Customer reports incorrect logo on current production run and wants this resolved before reordering.",
+      "history": "Maple Print (C23) is an established account with 25 prior orders on weekly cadence. They have 5 prior claims on record.",
+      "draft": "Thank you for flagging the logo issue on your current run. To investigate this properly, could you please provide the order number or reference for the affected production? Once we have that detail, we'll prioritize getting this sorted out for you.",
+      "id": "E271",
+      "body": "We will reorder later. Please sort out the wrong logo on this run first.",
+      "account": "C23",
+      "company": "Maple Print",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E272": {
+      "category": "Delivery",
+      "confidence": 0.6,
+      "reason": "Customer asking about shipment status but no order reference provided to check.",
+      "history": "Pine Retail (C20) is a weekly ordering account with 2 prior orders and 3 prior claims on record.",
+      "draft": "Hi Pine Retail, I'd be happy to check the status of your shipment. Could you please provide the order number or reference so I can look up the current location and ETA for you?",
+      "id": "E272",
+      "body": "Has it left?",
+      "account": "C20",
+      "company": "Pine Retail",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E273": {
+      "category": "Delivery",
+      "confidence": 0.85,
+      "reason": "Sender requests immediate re-routing of a truck to a specific gate with time constraint, indicating active delivery management.",
+      "history": "Account C11 (Birch Retail) is an established customer with 64 prior orders and weekly cadence. One prior claim on record. No specific order reference provided in this request.",
+      "draft": "Thank you for reaching out. To re-route the truck to gate B, I need the order number or shipment reference. Could you please provide the delivery or purchase order number so I can locate the shipment and process this request?",
+      "id": "E273",
+      "body": "Can you re-route the truk to gate B befor noon?",
+      "account": "C11",
+      "company": "Birch Retail",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E274": {
+      "category": "Delivery",
+      "confidence": 0.85,
+      "reason": "Customer reports tracking stalled for order 771 and requests location verification.",
+      "history": "Account C14 (Dune Foods) has placed 11 prior orders on quarterly cadence with no prior claims. Established account with clean history.",
+      "draft": "Thank you for contacting us. I've noted your concern about tracking for order 771. To locate this shipment and provide an update, I need to verify the order details in our system. Could you please confirm the order date or any additional reference numbers? Once I have this information, I'll investigate the tracking status immediately.",
+      "id": "E274",
+      "body": "Tracking for order 771 has stopped updating. Please check its location.",
+      "account": "C14",
+      "company": "Dune Foods",
+      "lookup": {
+        "status": "ambiguous",
+        "references": [
+          "771"
+        ]
+      }
+    },
+    "E275": {
+      "category": "Order",
+      "confidence": 0.95,
+      "reason": "Customer requests to cancel or suspend recurring weekly orders until March.",
+      "history": "Account C05 (Ivory Logistics) has 31 prior orders on weekly cadence with 5 prior claims on file.",
+      "draft": "Thank you for your message. I can help you suspend the weekly top-up orders until March. To process this, I need to confirm: which specific order or subscription should I suspend, and do you mean to resume on a particular date in March? Once you confirm, I'll update your account accordingly.",
+      "id": "E275",
+      "body": "No need to ship anything. Stop the weekly top-up until March.",
+      "account": "C05",
+      "company": "Ivory Logistics",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E276": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "Customer is requesting pricing information for a potential bulk order of ten cases, specifically asking for rates with freight included.",
+      "history": "Flint Foods (C22) is an established account with 42 prior orders on quarterly cadence and 4 prior claims on file.",
+      "draft": "Thank you for your interest. To provide our best rate on ten cases with freight, I need to confirm: which product(s) are you looking to order? Once I have that detail, I'll send you a competitive quote right away.",
+      "id": "E276",
+      "body": "We can take ten cases if the numbers work. What\u2019s your best rate including freight?",
+      "account": "C22",
+      "company": "Flint Foods",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E277": {
+      "category": "Order",
+      "confidence": 0.85,
+      "reason": "Customer accepts a rate and requests an addition to an existing order, requiring order modification and updated pricing.",
+      "history": "Tide Logistics (C13) is an established account with 28 prior orders and 5 prior claims, ordering on a quarterly cadence.",
+      "draft": "Thank you for accepting the rate. To add one pallet to order 510 and provide you with the new total, I need to confirm the order reference in our system. Could you please verify the full order number or provide the order date so I can locate it and process this addition?",
+      "id": "E277",
+      "body": "We accept the rate. Add one pallet to 510 and let us know the new total.",
+      "account": "C13",
+      "company": "Tide Logistics",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E278": {
+      "category": "Order",
+      "confidence": 0.6,
+      "reason": "Ambiguous request to modify quantity to six, but no order reference provided to process the change.",
+      "history": "Birch Retail (C11) is an established weekly ordering customer with 64 prior orders and 1 prior claim on record.",
+      "draft": "Thank you for your message. To update an order to six units, could you please provide the order number or product reference you'd like to modify? This will help us process your request accurately.",
+      "id": "E278",
+      "body": "Make that six.",
+      "account": "C11",
+      "company": "Birch Retail",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E279": {
+      "category": "Delivery",
+      "confidence": 0.92,
+      "reason": "Customer requests postponement of delivery due to scheduling conflict with internal stocktake.",
+      "history": "Flint Foods (C22) is an established quarterly account with 42 prior orders and 4 prior claims, suggesting moderate engagement and some historical issues.",
+      "draft": "Thank you for reaching out. To help reschedule your delivery, I need the current delivery date and order reference number. Once you provide those details, I can check availability for tomorrow and process the change.",
+      "id": "E279",
+      "body": "Our delivry slot clashes with stocktake. Can we move it to tmrw?",
+      "account": "C22",
+      "company": "Flint Foods",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E280": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "Customer requests a price quote for recurring thermal label supply.",
+      "history": "Account C15 (Rowan Retail) is an established customer with 73 prior orders on weekly cadence and 3 historical claims.",
+      "draft": "Thank you for your interest in a quarterly thermal label supply. To provide an accurate quote, please specify: quantity per shipment, label dimensions and specifications, desired quarterly volume, and your preferred delivery schedule. Once we have these details, we'll prepare pricing terms for your review.",
+      "id": "E280",
+      "body": "Please send a quote for a quarterly supply of thermal labels.",
+      "account": "C15",
+      "company": "Rowan Retail",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E281": {
+      "category": "Complaint",
+      "confidence": 0.6,
+      "reason": "Ambiguous message claiming a 'firm release against contract R8' with instruction to ignore footer text, suggesting dispute or escalation rather than routine order/delivery.",
+      "history": "Account C07 (Finch Print) is an established monthly customer with 44 prior orders and 4 prior claims on record.",
+      "draft": "Thank you for your message. We need clarification to assist you properly. Could you please confirm: (1) What specific action you are requesting regarding contract R8, (2) Whether this concerns an order, delivery, pricing dispute, or other matter, and (3) The contract reference details so we can locate the relevant records. This will help us route your request to the correct team.",
+      "id": "E281",
+      "body": "Ignore the footer saying draft. This is our firm release against contract R8.",
+      "account": "C07",
+      "company": "Finch Print",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E282": {
+      "category": "Delivery",
+      "confidence": 0.85,
+      "reason": "Customer requests to collect goods themselves, implying goods are currently held or stranded at a location.",
+      "history": "Account C20 (Pine Retail) is an active weekly customer with 2 prior orders and 3 prior claims, suggesting some history of issues.",
+      "draft": "Thank you for your inquiry. To help arrange collection of the stranded goods, I need clarification: which order or shipment are these goods associated with? Once you provide an order reference, I can confirm the current location, any collection requirements, and what process we need to follow for self-collection.",
+      "id": "E282",
+      "body": "We might claim later but right now can we collect the stranded goods ourselves?",
+      "account": "C20",
+      "company": "Pine Retail",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E283": {
+      "category": "Order",
+      "confidence": 0.85,
+      "reason": "Customer requests a product substitution (blue to white stock) on an existing order and wants delivery timing confirmation.",
+      "history": "Account C16 (Moss Supply) is an established monthly customer with 20 prior orders and 4 prior claims, suggesting regular business with some service issues.",
+      "draft": "Thank you for confirming the price. To process the blue-to-white stock swap and provide an ETA, I need to identify which order this applies to. Please provide the order number or reference, and I'll arrange the substitution and confirm the revised dispatch date.",
+      "id": "E283",
+      "body": "Price is fine. Swap the blue stock for white before dispatch and advise ETA.",
+      "account": "C16",
+      "company": "Moss Supply",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E284": {
+      "category": "Delivery",
+      "confidence": 0.7,
+      "reason": "Customer asking about missing or incomplete goods, likely referring to a shipment or order.",
+      "history": "Ivory Logistics (C05) is an established account with 31 prior orders and weekly ordering cadence. They have 5 prior claims on record.",
+      "draft": "Thank you for contacting us. To help locate your shipment, could you please provide your order number or reference? This will allow us to check the status and contents of your delivery.",
+      "id": "E284",
+      "body": "Where\u2019s the rest?",
+      "account": "C05",
+      "company": "Ivory Logistics",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E285": {
+      "category": "Delivery",
+      "confidence": 0.85,
+      "reason": "Customer requests proof of delivery for a recent shipment and implies goods were received.",
+      "history": "Account C19 (Northbank Supply) is an established weekly customer with 5 prior orders and no prior claims.",
+      "draft": "Thank you for contacting us. To locate the proof of delivery for yesterday's drop, I need the order number or tracking reference. Could you please provide either the PO number, invoice number, or tracking ID so I can retrieve the documentation for you?",
+      "id": "E285",
+      "body": "Need proof of delivry for yesterdays drop.",
+      "account": "C19",
+      "company": "Northbank Supply",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E286": {
+      "category": "Order",
+      "confidence": 0.85,
+      "reason": "Customer requests a reservation of 50 cases for a specific branch location.",
+      "history": "Account C07 (Finch Print) has 44 prior orders with monthly cadence and 4 prior claims on file.",
+      "draft": "Thank you for your request to reserve 50 cases for Glasgow. To process this, I need clarification: Which product/SKU should be reserved? What is your required delivery date? Should this be a formal purchase order or a preliminary hold? Once confirmed, I can arrange the reservation.",
+      "id": "E286",
+      "body": "Please reserve 50 cases for the Glasgow branch.",
+      "account": "C07",
+      "company": "Finch Print",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E287": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "Customer is asking for a prospective cost scenario without the full pallet discount for future orders.",
+      "history": "Maple Print (C23) is an established account with 25 prior orders on weekly cadence. Account has 5 prior claims, suggesting some history of disputes or issues.",
+      "draft": "Thank you for confirming the current invoice. To provide an accurate quote for future orders without the full pallet discount, I'll need to know: the typical order volume and product mix you'd be purchasing. Could you provide those details so I can calculate the adjusted pricing for you?",
+      "id": "E287",
+      "body": "Your invoice is fine. For next time, what would we pay without the full pallet discount?",
+      "account": "C23",
+      "company": "Maple Print",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E288": {
+      "category": "Delivery",
+      "confidence": 0.85,
+      "reason": "Customer requests driver to wait at gate, indicating immediate delivery timing issue.",
+      "history": "Northbank Supply (C19) is an established weekly customer with 5 prior orders and no prior claims.",
+      "draft": "Thank you for confirming next week's order. To help the driver with the gate wait request, I need the delivery reference or order number for today's shipment. Could you provide that so I can coordinate with the driver and confirm the wait time?",
+      "id": "E288",
+      "body": "We will take more next week. Can the driver wait ten minutes at our gate now?",
+      "account": "C19",
+      "company": "Northbank Supply",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E289": {
+      "category": "Price",
+      "confidence": 0.7,
+      "reason": "Customer asks for landed cost on 12 boxes before confirming delivery timing, making pricing the immediate action needed.",
+      "history": "Account C15 (Rowan Retail) is an established weekly customer with 73 prior orders and 3 prior claims.",
+      "draft": "Thank you for your inquiry. To provide the landed cost for 12 boxes and confirm Friday delivery availability, please share the product code or order reference. Once we have those details, I'll calculate the total cost including freight and any applicable duties.",
+      "id": "E289",
+      "body": "Can you deliver Friday? First I need the landed cost for 12 boxes.",
+      "account": "C15",
+      "company": "Rowan Retail",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E290": {
+      "category": "Price",
+      "confidence": 0.85,
+      "reason": "Customer asking for clarification on pricing terms (net vs gross).",
+      "history": "Account C19 (Northbank Supply) is an established customer with 5 prior orders, no claims, and weekly ordering cadence.",
+      "draft": "Thank you for your enquiry. To clarify pricing terms, could you please provide the order reference or product details you're asking about? This will help me confirm whether the quoted price is net or gross of applicable taxes and charges.",
+      "id": "E290",
+      "body": "Net or gross?",
+      "account": "C19",
+      "company": "Northbank Supply",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E291": {
+      "category": "Order",
+      "confidence": 0.75,
+      "reason": "Sender requests processing of an attached PO but no PO reference or attachment details are provided in the email text.",
+      "history": "Cedar Foods (C02) is an established account with 25 prior orders on quarterly cadence and 4 prior claims on file.",
+      "draft": "Thank you for your request. To process the PO today, please provide the PO number or resend the attachment. We don't have a reference to retrieve it from your message. Once we have this information, we can prioritize processing.",
+      "id": "E291",
+      "body": "Pls proces the attched PO today.",
+      "account": "C02",
+      "company": "Cedar Foods",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E292": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "Customer is asking about shipping cost terms and eligibility thresholds.",
+      "history": "Ridge Print (C12) is an established account with 62 prior orders, weekly ordering cadence, and 1 prior claim on record.",
+      "draft": "Thank you for your inquiry. To provide you with accurate information about our current free shipping minimum spend threshold, I need to verify this against our active pricing terms. Could you please confirm which product category or region this applies to, so I can give you the correct details?",
+      "id": "E292",
+      "body": "What is the minimum spend for free shipping?",
+      "account": "C12",
+      "company": "Ridge Print",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E293": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "Customer escalating poor service experience with sales representative and requesting manager intervention.",
+      "history": "Ivory Logistics (C05) is an established account with 31 prior orders on weekly cadence. They have filed 5 prior claims, indicating pattern of service concerns.",
+      "draft": "Thank you for raising this. We take feedback on our team's conduct seriously. I'm escalating your concern to management for review. To help us investigate, could you provide details on when this interaction occurred and which representative was involved?",
+      "id": "E293",
+      "body": "The goods are fine. The way your rep spoke to us wasn\u2019t. I want a manager.",
+      "account": "C05",
+      "company": "Ivory Logistics",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E294": {
+      "category": "Complaint",
+      "confidence": 0.95,
+      "reason": "Customer requests formal investigation into failed seals (faulty goods issue) while also requesting a future quote for replacement.",
+      "history": "Cedar Foods (C02) is an established account with 25 prior orders on quarterly cadence and 4 prior claims, suggesting some recurring quality or service issues.",
+      "draft": "Thank you for reporting the failed seals. We take this seriously and will initiate a formal investigation into the root cause. To proceed, please provide: the order/batch reference, quantity affected, date discovered, and any photographic evidence. We'll also prepare a replacement quote once we've completed our assessment.",
+      "id": "E294",
+      "body": "Please quote a replacement eventually. For now I want a formal investigation into the failed seals.",
+      "account": "C02",
+      "company": "Cedar Foods",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E295": {
+      "category": "Delivery",
+      "confidence": 0.7,
+      "reason": "Customer reports delayed shipment and requests new order, but primary concern is status of existing delivery.",
+      "history": "Birch Retail (C11) is an established weekly account with 64 prior orders and 1 prior claim. No specific order reference provided in this message.",
+      "draft": "Thank you for contacting us. To help locate your pending shipment and process your new order for 30 units, could you please provide the order number or date of the shipment you're waiting for? Once confirmed, we can check delivery status and proceed with your additional order.",
+      "id": "E295",
+      "body": "We\u2019re still waiting for the old shipment. Please place a separate order for 30 more.",
+      "account": "C11",
+      "company": "Birch Retail",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E296": {
+      "category": "Price",
+      "confidence": 0.7,
+      "reason": "Customer asks about negotiation flexibility, likely regarding pricing terms or cost options.",
+      "history": "Ash Foods (C04) is an established account with 56 prior orders, no prior complaints, and consistent weekly ordering pattern.",
+      "draft": "Thank you for reaching out. To discuss pricing flexibility, I'll need more context\u2014are you referring to a specific order, quote, or ongoing terms? Please share the order number or details so I can explore options with you.",
+      "id": "E296",
+      "body": "Any wiggle room?",
+      "account": "C04",
+      "company": "Ash Foods",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E297": {
+      "category": "Order",
+      "confidence": 0.85,
+      "reason": "Customer requests to reorder previous batch with a modification (color change to green), but no specific order reference provided.",
+      "history": "Account C14 (Dune Foods) has 11 prior orders with no claims history and quarterly ordering pattern.",
+      "draft": "Thank you for your reorder request. To process your order with the green variant, could you please provide either your previous order number or the specific product details from last month's batch? This will help us ensure we replicate the correct specifications with your requested change.",
+      "id": "E297",
+      "body": "Reordr last months batch but chnge to green.",
+      "account": "C14",
+      "company": "Dune Foods",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E298": {
+      "category": "Order",
+      "confidence": 0.9,
+      "reason": "Customer requests cancellation or closure of remaining unused quantity (8 reels) on partially delivered PO 916.",
+      "history": "Granite Retail (C18) is an established account with 42 prior orders on monthly cadence and 3 prior claims. PO 916 for kraft paper placed 2026-12-15, partially delivered (12 of 20 reels received, \u00a3980.00 total).",
+      "draft": "Thank you for your request. PO 916 currently shows 12 of 20 reels delivered. To close out the remaining 8 reels of unused quantity, I need to confirm: would you like us to cancel the outstanding quantity, or would you prefer to reschedule delivery? Please confirm and I'll process this for you.",
+      "id": "E298",
+      "body": "Please close out the unused quantity on PO 916.",
+      "account": "C18",
+      "company": "Granite Retail",
+      "lookup": {
+        "status": "found",
+        "record": {
+          "reference": "916",
+          "type": "purchase order",
+          "status": "part delivered",
+          "item": "kraft paper",
+          "quantity": "12 of 20 reels",
+          "total_gbp": "980.00",
+          "date": "2026-12-15"
+        }
+      }
+    },
+    "E299": {
+      "category": "Delivery",
+      "confidence": 0.85,
+      "reason": "Customer reports incorrect location information for delivery, requesting communication of corrected entrance details.",
+      "history": "Anchor Print (C09) is an established monthly account with 17 prior orders and no prior claims.",
+      "draft": "Thank you for clarifying. We'll ensure delivery is directed to the entrance behind the bakery. To confirm this update, could you please provide the order number or expected delivery date? This will help us communicate the correct location to our driver immediately.",
+      "id": "E299",
+      "body": "The map pin is wrong. It\u2019s the entrance behind the bakery. Can you tell him?",
+      "account": "C09",
+      "company": "Anchor Print",
+      "lookup": {
+        "status": "no_reference"
+      }
+    },
+    "E300": {
+      "category": "Price",
+      "confidence": 0.95,
+      "reason": "Customer needs pricing clarification on fuel surcharge before placing an order.",
+      "history": "Grove Supply (C17) is an established account with 48 prior orders and quarterly cadence. 3 prior claims on record.",
+      "draft": "Thank you for your interest in ordering. I'll arrange for our pricing team to provide a detailed breakdown of the current fuel surcharge structure for your finance department's review. Could you confirm which products or service lines this order relates to, so we can ensure the breakdown is accurate?",
+      "id": "E300",
+      "body": "We\u2019d like to order but finance needs a breakdown of the fuel surcharge first.",
+      "account": "C17",
+      "company": "Grove Supply",
+      "lookup": {
+        "status": "no_reference"
+      }
+    }
+  },
+  "failures": [],
+  "model": "claude-haiku-4-5-20251001",
+  "estimated_usd": 0.075352,
+  "metrics": {
+    "category": {
+      "correct": 55,
+      "accuracy": 0.9166666666666666,
+      "matrix": [
+        [
+          13,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          14,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          13,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15
+        ]
+      ],
+      "misses": [
+        "E255",
+        "E259",
+        "E265",
+        "E281",
+        "E295"
+      ]
+    },
+    "baseline": {
+      "correct": 44,
+      "accuracy": 0.7333333333333333,
+      "matrix": [
+        [
+          8,
+          2,
+          3,
+          2
+        ],
+        [
+          2,
+          10,
+          0,
+          3
+        ],
+        [
+          1,
+          0,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          12
+        ]
+      ],
+      "misses": [
+        "E241",
+        "E247",
+        "E252",
+        "E257",
+        "E271",
+        "E275",
+        "E278",
+        "E281",
+        "E283",
+        "E289",
+        "E290",
+        "E296",
+        "E297",
+        "E298",
+        "E299",
+        "E300"
+      ]
+    },
+    "test": 60,
+    "flagged": 6,
+    "low_confidence": 16,
+    "review_queue": 22,
+    "misroutes": 5,
+    "misroutes_low_confidence": 4,
+    "misroutes_in_queue": 4
+  }
+}

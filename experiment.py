@@ -3,10 +3,7 @@
     python experiment.py batch2 --check    free: what would be sent and roughly what it costs
     python experiment.py batch2            new emails, unchanged prompt and review rules
     python experiment.py orders            the 60 test emails again, with the order record
-    python experiment.py sonnet            the 60 test emails with a larger model
     python experiment.py haiku55           the 60 test emails with a newer small model
-    python experiment.py sonnet-batch2     the new emails with the larger model
-    python experiment.py sonnet-orders     the order lookup run with the larger model
     python experiment.py compare           free: put the saved drafts side by side
 
 Results go to experiments/<name>/results.json. Each answer is saved as it
@@ -22,7 +19,7 @@ from urllib.error import URLError
 from dotenv import load_dotenv
 
 from src import frozen
-from src.agent import PROMPT, Agent, validate
+from src.agent import MODELS, PROMPT, Agent, validate
 from src.evaluation import LOW_CONFIDENCE, metrics
 from src.orders import load, lookup
 from src.risk import flags
@@ -33,10 +30,8 @@ ROOT = DATA.parent
 BATCH = ROOT / "study" / "batch2"
 # name: model, USD per million input and output tokens, request settings
 OTHER_MODELS = {
-    # Sonnet 5.6 always thinks and the thinking counts toward max_tokens.
-    "sonnet": ("claude-sonnet-5-6", 2.0, 10.0, dict(max_tokens=2000, effort="low")),
     # Thinking off, like the reviewed Haiku 4.5 run.
-    "haiku55": ("claude-haiku-5-5", 0.1, 0.5, dict(thinking={"type": "disabled"})),
+    "haiku55": ("claude-haiku-5-5", 0.1, 0.5, dict(max_tokens=768, effort=None, thinking={"type": "disabled"})),
 }
 ORDER_NOTE = """
 The payload also has order_lookup, a read-only result from the order system.
@@ -63,15 +58,8 @@ def my_labels():
     return labels
 
 
-def parts(name):
-    """Which emails a run uses, and which other model (None is the reviewed one)."""
-    if name.startswith("sonnet-"):
-        return name[len("sonnet-"):], "sonnet"
-    return ("test", name) if name in OTHER_MODELS else (name, None)
-
-
 def inputs(name):
-    if parts(name)[0] == "batch2":
+    if name == "batch2":
         return table(BATCH / "emails.csv")
     emails = read("emails")
     return {k: emails[k] for k in read("plan")}
@@ -80,13 +68,12 @@ def inputs(name):
 def fingerprint(name, emails, accounts, labels):
     """Everything a run depends on. A resumed run must match what it started with."""
     used = [frozen.current(), emails, {k: accounts[v["account"]] for k, v in emails.items()}]
-    emails_from, other = parts(name)
-    if emails_from == "orders":
+    if name == "orders":
         used += [ORDER_NOTE, load()]
-    elif emails_from == "batch2":
+    elif name in OTHER_MODELS:
+        used += [OTHER_MODELS[name]]
+    else:
         used += [labels, table(BATCH / "plan.csv")]
-    if other:
-        used += [OTHER_MODELS[other]]
     return frozen.digest(json.dumps(used, sort_keys=True))
 
 
@@ -106,27 +93,28 @@ def saved_progress(out):
 
 def check(name):
     emails = inputs(name)
-    emails_from, other = parts(name)
     before = saved_progress(ROOT / "experiments" / name / "results.json")
     left = len(emails) - len(before["rows"] if before else {})
-    saved = json.loads((ROOT / "reports/results.json").read_text(encoding="utf8"))
+    # Estimates for other models scale from the Haiku 4.5 run, which was priced at USD 1 per million input.
+    source = "experiments/haiku45/results.json" if name in OTHER_MODELS else "reports/results.json"
+    saved = json.loads((ROOT / source).read_text(encoding="utf8"))
     model, price = frozen.current()["model"], 1.0
-    if other:
-        model, price = OTHER_MODELS[other][0], OTHER_MODELS[other][1] * 1.3  # newer models count about 30% more tokens
+    if name in OTHER_MODELS:
+        model, price = OTHER_MODELS[name][0], OTHER_MODELS[name][1] * 1.3  # newer models count about 30% more tokens
     print(f"{name}: {left} of {len(emails)} requests still to send, model {model}")
     print(f"Rough cost: USD {saved['estimated_usd'] * price * left / 60:.2f}")
-    if other == "sonnet":
-        ceiling = left * OTHER_MODELS[other][3]["max_tokens"] * OTHER_MODELS[other][2] / 1_000_000
+    if name not in OTHER_MODELS:
+        ceiling = left * 2000 * MODELS["anthropic"][2] / 1_000_000
         print(f"Thinking is billed too. Even if every reply used the full limit, output would be at most USD {ceiling:.2f}.")
     unchanged = frozen.current() == json.loads((ROOT / "frozen.json").read_text(encoding="utf8"))
     print("Prompt, rules and saved results unchanged since freezing:", "yes" if unchanged else "NO")
     load_dotenv(ROOT / ".env")
     print("API key found:", "yes" if os.environ.get("ANTHROPIC_API_KEY") else "NO (put .env in the project folder)")
-    if emails_from == "orders":
+    if name == "orders":
         records = load()
         states = [lookup(v["account"], v["body"], records)["status"] for v in emails.values()]
         print({s: states.count(s) for s in sorted(set(states))})
-    elif emails_from == "batch2":
+    elif name == "batch2":
         try:
             my_labels()
             print("Your labels: complete")
@@ -151,8 +139,7 @@ def run(name, agent=None, out=None):
 
 
 def collect(name, agent, out):
-    emails_from, other = parts(name)
-    labels = my_labels() if emails_from == "batch2" else None
+    labels = my_labels() if name == "batch2" else None
     emails, accounts = inputs(name), read("accounts", "account")
     mark = fingerprint(name, emails, accounts, labels)
     report = saved_progress(out) or dict(name=name, complete=False, inputs=mark, tokens=[0, 0], rows={}, failures=[])
@@ -164,12 +151,12 @@ def collect(name, agent, out):
     if agent is None:
         os.environ["LLM_PROVIDER"] = "anthropic"
         agent = Agent(live=True)
-        if other:
-            model, into, out_of, settings = OTHER_MODELS[other]
+        if name in OTHER_MODELS:
+            model, into, out_of, settings = OTHER_MODELS[name]
             agent.model, agent.rates = model, (into, out_of)
             for key, value in settings.items():
                 setattr(agent, key, value)
-    records = load() if emails_from == "orders" else None
+    records = load() if name == "orders" else None
     if records is not None:
         agent.prompt = PROMPT + ORDER_NOTE
     spent = list(report["tokens"])
@@ -224,7 +211,7 @@ def collect(name, agent, out):
 
 def summarise(report, emails, labels):
     rows = report["rows"]
-    plan = table(BATCH / "plan.csv") if parts(report["name"])[0] == "batch2" else read("plan")
+    plan = table(BATCH / "plan.csv") if report["name"] == "batch2" else read("plan")
     test = [dict(r, expected=plan[k]["label"]) for k, r in rows.items()]
     wrong = {r["id"] for r in test if r["category"] != r["expected"]}
     low = {r["id"] for r in test if r["confidence"] < LOW_CONFIDENCE}
@@ -247,7 +234,7 @@ def summarise(report, emails, labels):
 
 def compare():
     """A local page with the saved drafts of each model next to each other. No requests."""
-    runs = {"Haiku 4.5": ROOT / "reports/results.json"}
+    runs = {"Sonnet 5.6 (demo)": ROOT / "reports/results.json", "Haiku 4.5": ROOT / "experiments/haiku45/results.json"}
     runs.update({OTHER_MODELS[n][0]: ROOT / "experiments" / n / "results.json" for n in OTHER_MODELS})
     plan, found = read("plan"), {}
     for title, path in runs.items():
@@ -255,7 +242,7 @@ def compare():
         if report:
             if report.get("complete", True):
                 found[title] = report
-    emails = [k for k in inputs("sonnet")]
+    emails = [k for k in inputs("haiku55")]
     html = ['<!DOCTYPE html><meta charset="utf-8"><title>Model comparison</title><style>body{font:15px/1.5 system-ui;'
             'max-width:1200px;margin:24px auto;padding:0 16px}div.r{display:grid;gap:12px;grid-template-columns:'
             f'repeat({len(found)},1fr)}}div.d{{border:1px solid #ccd;border-radius:8px;padding:10px}}'
@@ -284,7 +271,7 @@ def compare():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("name", choices=["batch2", "orders", *OTHER_MODELS, "sonnet-batch2", "sonnet-orders", "compare"])
+    parser.add_argument("name", choices=["batch2", "orders", *OTHER_MODELS, "compare"])
     parser.add_argument("--check", action="store_true", help="free: show what would run")
     args = parser.parse_args()
     if args.name == "compare":
@@ -297,7 +284,7 @@ if __name__ == "__main__":
         except (URLError, TimeoutError, ConnectionError) as error:  # HTTPError is a URLError
             raise SystemExit(f"Stopped: {error}. Answers received so far are saved; run the same command again. "
                              "(401 means the API key is wrong.)")
-        if report["complete"] and not parts(args.name)[1]:
+        if report["complete"] and args.name not in OTHER_MODELS:
             import build_page
             build_page.main()
             print("README.md and docs/index.html now include this run.")
