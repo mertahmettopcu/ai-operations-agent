@@ -3,6 +3,9 @@
     python experiment.py batch2 --check    free: what would be sent and roughly what it costs
     python experiment.py batch2            new emails, unchanged prompt and review rules
     python experiment.py orders            the 60 test emails again, with the order record
+    python experiment.py sonnet            the 60 test emails with a larger model
+    python experiment.py haiku55           the 60 test emails with a newer small model
+    python experiment.py compare           free: put the saved drafts side by side
 
 Results go to experiments/<name>/results.json. Each answer is saved as it
 arrives, so a failed run continues where it stopped.
@@ -11,6 +14,7 @@ import argparse
 import json
 import os
 import time
+from html import escape
 from urllib.error import URLError
 
 from dotenv import load_dotenv
@@ -25,6 +29,13 @@ from src.tables import by_id as table
 
 ROOT = DATA.parent
 BATCH = ROOT / "study" / "batch2"
+# name: model, USD per million input and output tokens, request settings
+OTHER_MODELS = {
+    # Sonnet 5.6 always thinks and the thinking counts toward max_tokens.
+    "sonnet": ("claude-sonnet-5-6", 2.0, 10.0, dict(max_tokens=4000, effort="low")),
+    # Thinking off, like the reviewed Haiku 4.5 run.
+    "haiku55": ("claude-haiku-5-5", 0.1, 0.5, dict(thinking={"type": "disabled"})),
+}
 ORDER_NOTE = """
 The payload also has order_lookup, a read-only result from the order system.
 Use only the facts in its record. If its status is not "found", say what you
@@ -62,6 +73,8 @@ def fingerprint(name, emails, accounts, labels):
     used = [frozen.current(), emails, {k: accounts[v["account"]] for k, v in emails.items()}]
     if name == "orders":
         used += [ORDER_NOTE, load()]
+    elif name in OTHER_MODELS:
+        used += [OTHER_MODELS[name]]
     else:
         used += [labels, table(BATCH / "plan.csv")]
     return frozen.digest(json.dumps(used, sort_keys=True))
@@ -83,8 +96,13 @@ def check(name):
     before = saved_progress(ROOT / "experiments" / name / "results.json")
     left = len(emails) - len(before["rows"] if before else {})
     saved = json.loads((ROOT / "reports/results.json").read_text(encoding="utf8"))
-    print(f"{name}: {left} of {len(emails)} requests still to send, model {frozen.current()['model']}")
-    print(f"Rough cost: USD {saved['estimated_usd'] * left / 60:.2f}")
+    model, price = frozen.current()["model"], 1.0
+    if name in OTHER_MODELS:
+        model, price = OTHER_MODELS[name][0], OTHER_MODELS[name][1] * 1.3  # newer models count about 30% more tokens
+    print(f"{name}: {left} of {len(emails)} requests still to send, model {model}")
+    print(f"Rough cost: USD {saved['estimated_usd'] * price * left / 60:.2f}")
+    if name == "sonnet":
+        print("Thinking is billed too, so it can cost about twice that.")
     unchanged = frozen.current() == json.loads((ROOT / "frozen.json").read_text(encoding="utf8"))
     print("Prompt, rules and saved results unchanged since freezing:", "yes" if unchanged else "NO")
     load_dotenv(ROOT / ".env")
@@ -93,7 +111,7 @@ def check(name):
         records = load()
         states = [lookup(v["account"], v["body"], records)["status"] for v in emails.values()]
         print({s: states.count(s) for s in sorted(set(states))})
-    else:
+    elif name == "batch2":
         try:
             my_labels()
             print("Your labels: complete")
@@ -130,6 +148,11 @@ def collect(name, agent, out):
     if agent is None:
         os.environ["LLM_PROVIDER"] = "anthropic"
         agent = Agent(live=True)
+        if name in OTHER_MODELS:
+            model, into, out_of, settings = OTHER_MODELS[name]
+            agent.model, agent.rates = model, (into, out_of)
+            for key, value in settings.items():
+                setattr(agent, key, value)
     records = load() if name == "orders" else None
     if records is not None:
         agent.prompt = PROMPT + ORDER_NOTE
@@ -206,12 +229,51 @@ def summarise(report, emails, labels):
         print(f"{'model' if key == 'category' else 'baseline'}: {m['correct']}/{len(test)} routed as planned")
 
 
+def compare():
+    """A local page with the saved drafts of each model next to each other. No requests."""
+    runs = {"Haiku 4.5": ROOT / "reports/results.json"}
+    runs.update({OTHER_MODELS[n][0]: ROOT / "experiments" / n / "results.json" for n in OTHER_MODELS})
+    plan, found = read("plan"), {}
+    for title, path in runs.items():
+        if path.exists():
+            report = json.loads(path.read_text(encoding="utf8"))
+            if report.get("complete", True):
+                found[title] = report
+    emails = [k for k in inputs("sonnet")]
+    html = ['<!DOCTYPE html><meta charset="utf-8"><title>Model comparison</title><style>body{font:15px/1.5 system-ui;'
+            'max-width:1200px;margin:24px auto;padding:0 16px}div.r{display:grid;gap:12px;grid-template-columns:'
+            f'repeat({len(found)},1fr)}}div.d{{border:1px solid #ccd;border-radius:8px;padding:10px}}'
+            'b.f{color:#b45309}</style><h1>Same 60 emails, different models</h1><p>']
+    for title, report in found.items():
+        rows = [report["rows"][k] for k in emails]
+        right = sum(r["category"] == plan[r["id"]]["label"] for r in rows)
+        flagged = sum(bool(flags(r["draft"])) for r in rows)
+        cost = report.get("estimated_usd", 0)
+        line = f"{title}: {right}/{len(rows)} routed as planned, {flagged} drafts flagged by the wording rules, USD {cost:.3f}"
+        print(line)
+        html.append(escape(line) + "<br>")
+    body = read("emails")
+    for key in emails:
+        html.append(f"<h3>{key} · {escape(plan[key]['label'])}</h3><p>{escape(body[key]['body'])}</p><div class=r>")
+        for title, report in found.items():
+            row = report["rows"][key]
+            warn = "<br><b class=f>Flagged</b>" if flags(row["draft"]) else ""
+            html.append(f"<div class=d><b>{escape(title)}</b> → {escape(row['category'])}<p>{escape(row['draft'])}</p>{warn}</div>")
+        html.append("</div>")
+    out = ROOT / "study" / "compare.html"
+    out.write_text("".join(html), encoding="utf8")
+    print(out)
+    return out
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("name", choices=["batch2", "orders"])
+    parser.add_argument("name", choices=["batch2", "orders", *OTHER_MODELS, "compare"])
     parser.add_argument("--check", action="store_true", help="free: show what would run")
     args = parser.parse_args()
-    if args.check:
+    if args.name == "compare":
+        compare()
+    elif args.check:
         check(args.name)
     else:
         try:
@@ -219,7 +281,7 @@ if __name__ == "__main__":
         except (URLError, TimeoutError, ConnectionError) as error:  # HTTPError is a URLError
             raise SystemExit(f"Stopped: {error}. Answers received so far are saved; run the same command again. "
                              "(401 means the API key is wrong.)")
-        if report["complete"]:
+        if report["complete"] and args.name not in OTHER_MODELS:
             import build_page
             build_page.main()
             print("README.md and docs/index.html now include this run.")

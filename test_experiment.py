@@ -125,6 +125,27 @@ class RealAgent(unittest.TestCase):
                 self.assertEqual(m["misroutes"], 60 - m["category"]["correct"])
                 self.assertLessEqual(m["misroutes_low_confidence"], m["misroutes_in_queue"])
 
+    def test_other_models_get_their_own_settings_and_can_be_compared(self):
+        sent = []
+
+        def answer(request, timeout):
+            sent.append(json.loads(request.data))
+            reply = dict(category="Order", confidence=.9, reason="r", history="h", draft="d")
+            return BytesIO(json.dumps(dict(usage=dict(input_tokens=100, output_tokens=20), content=[
+                dict(type="thinking", thinking=""), dict(type="text", text=json.dumps(reply))])).encode())
+
+        env = dict(ANTHROPIC_API_KEY="mock", LLM_PROVIDER="anthropic")
+        for name, (model, into, out_of, _) in experiment.OTHER_MODELS.items():
+            sent.clear()
+            with self.subTest(name), TemporaryDirectory() as folder, redirect_stdout(StringIO()), \
+                    patch.dict(os.environ, env), patch("src.agent.load_dotenv"), patch("src.agent.urlopen", answer):
+                done = experiment.run(name, out=Path(folder) / "results.json")
+                self.assertTrue(done["complete"])
+                self.assertEqual((sent[0]["model"], sent[0]["system"]), (model, PROMPT))
+                self.assertAlmostEqual(done["estimated_usd"], (6000 * into + 1200 * out_of) / 1e6)
+        self.assertEqual(sent[0]["thinking"], {"type": "disabled"})
+        self.assertNotIn("effort", sent[0]["output_config"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -46,6 +46,7 @@ class Agent:
     def __init__(self, live=False):
         self.live = live
         self.prompt = PROMPT
+        self.max_tokens, self.effort, self.thinking = 768, None, None
         self.tokens = [0, 0]
         if not live:
             self.cache = json.loads((DATA / "llm_cache/replies.json").read_text(encoding="utf8"))
@@ -83,8 +84,12 @@ class Agent:
         else:
             url = "https://api.anthropic.com/v1/messages"
             headers.update({"x-api-key": self.key, "anthropic-version": "2023-06-01"})
-            body.update(system=self.prompt, max_tokens=768,
+            body.update(system=self.prompt, max_tokens=self.max_tokens,
                         output_config={"format": {"type": "json_schema", "schema": SCHEMA}})
+            if self.effort:
+                body["output_config"]["effort"] = self.effort
+            if self.thinking:
+                body["thinking"] = self.thinking
         req = Request(url, json.dumps(body).encode(), headers)
         for attempt in range(4):
             try:
