@@ -112,6 +112,8 @@ class Agent:
             return json.loads(data["choices"][0]["message"]["content"])
         self.tokens[0] += usage["input_tokens"]
         self.tokens[1] += usage["output_tokens"]
+        if data.get("stop_reason") in ("max_tokens", "refusal"):
+            raise ValueError(f"no usable reply, stop_reason={data['stop_reason']}")
         return json.loads(next(b["text"] for b in data["content"] if b["type"] == "text"))
 
     def cost(self):

@@ -143,8 +143,29 @@ class RealAgent(unittest.TestCase):
                 self.assertTrue(done["complete"])
                 self.assertEqual((sent[0]["model"], sent[0]["system"]), (model, PROMPT))
                 self.assertAlmostEqual(done["estimated_usd"], (6000 * into + 1200 * out_of) / 1e6)
-        self.assertEqual(sent[0]["thinking"], {"type": "disabled"})
-        self.assertNotIn("effort", sent[0]["output_config"])
+                if name == "sonnet":
+                    self.assertNotIn("thinking", sent[0])
+                    self.assertEqual((sent[0]["output_config"]["effort"], sent[0]["max_tokens"]), ("low", 2000))
+                else:
+                    self.assertEqual(sent[0]["thinking"], {"type": "disabled"})
+                    self.assertNotIn("effort", sent[0]["output_config"])
+
+    def test_cut_off_replies_stop_the_run_and_unreadable_progress_is_not_overwritten(self):
+        def cut_off(request, timeout):
+            return BytesIO(json.dumps(dict(stop_reason="max_tokens", content=[],
+                                           usage=dict(input_tokens=100, output_tokens=2000))).encode())
+
+        env = dict(ANTHROPIC_API_KEY="mock", LLM_PROVIDER="anthropic")
+        with TemporaryDirectory() as folder, redirect_stdout(StringIO()), patch.dict(os.environ, env), \
+                patch("src.agent.load_dotenv"), patch("src.agent.urlopen", cut_off):
+            out = Path(folder) / "results.json"
+            done = experiment.run("sonnet", out=out)
+            self.assertEqual(len(done["failures"]), 3)
+            self.assertIn("max_tokens", done["failures"][0]["error"])
+            self.assertEqual(done["tokens"], [300, 6000])
+            out.write_text("half a fi", encoding="utf8")
+            with self.assertRaises(SystemExit):
+                experiment.run("sonnet", out=out)
 
 
 if __name__ == "__main__":

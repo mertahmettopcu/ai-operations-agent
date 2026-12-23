@@ -32,7 +32,7 @@ BATCH = ROOT / "study" / "batch2"
 # name: model, USD per million input and output tokens, request settings
 OTHER_MODELS = {
     # Sonnet 5.6 always thinks and the thinking counts toward max_tokens.
-    "sonnet": ("claude-sonnet-5-6", 2.0, 10.0, dict(max_tokens=4000, effort="low")),
+    "sonnet": ("claude-sonnet-5-6", 2.0, 10.0, dict(max_tokens=2000, effort="low")),
     # Thinking off, like the reviewed Haiku 4.5 run.
     "haiku55": ("claude-haiku-5-5", 0.1, 0.5, dict(thinking={"type": "disabled"})),
 }
@@ -87,7 +87,10 @@ def saved_progress(out):
         try:
             found.append(json.loads(path.read_text(encoding="utf8")))
         except (OSError, ValueError):
-            pass
+            if path.exists():
+                print(f"Warning: {path.name} cannot be read.")
+    if not found and (out.exists() or out.with_suffix(".part").exists()):
+        raise SystemExit(f"Saved answers in {out.parent} cannot be read. Do not delete them; ask for help first.")
     return max(found, key=lambda r: len(r["rows"]), default=None)
 
 
@@ -102,7 +105,8 @@ def check(name):
     print(f"{name}: {left} of {len(emails)} requests still to send, model {model}")
     print(f"Rough cost: USD {saved['estimated_usd'] * price * left / 60:.2f}")
     if name == "sonnet":
-        print("Thinking is billed too, so it can cost about twice that.")
+        ceiling = left * OTHER_MODELS[name][3]["max_tokens"] * OTHER_MODELS[name][2] / 1_000_000
+        print(f"Thinking is billed too. Even if every reply used the full limit, output would be at most USD {ceiling:.2f}.")
     unchanged = frozen.current() == json.loads((ROOT / "frozen.json").read_text(encoding="utf8"))
     print("Prompt, rules and saved results unchanged since freezing:", "yes" if unchanged else "NO")
     load_dotenv(ROOT / ".env")
@@ -168,7 +172,7 @@ def collect(name, agent, out):
                 return part.replace(out)
             except PermissionError:  # an antivirus or editor holds the file for a moment
                 time.sleep(1)
-        print(f"Could not rename {part}; it is kept and will be read next time.")
+        raise SystemExit(f"Could not rename {part}. Your answers are in it; close what has it open and run again.")
 
     save()  # fail here, before paying, if the folder cannot be written
     in_a_row = 0
@@ -235,8 +239,8 @@ def compare():
     runs.update({OTHER_MODELS[n][0]: ROOT / "experiments" / n / "results.json" for n in OTHER_MODELS})
     plan, found = read("plan"), {}
     for title, path in runs.items():
-        if path.exists():
-            report = json.loads(path.read_text(encoding="utf8"))
+        report = saved_progress(path)
+        if report:
             if report.get("complete", True):
                 found[title] = report
     emails = [k for k in inputs("sonnet")]
