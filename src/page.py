@@ -57,11 +57,12 @@ def payload():
             "n": len(plan),
         }
 
-    lookups = []
+    lookups, lookup_correct = [], None
     path = ROOT / "experiments" / "orders" / "results.json"
     if path.exists():
         extra = json.loads(path.read_text(encoding="utf8"))
         if extra.get("complete"):
+            lookup_correct = extra["metrics"]["category"]["correct"]
             for key, row in extra["rows"].items():
                 if key in run["rows"] and "draft" in row:
                     lookups.append({"id": key, "lookup": row["lookup"], "after": row["draft"],
@@ -74,7 +75,7 @@ def payload():
         "saved": m.get("saved"), "manual": m.get("manual"), "assisted": m.get("assisted"),
         "handoff": m.get("handoff"), "closer": m.get("closer"), "cost": run.get("estimated_usd"),
         "emails": run.get("emails"), "accounts": run.get("accounts"),
-        "review": review, "review_ids": review_ids, "agreement": labels, "lookups": lookups, "batch2": second_batch(),
+        "review": review, "review_ids": review_ids, "agreement": labels, "lookups": lookups, "lookupCorrect": lookup_correct, "batch2": second_batch(),
     }
 
 

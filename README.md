@@ -134,7 +134,7 @@ Subtract assisted time, the average handoff penalty and the average closer look 
 The figures above do not depend on these.
 
 - **A second synthetic batch.** [60 new emails](study/batch2/emails.csv), written by a different AI from the category definitions alone, with queues [assigned before writing](study/batch2/plan.csv). The prompt, review rules and threshold are fingerprinted in [frozen.json](frozen.json). **Run once:** the model routed 58/60 as assigned and the baseline 44/60. Claude Haiku, a small model related to the one tested, labelled them and I reviewed each label, both without seeing the assigned queues; the reviewed labels matched the assigned queues on 60/60. Of 2 misrouted emails, 1 fell below the confidence threshold and 1 reached the review queue, which held 11 emails.
-- **Order lookup.** A read-only lookup over [synthetic order records](data/orders.csv) that returns one customer's record or says why it cannot. `python experiment.py orders` drafts the 60 test emails again with that result, and the demo then shows both drafts side by side.
+- **Order lookup.** A read-only lookup over [synthetic order records](data/orders.csv) that returns one customer's record or says why it cannot. Run once on the 60 test emails: drafts were written again with that result and the demo shows both side by side. Routing fell from 58/60 to 55/60 with the changed prompt, and the drafts have not been scored.
 - **Human judgement.** `python study.py rate` builds a page for judging drafts without seeing what the rules flagged, and `python study.py timer` one for timing replies by hand and with the assistant.
 
 ## Limitations and next steps

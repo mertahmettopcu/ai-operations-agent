@@ -611,12 +611,12 @@ folders(); list(true);
     </div>`;
   const B = D.batch2;
   if (B) $("#results").insertAdjacentHTML("beforeend", `<div class="card"><h3>Second batch, run once</h3>
-    <p>${B.test} new synthetic emails, with the prompt, rules and threshold unchanged. The model routed ${B.category.correct} as assigned, the baseline ${B.baseline.correct}. Of ${B.misroutes} misrouted emails, ${B.misroutes_in_queue} were in the review queue of ${B.review_queue}.</p></div>`);
+    <p>${B.test} new synthetic emails, with the prompt, rules and threshold unchanged. The model routed ${B.category.correct} as assigned, the baseline ${B.baseline.correct}. Of ${B.misroutes} misrouted emails, the review queue of ${B.review_queue} caught ${B.misroutes_in_queue}.</p></div>`);
   const L2 = D.lookups || [];
   if (L2.length) {
     const count = s => L2.filter(x => x.lookup.status === s).length;
     $("#results").insertAdjacentHTML("beforeend", `<div class="card"><h3>With order lookup</h3>
-      <p>A second run gave the model the result of a read-only order lookup next to each email. The order records are synthetic, and that run's prompt also told the model to use only the record's facts and, without one, not to say anything was done. Lookup found a record for ${count("found")} of ${L2.length} emails; ${count("no_reference")} name no reference the lookup recognises, ${count("not_found")} name one that is not on file and ${count("ambiguous")} are ambiguous. The drafts below are shown side by side; they have not been scored.</p>
+      <p>A second run gave the model the result of a read-only order lookup next to each email. The order records are synthetic, and that run's prompt also told the model to use only the record's facts and, without one, not to say anything was done. Lookup found a record for ${count("found")} of ${L2.length} emails; ${count("no_reference")} have no reference the lookup recognises, ${count("not_found")} has a reference that is not on file and ${count("ambiguous")} is ambiguous. Routing in this run was ${D.lookupCorrect} of ${L2.length}, compared with ${D.llm.correct} without lookup. The drafts below are shown side by side; they have not been scored.</p>
       ${L2.filter(x => x.lookup.status !== "no_reference").map(x => `<div class="fail"><div class="id">${x.id} · ${esc(x.lookup.status.replace("_"," "))}</div><div class="q">“${esc(x.email)}”</div><div class="w"><b>Without lookup:</b> ${esc(x.before)}</div><div class="w"><b>With lookup:</b> ${esc(x.after)}</div></div>`).join("")}</div>`);
   }
 })();
