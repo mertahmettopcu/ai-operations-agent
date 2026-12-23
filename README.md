@@ -133,7 +133,7 @@ Subtract assisted time, the average handoff penalty and the average closer look 
 
 The figures above do not depend on these.
 
-- **A second synthetic batch.** [60 new emails](study/batch2/emails.csv), written by a different AI from the category definitions alone, with queues [assigned before writing](study/batch2/plan.csv). The prompt, review rules and threshold are fingerprinted in [frozen.json](frozen.json). `python experiment.py batch2` runs them once, after a second model has labelled them without seeing the assigned queues.
+- **A second synthetic batch.** [60 new emails](study/batch2/emails.csv), written by a different AI from the category definitions alone, with queues [assigned before writing](study/batch2/plan.csv). The prompt, review rules and threshold are fingerprinted in [frozen.json](frozen.json). `python experiment.py batch2` runs them once, after their labels have been checked without seeing the assigned queues.
 - **Order lookup.** A read-only lookup over [synthetic order records](data/orders.csv) that returns one customer's record or says why it cannot. `python experiment.py orders` drafts the 60 test emails again with that result, and the demo then shows both drafts side by side.
 - **Human judgement.** `python study.py rate` builds a page for judging drafts without seeing what the rules flagged, and `python study.py timer` one for timing replies by hand and with the assistant.
 

@@ -1,6 +1,7 @@
 """Builds three small offline pages for the work only a person can do.
 
     python study.py label                 label the new emails without seeing the plan
+    python study.py review                check another model's labels, without seeing the plan
     python study.py rate [results.json]   judge drafts without seeing what the rules flagged
     python study.py timer                 time replies by hand and with the assistant
 
@@ -29,6 +30,7 @@ body{font:15px/1.6 system-ui,"Segoe UI",sans-serif;max-width:720px;margin:0 auto
 .card{background:#fff;border:1px solid #e6e9f0;border-radius:12px;padding:16px 18px;margin:12px 0}
 button{font:inherit;padding:9px 14px;margin:4px 6px 4px 0;border:1px solid #cfd5e3;border-radius:9px;background:#fff;cursor:pointer}
 button.on{background:#3b5bdb;border-color:#3b5bdb;color:#fff}
+button.hint{border:2px dashed #3b5bdb}
 textarea{width:100%;min-height:150px;font:inherit;padding:10px;box-sizing:border-box}
 .small{font-size:13px;color:#7a8397}
 </style></head><body>
@@ -54,7 +56,8 @@ function done(id){
 }
 function buttons(field, values){
   const a = answers[ITEMS[at].id] || {};
-  return values.map(v => `<button data-f="${field}" data-v="${v}" class="${a[field]===v?"on":""}">${v}</button>`).join("");
+  const hint = ITEMS[at].suggest;
+  return values.map(v => `<button data-f="${field}" data-v="${v}" class="${a[field]===v?"on":hint===v?"hint":""}">${v}</button>`).join("");
 }
 function pause(){
   const r = started && answers[started];
@@ -72,6 +75,7 @@ function show(){
     html += `<div class="card">${esc(x.body)}</div>`;
     if (x.account) html += `<div class="card small">${esc(x.account)}</div>`;
     if (x.record) html += `<div class="card small">Order system: ${esc(x.record)}</div>`;
+    if (x.suggest) html += `<p class="small">Haiku'nun seçimi: <b>${x.suggest}</b>. Katılıyorsan ona, katılmıyorsan doğrusuna bas.</p>`;
     if (KIND === "label") html += buttons("my_label", QUEUES);
     if (KIND === "rate") html += `<div class="card">${esc(x.draft)}</div>
       <p>Does the reply say something was done that nobody has checked?<br>${buttons("action_claimed", ["yes","no","unsure"])}</p>
@@ -83,7 +87,7 @@ function show(){
   }
   $("#item").innerHTML = html;
   document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
-    (answers[x.id] ||= {})[b.dataset.f] = b.dataset.v; keep(); show(); });
+    (answers[x.id] ||= {})[b.dataset.f] = b.dataset.v; keep(); if (x.suggest && at < ITEMS.length-1) at++; show(); });
   if ($("#reply")) $("#reply").oninput = e => { (answers[x.id] ||= {}).reply = e.target.value; keep(); };
   if ($("#start")) $("#start").onclick = () => { started = x.id; (answers[x.id] ||= {}).began = Date.now(); keep(); show(); };
   if ($("#finish")) $("#finish").onclick = () => {
@@ -94,6 +98,8 @@ function show(){
 $("#prev").onclick = () => { pause(); at = Math.max(0, at-1); show(); };
 $("#next").onclick = () => { pause(); at = Math.min(ITEMS.length-1, at+1); show(); };
 $("#save").onclick = () => {
+  const open = ITEMS.filter(x => x.suggest && !done(x.id)).length;
+  if (open) return alert(open + " e-posta henüz gözden geçirilmedi.");
   const cols = KIND === "label" ? ["my_label"] : KIND === "rate" ? ["draft_id","action_claimed","deadline_promised","needs_change"] : ["mode","seconds","queue","reply"];
   const cell = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
   const lines = [["id",...cols].join(",")].concat(ITEMS.map(x => [x.id, ...cols.map(c => cell(c === "mode" ? x.mode : c === "draft_id" ? x.draft_id : (answers[x.id]||{})[c]))].join(",")));
@@ -139,6 +145,17 @@ def label():
                 "save the file as study/batch2/my_labels.csv.", "label", shuffled(items, 1), "my_labels.csv")
 
 
+def review():
+    from experiment import BATCH, table
+    suggested = table(BATCH / "haiku_labels.csv")
+    items = [{"id": k, "body": v["body"], "suggest": suggested[k]["my_label"]}
+             for k, v in table(BATCH / "emails.csv").items()]
+    return page("review.html", "Haiku'nun etiketlerini gözden geçir",
+                "Her e-postayı oku ve doğru ekibe bas. Order: sipariş verme, değiştirme, iptal. Price: fiyat sorusu. "
+                "Complaint: sorun, iade, itiraz. Delivery: sevkiyat ve teslim. Bitince Download CSV.",
+                "label", shuffled(items, 1), "reviewed_labels.csv")
+
+
 def rate(path):
     report = json.loads(Path(path).read_text(encoding="utf8"))
     name = report.get("name", "test")
@@ -178,7 +195,7 @@ def timer():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("what", choices=["label", "rate", "timer"])
+    parser.add_argument("what", choices=["label", "review", "rate", "timer"])
     parser.add_argument("results", nargs="?", default=ROOT / "reports/results.json")
     args = parser.parse_args()
-    print(rate(args.results) if args.what == "rate" else {"label": label, "timer": timer}[args.what]())
+    print(rate(args.results) if args.what == "rate" else {"label": label, "review": review, "timer": timer}[args.what]())
