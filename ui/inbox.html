@@ -277,7 +277,7 @@ table.simple td:last-child{text-align:right;font-weight:600;color:var(--ink);fon
     <div class="flow">
       <div class="step"><div class="n">1</div><h4>Email arrives</h4><p>A buyer writes in, often briefly, with typos or two requests in one message.</p></div>
       <div class="step"><div class="n">2</div><h4>Context is added</h4><p>The agent looks up the account: order cadence, order count and past claims.</p></div>
-      <div class="step"><div class="n">3</div><h4>LLM routes and drafts</h4><p>Claude returns the queue, a confidence, the reason, an internal summary and a reply draft as validated JSON.</p></div>
+      <div class="step"><div class="n">3</div><h4>AI routes and drafts</h4><p>Claude returns the queue, a confidence, the reason, an internal summary and a reply draft.</p></div>
       <div class="step"><div class="n">4</div><h4>A person approves</h4><p>Staff review the queue and edit the draft. Nothing is sent automatically.</p></div>
     </div>
     <div class="two">
@@ -288,8 +288,8 @@ table.simple td:last-child{text-align:right;font-weight:600;color:var(--ink);fon
         <li>The same pattern fits any shared mailbox: customer service, procurement, HR, finance.</li></ul></div>
       <div class="card"><h3>What makes the results credible</h3><ul>
         <li>Tested on 60 emails the model had not seen.</li>
-        <li>Test labels checked by a blind relabel by the author (Cohen's κ shown in Results).</li>
-        <li>Draft quality scored by a human with a written rubric, not by the model itself.</li>
+        <li>I sorted the test emails myself without seeing the planned answers.</li>
+        <li>Draft quality scored by a human against written criteria, not by the model itself.</li>
         <li>Failure cases are shown, not hidden.</li></ul></div>
     </div>
     <p class="note">All companies, emails and accounts are synthetic. The demo shows saved output from one live model run, so it makes no API calls and sends no email.</p>
@@ -358,7 +358,7 @@ const n = D.rows.length;
 const kp = [
   [pct(D.llm.accuracy), "Routed to the right team", `${D.llm.correct} of ${n} unseen emails.`],
   [D.saved ? "~" + Math.round(D.saved) + "s" : "—", "Saved per email", "Planning estimate, including extra checks on risky emails. Not yet measured in a live team."],
-  [D.review.length ? (D.review.flat().reduce((a,b)=>a+b,0)/(D.review.length*4)).toFixed(1) + "/5" : "—", "Human-rated draft quality", `${D.review.length || 0} drafts scored on intent, grounding, clarity and next step.`],
+  [D.review.length ? (D.review.flat().reduce((a,b)=>a+b,0)/(D.review.length*4)).toFixed(1) + "/5" : "—", "Human-rated draft quality", `${D.review.length || 0} drafts scored on understanding, facts, clarity and next step.`],
   [D.cost != null ? "$" + D.cost.toFixed(2) : "—", "Model cost for the full test", `${n} emails including summaries and drafts.`],
 ];
 $("#kpis").innerHTML = kp.map(k=>`<div class="kpi"><div class="v">${k[0]}</div><div class="l">${k[1]}</div><div class="s">${k[2]}</div></div>`).join("");
@@ -411,7 +411,7 @@ function read(){
       <div class="cp-cell"><div class="lbl">Route to</div>
         <div class="route">${chip(r.category)}<span style="font-weight:600">${r.category} team</span></div>
         <div class="bar"><i style="width:${r.confidence*100}%;background:${c}"></i></div>
-        <div class="small"><b>${Math.round(r.confidence*100)}% confidence</b> (uncalibrated). ${esc(r.reason)}</div></div>
+        <div class="small"><b>${Math.round(r.confidence*100)}% confidence</b> (the model's own estimate). ${esc(r.reason)}</div></div>
       <div class="cp-cell"><div class="lbl">Customer snapshot <span class="lock">Internal only</span></div>
         <div class="stats"><div class="stat"><div class="v">${r.orders ?? "–"}</div><div class="k">prior orders</div></div>
           <div class="stat"><div class="v">${r.claims ?? "–"}</div><div class="k">prior claims</div></div>
@@ -538,18 +538,10 @@ folders(); list(true);
   const perCat = (m,i) => m.matrix[i][i] / m.matrix[i].reduce((a,b)=>a+b,0);
   const bars = L.map((l,i)=>`
     <div class="cmp-row"><span>${l}</span><div class="track"><i style="width:${perCat(D.llm,i)*100}%;background:var(--brand)"></i></div><span class="val">${pct(perCat(D.llm,i))}</span></div>`).join("");
-  const mx = (m, col) => { const max = Math.max(...m.matrix.flat());
-    return `<table class="mx"><tr><th></th>${L.map(l=>`<th>${l.slice(0,5)}</th>`).join("")}</tr>` +
-      m.matrix.map((row,i)=>`<tr><th class="r">${L[i]}</th>${row.map((v,j)=>`<td style="background:${v?`rgba(${col},${0.12+0.78*v/max})`:"#f6f7fa"};color:${v/max>.5?"#fff":"var(--ink)"}">${v}</td>`).join("")}</tr>`).join("") + `</table>`; };
-  const crit = ["Intent","Grounding","Clarity","Next step"];
+  const crit = ["Understood the request","Sticks to the facts","Clear","Says what happens next"];
   const avg = k => D.review.length ? D.review.reduce((a,r)=>a+r[k],0)/D.review.length : null;
   const rev = D.review.length ? crit.map((c,k)=>`<div class="cmp-row"><span>${c}</span><div class="track"><i style="width:${avg(k)/5*100}%;background:var(--price)"></i></div><span class="val">${avg(k).toFixed(1)}</span></div>`).join("") : `<p>No human scores yet.</p>`;
   const A = D.agreement;
-  const prf = (m,i) => { const tp=m.matrix[i][i], row=m.matrix[i].reduce((a,b)=>a+b,0), col=m.matrix.reduce((a,r)=>a+r[i],0);
-    const p=col?tp/col:0, r=row?tp/row:0; return [p,r,(p+r)?2*p*r/(p+r):0]; };
-  const f1 = x => (x*100).toFixed(1)+"%";
-  const prfTable = `<table class="prf"><tr><th>Queue</th><th>Precision</th><th>Recall</th><th>F1</th></tr>` +
-    L.map((l,i)=>{const a=prf(D.llm,i); return `<tr><td>${chip(l)}</td><td>${f1(a[0])}</td><td>${f1(a[1])}</td><td><b>${f1(a[2])}</b></td></tr>`;}).join("") + `</table>`;
   const low = D.rows.filter(r=>r.confidence<0.8), lowMiss = low.filter(r=>r.category!==r.expected).length;
   const miss = D.rows.filter(r=>r.category!==r.expected).length;
   const flagged = D.rows.filter(r=>r.flags.length);
@@ -576,35 +568,31 @@ folders(); list(true);
     <h1>How well does it work?</h1>
     <div class="sub">${D.live ? "One live run of Claude Haiku 4.5" : "Provisional replay"} on ${n} unseen test emails.</div>
     <div class="grid2">
-      <div class="card"><div class="lbl">Agent accuracy</div><div class="big" style="color:var(--brand)">${pct(D.llm.accuracy)}</div><p>${D.llm.correct}/${n} routed to the intended team</p></div>
-      <div class="card"><div class="lbl">Blind relabel by the author</div><div class="big">${A ? pct(A.plan/A.n) : "—"}</div><p>${A ? `I relabeled all ${A.n} emails without seeing the original labels and agreed on ${A.plan} (κ ${A.kappa.toFixed(2)}). The agent matched ${A.llm}/${A.n} of my labels.` : "Not available"}</p></div>
+      <div class="card"><div class="lbl">Sent to the right team</div><div class="big" style="color:var(--brand)">${pct(D.llm.accuracy)}</div><p>${D.llm.correct}/${n} emails the model had not seen</p></div>
+      <div class="card"><div class="lbl">My own check of the answers</div><div class="big">${A ? pct(A.plan/A.n) : "—"}</div><p>${A ? `I sorted all ${A.n} emails myself without seeing the planned answers and agreed with ${A.plan}. The model matched my choice on ${A.llm}.` : "Not available"}</p></div>
     </div>
     <div class="grid2">
-      <div class="card"><h3>Recall by queue</h3><p style="margin:-6px 0 10px">Share of each queue's emails that reached it.</p>${bars}</div>
-      <div class="card"><h3>Draft quality, rated by a person</h3><p style="margin-bottom:6px">${D.review.length} drafts, 1–5 per criterion, written rubric.</p>${rev}</div>
+      <div class="card"><h3>Correct by team</h3><p style="margin:-6px 0 10px">Of the emails meant for each team, the share that reached it.</p>${bars}</div>
+      <div class="card"><h3>Draft quality, rated by a person</h3><p style="margin-bottom:6px">${D.review.length} drafts, scored 1–5 against written criteria.</p>${rev}</div>
     </div>
-    <div class="callout"><b>Key finding: routing confidence does not vouch for the draft.</b>
-      <p>E247 and E263 were routed correctly with 95% confidence, yet both drafts told the customer something had been done before anyone had checked. In a real operation that can cost more than a wrong queue. So the review policy uses two separate signals: low routing confidence, and risky wording in the draft.</p></div>
+    <div class="callout"><b>Key finding: a confident routing does not mean a safe reply.</b>
+      <p>E247 and E263 were routed correctly with 95% confidence, yet both drafts told the customer something had been done before anyone had checked. In a real operation that can cost more than a wrong queue. So the review policy uses two separate checks: an unsure routing, and risky wording in the draft.</p></div>
     <div class="grid2">
-      <div class="card"><h3>Signal 1 · Low routing confidence</h3>
+      <div class="card"><h3>Check 1 · The model is unsure</h3>
         <div class="big">${low.length}<span style="font-size:16px;color:var(--ink3);font-weight:600"> / ${n} emails</span></div>
         <p>had confidence below 80% (${pct(low.length/n)} of the inbox). They included <b>${lowMiss} of the ${miss}</b> routing errors.</p>
-        <p class="note">Exploratory. I chose the 80% cut-off after seeing these results, and two errors is a very small sample (95% interval for the catch rate: 16–100%). It needs checking on new emails before it becomes a rule.</p></div>
-      <div class="card"><h3>Signal 2 · Risky wording in the draft</h3>
+        <p class="note">Early finding. I chose the 80% cut-off after seeing these results, and two errors are far too few to say how often it works.</p></div>
+      <div class="card"><h3>Check 2 · Risky wording in the draft</h3>
         <div class="big">${flagged.length}<span style="font-size:16px;color:var(--ink3);font-weight:600"> / ${n} drafts</span></div>
-        <p>were flagged by a simple rule check: the draft states an action as done or promises a deadline. Of the ${Object.keys(ridx).length} drafts I scored, it flagged <b>${caught.length} of the ${marked.length}</b> I marked down on grounding (${caught.join(", ")}) and ${falseA.length} of the ${clean.length} I rated 5.</p>
-        <p class="note">Exploratory. I wrote the rules after reading these drafts. ${marked.filter(id=>!caught.includes(id)).join(", ")} was marked down for a different reason the rules do not look for. The rules also miss softer promises such as “We'll hold these” (E286).</p></div>
-    </div>
-    <div class="grid2">
-      <div class="card"><h3>Precision, recall and F1 by queue</h3>${prfTable}<p class="note">Precision: of the emails sent to a queue, how many belonged there. Recall: of the emails that belonged to a queue, how many reached it.</p></div>
-      <div class="card"><h3>Agent: intended (rows) vs routed (columns)</h3>${mx(D.llm,"59,91,219")}</div>
+        <p>were flagged by a simple rule check: the draft states an action as done or promises a deadline. Of the ${Object.keys(ridx).length} drafts I scored, it flagged <b>${caught.length} of the ${marked.length}</b> I marked down for not sticking to the facts (${caught.join(", ")}) and ${falseA.length} of the ${clean.length} I rated 5.</p>
+        <p class="note">Early finding. I wrote the rules after reading these drafts. ${marked.filter(id=>!caught.includes(id)).join(", ")} was marked down for a different reason the rules do not look for. The rules also miss softer promises such as “We'll hold these” (E286).</p></div>
     </div>
     <div class="grid2">
       <div class="card"><h3>Where it went wrong</h3><p>These are the cases a reviewer must catch. They shape the rule that a person approves every reply.</p>${fails.map(f=>`<div class="fail"><div class="id">${f[0]} · ${f[2]==="draft"?"DRAFT ISSUE":"ROUTING MISS"}</div><div class="q">“${esc(byId[f[0]].body)}”</div><div class="w">${f[1]}</div></div>`).join("")}</div>
       <div class="card"><h3>Time saving: the assumptions</h3><p style="margin-bottom:8px">A planning scenario, not a measurement. Measure handling time and transfers before changing staffing.</p>
         <table class="simple">${s.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join("")}</table>
-        <h3 style="margin-top:22px">Limits</h3><ul><li>Synthetic emails and accounts; one model run.</li><li>Confidence is not calibrated.</li><li>One human reviewer for drafts and labels.</li><li>Review thresholds and rules were set on the same 60 emails.</li></ul>
-        <h3 style="margin-top:22px">Next step</h3><p>Freeze the threshold and rules, then test on a new batch of emails labelled before the run.</p></div>
+        <h3 style="margin-top:22px">Limits</h3><ul><li>The emails and customer accounts are made up.</li><li>The confidence figure is the model's own estimate, not a measured probability.</li><li>One human reviewer for drafts and labels.</li><li>Review thresholds and rules were set on the same 60 emails.</li></ul>
+        <h3 style="margin-top:22px">Next step</h3><p>Try it on real customer emails, checked by someone other than me.</p></div>
     </div>`;
   const B = D.batch2;
   if (B) $("#results").insertAdjacentHTML("beforeend", `<div class="card"><h3>Second batch, run once</h3>
@@ -636,28 +624,28 @@ folders(); list(true);
     <div class="mgr-h"><h2>Workload and risk</h2><span class="tag-data">From the test run</span></div>
     <div class="kv">
       <div class="card"><div class="v">${n}</div><div class="k">Emails in the inbox</div><div class="d">Synthetic test set, one day's worth for a small team.</div></div>
-      <div class="card"><div class="v">${extra.length}</div><div class="k">Need a closer look</div><div class="d">Low routing confidence or a draft that commits to something (${Math.round(extra.length/n*100)}% of the inbox).</div></div>
+      <div class="card"><div class="v">${extra.length}</div><div class="k">Need a closer look</div><div class="d">The model is unsure, or the draft commits to something (${Math.round(extra.length/n*100)}% of the inbox).</div></div>
       <div class="card"><div class="v">${flagged.length}</div><div class="k">Drafts to verify</div><div class="d">State an action as done or promise a deadline.</div></div>
-      <div class="card"><div class="v">${errs.length}</div><div class="k">Routing errors</div><div class="d">${errs.map(e=>e.id).join(", ")}. Both sat in the low-confidence group.</div></div>
+      <div class="card"><div class="v">${errs.length}</div><div class="k">Routing errors</div><div class="d">${errs.map(e=>e.id).join(", ")}. In both, the model was unsure.</div></div>
     </div>
     <div class="card"><h3>Queue load</h3>
       <div class="stack">${L.map(l=>`<i style="width:${cnt(l)/n*100}%;background:${COL[l][0]}"></i>`).join("")}</div>
       <div class="legend">${L.map(l=>`<span><i style="background:${COL[l][0]}"></i>${l} · ${cnt(l)}</span>`).join("")}</div>
       <p class="note" style="margin-top:8px">Staff each queue to its share of volume, and give the review queue to the most experienced person: it holds the hard cases.</p></div>
 
-    <div class="mgr-h"><h2>Explore review thresholds</h2><span class="tag-hist">Historical, 60 emails</span></div>
+    <div class="mgr-h"><h2>When should a person look first?</h2><span class="tag-hist">Historical, 60 emails</span></div>
     <div class="grid2">
       <div class="card"><h3>Send emails below this confidence to review first</h3>
         <input type="range" class="slider" id="th" min="0.70" max="0.96" step="0.01" value="0.80">
         <div class="ticks"><span>70%</span><span>80%</span><span>90%</span><span>96%</span></div>
         <div class="out" style="margin-top:16px">
-          <div><div class="v" id="thV"></div><div class="k">Threshold</div></div>
+          <div><div class="v" id="thV"></div><div class="k">Confidence line</div></div>
           <div><div class="v" id="thN"></div><div class="k">Emails sent to review first</div></div>
           <div class="hl"><div class="v" id="thC"></div><div class="k">Routing errors in that group</div></div>
           <div><div class="v" id="thM"></div><div class="k">Routing errors missed</div></div>
         </div></div>
       <div class="card"><h3>How to read this</h3>
-        <p>Raising the threshold sends more emails to the review queue. In this run, every routing error had confidence of 75% or lower, so any threshold above that catches both, and the cost is extra review work.</p>
+        <p>Raising the line sends more emails to the review queue. In this run, every routing error had confidence of 75% or lower, so any line above that catches both, and the cost is extra review work.</p>
         <p class="note">This uses the same 60 emails reviewed during development. It shows a historical trade-off and does not estimate future performance. Draft risks are not covered here: E247 and E263 had 95% confidence, which is why the draft check runs separately.</p></div>
     </div>
 
@@ -687,7 +675,7 @@ folders(); list(true);
           <div><div class="v" id="oF"></div><div class="k">Capacity equivalent (people)</div></div>
           <div><div class="v" id="oP"></div><div class="k">Potential value of released time</div></div>
           <div><div class="v" id="oA"></div><div class="k">Model cost</div></div>
-          <div class="hl" style="grid-column:1/3"><div class="v" id="oN"></div><div class="k">Realizable net value: time actually put to use, minus model cost</div></div>
+          <div class="hl" style="grid-column:1/3"><div class="v" id="oN"></div><div class="k">What is left over: time actually put to use, minus model cost</div></div>
         </div>
         <p class="note">Released hours are not automatic savings. They become value only if the team uses them: more volume without hiring, less overtime, or time for harder cases. Hosting, integration and maintenance costs are not included. Measure real handling times before making staffing decisions.</p></div>
     </div>`;
