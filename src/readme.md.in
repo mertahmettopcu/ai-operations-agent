@@ -2,7 +2,9 @@
 
 **[Live demo](https://mertahmettopcu.github.io/ai-operations-agent/)** · runs on saved results from the live evaluation, no API calls.
 
-[![Watch: Nina works five emails, start to finish (1.5 minutes, with sound)](docs/howto.png)](docs/howto.mp4)
+**[Write your own email](https://ai-operations-agent-zj6.streamlit.app/)** in the Streamlit app: the model reads it live (5 per visit, 200 a day across all visitors). Those emails are not part of the evaluation.
+
+[![Watch: Nina works five emails, start to finish (under 2 minutes, with sound)](docs/howto.png)](docs/howto.mp4)
 
 The narration is a synthetic voice (Kokoro). Nina, Alex and the companies are fictional.
 

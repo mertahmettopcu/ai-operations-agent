@@ -48,6 +48,7 @@ class Agent:
         self.prompt = PROMPT
         self.max_tokens, self.effort, self.thinking = 768, None, None
         self.tokens = [0, 0]
+        self.attempts = 4
         if not live:
             self.cache = json.loads((DATA / "llm_cache/replies.json").read_text(encoding="utf8"))
             self.source = PROVISIONAL
@@ -94,18 +95,18 @@ class Agent:
             if self.thinking:
                 body["thinking"] = self.thinking
         req = Request(url, json.dumps(body).encode(), headers)
-        for attempt in range(4):
+        for attempt in range(self.attempts):
             try:
                 with urlopen(req, timeout=90) as resp:
                     data = json.load(resp)
                 break
             except HTTPError as err:
-                if attempt == 3 or err.code not in (429, 500, 502, 503, 529):
+                if attempt == self.attempts - 1 or err.code not in (429, 500, 502, 503, 529):
                     raise
                 time.sleep(5 * 2 ** attempt)
             except (TimeoutError, URLError, ConnectionError):
                 # Network hiccup or slow response: wait and try again.
-                if attempt == 3:
+                if attempt == self.attempts - 1:
                     raise
                 time.sleep(5 * 2 ** attempt)
         usage = data["usage"]

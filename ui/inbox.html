@@ -74,6 +74,14 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .folder .c{margin-left:auto;font-size:12px;color:var(--ink3);font-weight:600}
 .folder.on .c{color:var(--brand)}
 .dot{width:9px;height:9px;border-radius:3px;flex-shrink:0}
+.write{margin-top:8px;width:100%;justify-content:center;text-align:center}
+.compose textarea{min-height:170px}
+.senders{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-bottom:12px}
+.sender{display:flex;flex-direction:column;gap:2px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:12px;color:var(--ink3);line-height:1.4}
+.sender b{font-size:13px;color:var(--ink)}
+.sender:hover{border-color:var(--brand)}
+.sender.on{border-color:var(--brand);background:var(--brand2);box-shadow:0 0 0 1px var(--brand)}
+.sender.on b{color:var(--brand)}
 .rail-foot{margin:22px 8px 0;padding:12px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:12px;color:var(--ink2);line-height:1.5}
 .rail-foot b{color:var(--ink)}
 .list{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
@@ -278,7 +286,7 @@ details.eval p{margin-top:8px}
       <p class="note" id="srcNote" style="font-size:12.5px;margin:10px 0 0"></p>
     </div>
     <div class="kpis" id="kpis"></div>
-    <div class="howto"><div class="sec-title">Watch: five emails, start to finish (1.5 minutes, with sound)</div>
+    <div class="howto"><div class="sec-title">Watch: five emails, start to finish (under 2 minutes, with sound)</div>
       <video controls preload="none" playsinline poster="howto.png" src="howto.mp4" onerror="this.closest('.howto').remove()"></video></div>
     <div class="sec-title">How it works</div>
     <div class="flow">
@@ -299,7 +307,7 @@ details.eval p{margin-top:8px}
         <li>A second set of 60 new emails was run after the model was chosen.</li>
         <li>Failure cases are shown, not hidden.</li></ul></div>
     </div>
-    <p class="note">All companies, emails and accounts are synthetic. The 60 test emails are split evenly across four teams to test routing; a real inbox would not be. The demo shows saved output from one live model run, so it makes no API calls and sends no email.</p>
+    <p class="note" id="ovNote">All companies, emails and accounts are synthetic. The 60 test emails are split evenly across four teams to test routing; a real inbox would not be. The demo shows saved output from one live model run, so it makes no API calls and sends no email.</p>
   </div></div></section>
 
   <!-- INBOX -->
@@ -315,7 +323,8 @@ details.eval p{margin-top:8px}
     </aside>
     <div class="list">
       <div class="list-head"><div class="t" id="listTitle">All messages</div>
-        <div class="search">⌕<input id="q" placeholder="Search company or text"></div></div>
+        <div class="search">⌕<input id="q" placeholder="Search company or text"></div>
+        <div id="writeBox"></div></div>
       <div class="items" id="items"></div>
     </div>
     <div class="read"><button class="back">← Back to list</button><div class="read-scroll" id="reader"></div></div>
@@ -370,7 +379,7 @@ const kp = [
 $("#kpis").innerHTML = kp.map(k=>`<div class="kpi"><div class="v">${k[0]}</div><div class="l">${k[1]}</div><div class="s">${k[2]}</div></div>`).join("");
 
 /* inbox */
-let filter = "all", sel = null, query = "";
+let filter = "all", sel = null, query = "", composing = false;
 const edits = {}, queues = {}, done = {};
 const MY = "Order"; // the person at this inbox is on the order team
 const SHORT = {approved:"Approved", edited:"Edited", handoff:"Forwarded", held:"On hold"};
@@ -399,14 +408,14 @@ function folders(){
   document.querySelector('[data-f="__low"]').classList.toggle("on", filter==="__low");
   document.querySelector('[data-f="__risk"]').classList.toggle("on", filter==="__risk");
   $("#startBox").innerHTML = START.length ? `<h5>New</h5><button class="folder ${filter==="__start"?"on":""}" data-f="__start"><span class="dot" style="background:var(--brand)"></span>Unread<span class="c">${START.filter(c=>!done[c.r.id]).length}</span></button>` : "";
-  document.querySelectorAll(".folder").forEach(b=>b.onclick=()=>{filter=b.dataset.f;if (filter==="__start") { query = ""; $("#q").value = ""; }$(".mail").classList.remove("open");folders();list(true);});
+  document.querySelectorAll(".folder").forEach(b=>b.onclick=()=>{filter=b.dataset.f;if (filter==="__start") { query = ""; $("#q").value = ""; }composing = false;$(".mail").classList.remove("open");folders();list(true);});
 }
 function visible(){
   if (filter === "__start") return START.map(c => c.r);
   return rows.filter(r => (filter==="all" || r.category===filter || (filter==="__low" && r.confidence<LOW) || (filter==="__risk" && r.flags.length)) &&
     (!query || (r.company+" "+r.body).toLowerCase().includes(query)));
 }
-function list(pickFirst){
+function list(pickFirst, keepReader){
   const v = visible();
   $("#listTitle").innerHTML = filter==="__start" ? "Unread" : filter==="all" ? "All messages" : filter==="__low" ? "Low confidence (below 80%)" : filter==="__risk" ? "Drafts to verify" : chip(filter) + " queue";
   if (pickFirst || !v.find(r=>r.id===sel)) sel = ((filter==="__start" && v.find(r=>!done[r.id])) || v[0])?.id ?? null;
@@ -416,10 +425,11 @@ function list(pickFirst){
       <div class="it-subj">${esc(r.subj)}</div><div class="it-prev">${esc(r.body)}</div>
       <div class="it-tags">${chip(r.category,true)}<span class="conf">${Math.round(r.confidence*100)}% sure</span>${r.flags.length?'<span class="chip risk">⚠ Verify</span>':""}${done[r.id]?`<span class="chip done">✓ ${SHORT[done[r.id].action]}</span>`:""}</div></div></div>`).join("")
     || `<div style="padding:30px;color:var(--ink3);text-align:center">No messages</div>`;
-  document.querySelectorAll(".item").forEach(e=>e.onclick=()=>{sel=e.dataset.id;list();$(".mail").classList.add("open");$("#reader").scrollTop=0;});
-  read();
+  document.querySelectorAll(".item").forEach(e=>e.onclick=()=>{composing=false;sel=e.dataset.id;list();$(".mail").classList.add("open");$("#reader").scrollTop=0;});
+  if (!keepReader) read();
 }
 function read(){
+  if (composing) return compose();
   const r = rows.find(x=>x.id===sel);
   if (!r) { $("#reader").innerHTML = ""; return; }
   const [c, bg] = COL[r.category];
@@ -433,9 +443,9 @@ function read(){
     <div class="progress">${START.map(c=>`<i class="${done[c.r.id]?"done":""}"></i>`).join("")}</div></div>`}
   <div class="msg"><h2>${esc(r.subj)}</h2>
     <div class="from"><div class="av" style="background:${avColor(r.company)}">${initials(r.company)}</div>
-      <div><div class="who">${esc(r.company)} · Purchasing</div><div class="addr">${r.from} → orders@supplier.example</div></div>
-      <div class="when">Today, ${r.time}<br>${r.id}</div></div>
-    <div class="body">${esc(r.body)}<div class="sig">— Purchasing team, ${esc(r.company)}</div></div></div>
+      <div><div class="who">${esc(r.company)}${r.live ? "" : " · Purchasing"}</div><div class="addr">${r.from} → orders@supplier.example</div></div>
+      <div class="when">Today, ${r.time}<br>${r.live ? "Live" : r.id}</div></div>
+    <div class="body">${esc(r.body)}${r.live ? "" : `<div class="sig">— Purchasing team, ${esc(r.company)}</div>`}</div></div>
   <div class="copilot">
     <div class="cp-head"><div class="spark">✦</div><b>Agent suggestion</b><span>Review before sending</span></div>
     <div class="cp-grid">
@@ -444,10 +454,10 @@ function read(){
         <div class="bar"><i style="width:${r.confidence*100}%;background:${c}"></i></div>
         <div class="small"><b>${Math.round(r.confidence*100)}% confidence</b> (the model's own estimate). ${esc(r.reason)}</div></div>
       <div class="cp-cell"><div class="lbl">Customer snapshot <span class="lock">Internal only</span></div>
-        <div class="stats"><div class="stat"><div class="v">${r.orders ?? "–"}</div><div class="k">prior orders</div></div>
+        ${r.fresh ? `<div class="small">New customer: no order history, so the agent works from the text alone.</div>` : `<div class="stats"><div class="stat"><div class="v">${r.orders ?? "–"}</div><div class="k">prior orders</div></div>
           <div class="stat"><div class="v">${r.claims ?? "–"}</div><div class="k">prior claims</div></div>
           <div class="stat"><div class="v" style="text-transform:capitalize">${r.cadence ?? "–"}</div><div class="k">orders</div></div></div>
-        <div class="small">${esc(r.history)}</div></div>
+        <div class="small">${esc(r.history)}</div>`}</div>
     </div>
     <div class="draft"><div class="lbl">Draft reply</div>
       ${r.flags.length?`<div class="warn">⚠<div><b>Verify before sending.</b> ${r.flags.join(" · ")}. Check the order system first: the model cannot see whether this has actually happened.</div></div>`:""}
@@ -463,7 +473,7 @@ function read(){
         ${step >= 0 && !left ? `<button class="btn btn-ghost" id="again">Reset these five</button>` : ""}
         <button class="btn btn-ghost" id="undo">Change decision</button></div>` : ""}</div>
   </div>
-  ${d ? `<details class="eval"><summary>About this example</summary>
+  ${d && !r.live ? `<details class="eval"><summary>About this example</summary>
     ${note ? `<p>${note}</p>` : ""}
     <p>Test answer key. Intended: <b>${r.expected}</b>. Agent: <b class="${ok?"ok":"bad"}">${r.category} ${ok?"✓":"✗"}</b></p></details>` : ""}`;
   if (d) {
@@ -493,10 +503,93 @@ function read(){
   $("#hold").onclick = () => decide("held");
   sync();
 }
-$(".back").onclick = () => $(".mail").classList.remove("open");
+$(".back").onclick = () => { $(".mail").classList.remove("open"); if (composing) { composing = false; list(); } };
 
-$("#q").oninput = e => {$(".mail").classList.remove("open");query=e.target.value.toLowerCase().trim();if (query && filter==="__start") { filter = "all"; folders(); } list();};
-function openInbox(f){ filter = f; query = ""; $("#q").value = ""; $(".mail").classList.remove("open"); folders(); list(true); go("mail"); }
+/* An email the visitor writes. Only the Streamlit app can call the model;
+   the static page links to it instead. */
+const APP_URL = "https://ai-operations-agent-zj6.streamlit.app/";
+const hosted = false; // app.py switches this on for the Streamlit copy
+const late = new Set();
+let pending = null, who = "NEW", typed = "", failed = "", sent = 0, live = {on:false, left:0, senders:[]};
+function send(type, data){ window.parent.postMessage(Object.assign({isStreamlitMessage:true, type}, data), "*"); }
+function writeButton(){
+  $("#writeBox").innerHTML = !hosted ? `<a class="btn btn-ghost write" href="${APP_URL}" target="_blank" rel="noopener">✎ Write your own email (live app) ↗</a>`
+    : live.on ? `<button class="btn btn-primary write" id="write">✎ Write your own email</button>` : "";
+  if ($("#write")) $("#write").onclick = () => { composing = true; failed = ""; $(".mail").classList.add("open"); read(); $("#reader").scrollTop = 0; };
+}
+function compose(){
+  $("#reader").innerHTML = `
+  <div class="copilot compose">
+    <div class="cp-head"><div class="spark">✎</div><b>Write an email to orders@</b><span>Live model call</span></div>
+    <div class="draft">
+      ${failed ? `<div class="warn">⚠<div>${esc(failed)}</div></div>` : ""}
+      <div class="lbl" id="whoLbl">Who is writing?</div>
+      <div class="senders" role="radiogroup" aria-labelledby="whoLbl">${live.senders.map(x => `<button type="button" role="radio" aria-checked="${x.account === who}" class="sender ${x.account === who ? "on" : ""}" data-who="${esc(x.account)}" ${pending ? "disabled" : ""}>
+        <b>${esc(x.account === "NEW" ? "New customer" : x.company)}</b>
+        <span>${esc(x.account === "NEW" ? "No history yet" : `${x.prior_orders} orders · ${x.prior_claims} claims`)}</span>
+        <span>${esc(x.account === "NEW" ? "First email" : `Orders ${x.cadence}`)}</span></button>`).join("")}</div>
+      <textarea id="mine" maxlength="2000" placeholder="For example: We received 40 boxes instead of 50. Can you send the rest this week?" ${pending ? "readonly" : ""}>${esc(typed)}</textarea>
+      <div class="actions"><button class="btn btn-primary" id="sendMine"></button>
+        <button class="btn btn-ghost" id="cancelMine">Cancel</button>
+        <span class="hint">${live.left} left in this visit</span></div>
+      <p class="note">Your text is sent to Anthropic's API to be read. Please do not include real names or private data. Nothing is emailed to anyone, and this is not part of the 60-email test.</p>
+    </div></div>`;
+  const sync = () => {
+    $("#sendMine").textContent = pending ? "Reading…" : "Send";
+    $("#sendMine").disabled = !!pending || live.left < 1 || !typed.trim();
+  };
+  document.querySelectorAll(".sender").forEach(b => b.onclick = () => {
+    who = b.dataset.who;
+    document.querySelectorAll(".sender").forEach(o => { o.classList.toggle("on", o === b); o.setAttribute("aria-checked", o === b); });
+  });
+  $("#mine").oninput = () => { typed = $("#mine").value; sync(); };
+  $("#sendMine").onclick = () => {
+    pending = Date.now() + "-" + Math.random().toString(36).slice(2);
+    failed = "";
+    send("streamlit:setComponentValue", {value:{nonce:pending, body:typed, sender:who}, dataType:"json"});
+    const asked = pending;
+    setTimeout(() => { if (pending === asked) { late.add(asked); received({error:"No answer yet. It will show up here if it arrives."}); } }, 120000);
+    compose();
+  };
+  $("#cancelMine").onclick = () => { composing = false; $(".mail").classList.remove("open"); list(); };
+  sync();
+}
+function received(res){
+  pending = null;
+  if (res.error) { failed = res.error; if (composing) compose(); return; }
+  const now = new Date(), words = res.body.split(/\s+/);
+  const fresh = res.account === "NEW";
+  rows.unshift({...res, id:"NEW" + (++sent), live:true, fresh, company: fresh ? "Your email" : res.company,
+    from: fresh ? "you@yourcompany.example" : "purchasing@" + slug(res.company) + ".example",
+    subj: words.slice(0,7).join(" ").replace(/[.,?!]+$/,"") + (words.length > 7 ? "…" : ""),
+    time: String(now.getHours()).padStart(2,"0") + ":" + String(now.getMinutes()).padStart(2,"0")});
+  typed = "";
+  if (!composing) { folders(); list(false, true); return; } // the visitor moved on: leave what they are reading
+  composing = false; filter = "all"; query = ""; $("#q").value = ""; sel = rows[0].id;
+  folders(); list(); $(".mail").classList.add("open"); $("#reader").scrollTop = 0;
+}
+if (hosted) {
+  window.addEventListener("message", e => {
+    if (e.source !== window.parent || !e.data || e.data.type !== "streamlit:render") return;
+    const a = e.data.args, now = {on: a.live.on === true, left: Number(a.live.left) || 0, senders: a.live.senders || []};
+    const changed = now.on !== live.on || now.left !== live.left;
+    live = now;
+    if (changed) {
+      writeButton();
+      if (composing) compose();
+      if (live.on) $("#ovNote").textContent = "All companies, emails and accounts are synthetic. The 60 test emails are split evenly across four teams to test routing; a real inbox would not be. The saved emails make no API calls; an email you write yourself is read live by the model. No email is ever sent.";
+    }
+    const res = a.result;
+    if (res && res.nonce === pending) received(res);
+    else if (res && late.delete(res.nonce) && !res.error) { const waiting = pending; composing = false; received(res); pending = waiting; }
+  });
+  send("streamlit:componentReady", {apiVersion:1});
+  send("streamlit:setFrameHeight", {height:900});
+}
+writeButton();
+
+$("#q").oninput = e => {composing = false;$(".mail").classList.remove("open");query=e.target.value.toLowerCase().trim();if (query && filter==="__start") { filter = "all"; folders(); } list();};
+function openInbox(f){ composing = false; filter = f; query = ""; $("#q").value = ""; $(".mail").classList.remove("open"); folders(); list(true); go("mail"); }
 if (START.length) filter = "__start";
 else document.querySelector('[data-go="start"]').remove();
 folders(); list(true);
