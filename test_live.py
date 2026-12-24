@@ -1,6 +1,8 @@
+import io
 import json
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 from src import live
 
@@ -49,6 +51,12 @@ class LiveTest(unittest.TestCase):
             with patch.dict("os.environ", {"LIVE_DEMO": "0"}):
                 self.assertIn("error", self.ask()[0])
         call.assert_not_called()
+
+    def test_log_says_why(self):
+        body = io.BytesIO(b'{"error": {"message": "invalid x-api-key"}}')
+        with patch("src.agent.urlopen", side_effect=HTTPError("u", 401, "no", {}, body)), patch("builtins.print") as log:
+            self.ask()
+        self.assertEqual(log.call_args[0][1], "HTTP 401 invalid x-api-key")
 
     def test_failure_is_one_call_and_still_counts(self):
         with patch("src.agent.urlopen", side_effect=TimeoutError) as call, patch("builtins.print"):

@@ -4,6 +4,7 @@ Off unless LIVE_DEMO=1 and ANTHROPIC_API_KEY are set in the environment or in
 Streamlit secrets, so a copy without them makes no API calls.
 """
 import csv
+import json
 import os
 import threading
 from datetime import date
@@ -63,7 +64,7 @@ def classify(body, sender="NEW"):
     # only the id comes from the page; the history itself is read here
     account = next((a for a in senders() if a["account"] == sender), NEW_SENDER)
     os.environ["LLM_PROVIDER"] = "anthropic"
-    os.environ["ANTHROPIC_API_KEY"] = str(_setting("ANTHROPIC_API_KEY"))
+    os.environ["ANTHROPIC_API_KEY"] = str(_setting("ANTHROPIC_API_KEY")).strip()
     agent = Agent(live=True)
     agent.attempts = 1  # a visitor is waiting, and a retry would be a second paid call
     out = agent.process(dict(body=body), account)
@@ -78,6 +79,14 @@ def component(folder):
     script is swapped in and out of sys.modules while other visitors' runs are going."""
     import streamlit.components.v1 as components
     return components.declare_component("inbox_demo", path=str(folder))
+
+
+def why(err):
+    """What went wrong, for the server log only. The provider's error text does not echo the key."""
+    try:
+        return f"HTTP {err.code} {json.load(err)['error']['message']}"[:300]
+    except Exception:
+        return f"{type(err).__name__} {getattr(err, 'code', '')}"
 
 
 def handle(event, used, cap):
@@ -100,5 +109,5 @@ def handle(event, used, cap):
     try:
         return dict(classify(body, event.get("sender")), nonce=nonce, body=body), used
     except (Exception, SystemExit) as err:
-        print("Live email failed:", type(err).__name__, getattr(err, "code", ""))
+        print("Live email failed:", why(err), flush=True)
         return refuse("The model could not answer this one. Please try again.")
