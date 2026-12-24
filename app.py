@@ -12,4 +12,7 @@ st.markdown("""<style>
 .block-container {padding: 0.6rem 0.8rem 0 0.8rem; max-width: 100%;}
 </style>""", unsafe_allow_html=True)
 
-components.html(build(), height=900, scrolling=False)
+# The page runs inside an iframe without its own address, so the video needs a full one.
+PAGES = "https://mertahmettopcu.github.io/ai-operations-agent/"
+html = build().replace('"howto.', f'"{PAGES}howto.')
+components.html(html, height=900, scrolling=False)
