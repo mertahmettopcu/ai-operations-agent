@@ -46,7 +46,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .btn-primary{background:var(--brand);color:#fff;box-shadow:0 4px 14px rgba(59,91,219,.3)}
 .btn-primary:hover{background:#3150c9}
 .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:34px 0 28px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:34px 0 28px}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
 .kpi .v{font-size:32px;font-weight:800;letter-spacing:-.02em}
 .kpi .l{font-weight:600;margin-top:4px}
@@ -189,6 +189,7 @@ details.adv summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--br
 .res-inner{max-width:1120px;margin:0 auto}
 .res h1{font-size:26px;letter-spacing:-.02em;margin-bottom:6px}
 .res .sub{color:var(--ink2);margin-bottom:24px}
+#results > .card{margin-bottom:16px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
 .cmp-row{display:grid;grid-template-columns:90px 1fr 52px;align-items:center;gap:10px;margin:9px 0;font-size:13px}
@@ -210,7 +211,7 @@ details.adv summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--br
 table.simple{width:100%;border-collapse:collapse;font-size:13px}
 table.simple td{padding:8px 0;border-bottom:1px solid var(--line2);color:var(--ink2)}
 table.simple td:last-child{text-align:right;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
-@media (max-width:1100px){.mail{grid-template-columns:190px 300px 1fr}.kpis{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1100px){.mail{grid-template-columns:190px 300px 1fr}.flow{grid-template-columns:repeat(2,1fr)}}
 .tab,.logo,.gh,.pill-eval{white-space:nowrap}
 @media (max-width:1500px){#srcTxt{display:none}}
 @media (min-width:761px) and (max-width:1100px){.top{height:auto;flex-wrap:wrap;gap:12px;padding:10px 16px}.tabs{order:3;width:100%;margin:0}}
@@ -228,6 +229,7 @@ details.eval{display:block}
 details.eval summary{cursor:pointer;font-weight:600}
 details.eval p{margin-top:8px}
 .item.unread .it-from,.item.unread .it-subj{font-weight:800}
+.howto{margin-bottom:30px}
 .howto video{width:100%;max-width:720px;display:block;border:1px solid var(--line);border-radius:10px;background:#0f2326}
 .chip.done{color:#0b6b4f;background:#e3f6ee}
 .wait-row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:11px 0;border-bottom:1px solid var(--line2)}
@@ -270,8 +272,8 @@ details.eval p{margin-top:8px}
     <div class="tabs">
       <button class="tab on" data-v="ov">Overview</button>
       <button class="tab" data-v="mail">Inbox</button>
-      <button class="tab" data-v="res">Results</button>
       <button class="tab" data-v="mgr">Manager view</button>
+      <button class="tab" data-v="res">Results</button>
     </div>
     <div class="top-right"><span id="srcTxt"></span><span class="pill-eval"><i></i><span id="liveTxt">Evaluated with Claude Sonnet 5.6</span></span><a class="gh" href="https://github.com/mertahmettopcu/ai-operations-agent" target="_blank" rel="noopener">GitHub ↗</a></div>
   </div>
@@ -282,11 +284,11 @@ details.eval p{margin-top:8px}
       <div class="eyebrow">Portfolio project · AI for operations</div>
       <h1>An AI teammate that reads incoming email, suggests the right team and drafts the reply.</h1>
       <p>Order changes, price questions, complaints and delivery chases all land in one mailbox. The agent reads each message with the customer's history, suggests the right team with a reason, and prepares a reply that a person checks before anything goes out.</p>
-      <div class="cta"><button class="btn btn-primary" data-go="start">Open the unread emails →</button><button class="btn btn-ghost" data-go="mail">Open the inbox</button><button class="btn btn-ghost" data-go="res">See how it was evaluated</button></div>
+      <div class="cta"><button class="btn btn-primary" data-go="start">Open the unread emails →</button><button class="btn btn-ghost" data-go="res">See how it was evaluated</button></div>
       <p class="note" id="srcNote" style="font-size:12.5px;margin:10px 0 0"></p>
     </div>
     <div class="kpis" id="kpis"></div>
-    <div class="howto"><div class="sec-title">Watch: five emails, start to finish (under 2 minutes, with sound)</div>
+    <div class="howto"><div class="sec-title">See it in action (under 2 minutes)</div>
       <video controls preload="none" playsinline poster="howto.png" src="howto.mp4" onerror="this.closest('.howto').remove()"></video></div>
     <div class="sec-title">How it works</div>
     <div class="flow">
@@ -304,8 +306,7 @@ details.eval p{margin-top:8px}
       <div class="card"><h3>What makes the results credible</h3><ul>
         <li>Tested on 60 emails the model had not seen.</li>
         <li>I sorted the test emails myself without seeing the planned answers.</li>
-        <li>A second set of 60 new emails was run after the model was chosen.</li>
-        <li>Failure cases are shown, not hidden.</li></ul></div>
+        <li>A second set of 60 new emails was run after the model was chosen.</li></ul></div>
     </div>
     <p class="note" id="ovNote">All companies, emails and accounts are synthetic. The 60 test emails are split evenly across four teams to test routing; a real inbox would not be. The demo shows saved output from one live model run, so it makes no API calls and sends no email.</p>
   </div></div></section>
@@ -319,7 +320,7 @@ details.eval p{margin-top:8px}
       <h5>Filters</h5>
       <button class="folder" data-f="__low" title="Routing confidence below 80%"><span class="dot" style="background:#94a3b8"></span>Low confidence<span class="c" id="lowC"></span></button>
       <button class="folder" data-f="__risk" title="Draft states an action as done or promises a deadline"><span class="dot" style="background:#f0a020"></span>Verify draft<span class="c" id="riskC"></span></button>
-      <div class="rail-foot"><b>You are on the Order team.</b> Customers write to orders@ about everything. Answer order emails, forward the rest to the team the agent suggests, or hold one to check records.</div>
+      <div class="rail-foot"><b>Nina's inbox</b> · Order team</div>
     </aside>
     <div class="list">
       <div class="list-head"><div class="t" id="listTitle">All messages</div>
@@ -371,9 +372,8 @@ document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>b.dataset.go==="
 const n = D.rows.length;
 const kp = [
   [pct(D.llm.accuracy), "Routed to the right team", `${D.llm.correct} of ${n} made-up test emails.`],
-  [D.saved ? "~" + Math.round(D.saved) + "s" : "—", "Saved per email", "Planning estimate, including extra checks on risky emails. Not yet measured in a live team."],
-  D.review.length ? [(D.review.flat().reduce((a,b)=>a+b,0)/(D.review.length*4)).toFixed(1) + "/5", "Human-rated draft quality", `${D.review.length} drafts scored on understanding, facts, clarity and next step.`]
-    : [D.batch2 ? D.batch2.category.correct + "/" + D.batch2.test : "—", "New emails, right team", "A second set, run after the model and the rules were fixed."],
+  [D.saved ? "~" + Math.round(D.saved) + "s" : "—", "Saved per email", "Estimate: 3 minutes by hand, about 1.5 with the agent."],
+  ...(D.review.length ? [[(D.review.flat().reduce((a,b)=>a+b,0)/(D.review.length*4)).toFixed(1) + "/5", "Human-rated draft quality", `${D.review.length} drafts scored on understanding, facts, clarity and next step.`]] : []),
   [D.cost != null ? "$" + D.cost.toFixed(2) : "—", "Model cost for the full test", `${n} emails including summaries and drafts.`],
 ];
 $("#kpis").innerHTML = kp.map(k=>`<div class="kpi"><div class="v">${k[0]}</div><div class="l">${k[1]}</div><div class="s">${k[2]}</div></div>`).join("");
@@ -393,7 +393,7 @@ const tally = () => {
 const PICKED = D.live ? [
   ["E254", "“Cancel the second one” names no order. The draft asks which one, so nothing is cancelled on a guess."],
   ["E247", "The warning fired on “We have noted”, but the draft does not say the order is placed. A warning means read it, not that it is wrong."],
-  ["E257", "Delivery or complaint? The planned answer is Delivery; reading it blind, I chose Complaint. The agent was not sure either, so a person looks first."],
+  ["E257", "Delivery or complaint? The planned answer is Delivery; reading it blind, I chose Complaint. The agent was less confident too, so a person looks first."],
   ["E250", "The draft asks for width and weight before quoting and invents no price."],
   ["E258", "The buyer wants a credit today. The draft promises nothing; the damage has to be checked first."]
 ].map(([id, note]) => ({r: rows.find(x => x.id === id), note})).filter(c => c.r) : [];
@@ -610,16 +610,15 @@ folders(); list(true);
   const flagged = D.rows.filter(r=>r.flags.length);
   const byId = Object.fromEntries(D.rows.map(r=>[r.id,r]));
   const hard = [
-    ["E248", "Nothing says what “both” is. The agent asked instead of booking.", "UNSURE"],
-    ["E254", "No order is named. The draft asks which one before anything is cancelled.", "UNSURE"],
+    ["E248", "Nothing says what “both” is. The agent asked instead of booking.", "LESS CONFIDENT"],
+    ["E254", "No order is named. The draft asks which one before anything is cancelled.", "LESS CONFIDENT"],
     ["E257", "Could be Delivery or Complaint. My own blind answer differs from the planned one.", "TWO READINGS"],
   ].filter(f=>byId[f[0]]);
-  const s = D.manual && D.assisted ? [
-    ["Manual: triage + history lookup + writing", Object.values(D.manual).reduce((a,b)=>a+b,0) + " s"],
-    ["Assisted: check route + verify history + edit + wait", Object.values(D.assisted).reduce((a,b)=>a+b,0) + " s"],
-    ["Penalty per wrong route (hand-off)", D.handoff + " s"],
-    ["Closer look, per flagged or low-confidence email", D.closer + " s"],
-    ["Net saving per email", Math.round(D.saved) + " s"]] : [];
+  const both = D.rows.filter(r=>r.confidence<0.8 || r.flags.length).length;
+  const sum = o => Object.values(o).reduce((a,b)=>a+b,0);
+  const saving = D.manual && D.assisted ? `<h3>Why about ${Math.round(D.saved)} seconds saved per email?</h3>
+        <p>This is an estimate, not a measurement. By hand we assume ${sum(D.manual)/60} minutes: read the email, look up the customer, write the reply. With the agent, ${sum(D.assisted)} seconds: check and edit. ${both} of the ${n} emails also need an extra ${D.closer === 60 ? "minute" : D.closer + " seconds"} of checking. On average that leaves about ${Math.round(D.saved)} seconds saved.</p>` : "";
+  const old = D.previous && byId[D.previous.id];
   $("#results").innerHTML = `
     <h1>How well does it work?</h1>
     <div class="sub">${D.live ? "One live run of Claude Sonnet 5.6" : "Provisional replay"} on ${n} made-up test emails.</div>
@@ -630,38 +629,34 @@ folders(); list(true);
     <div class="grid2">
       <div class="card"><h3>Correct by team</h3><p style="margin:-6px 0 10px">Of the emails meant for each team, the share that reached it.</p>${bars}</div>
       ${D.review.length ? `<div class="card"><h3>Draft quality, rated by a person</h3><p style="margin-bottom:6px">${D.review.length} drafts, scored 1–5 against written criteria.</p>${rev}</div>`
-        : D.previous && byId[D.previous.id] ? `<div class="card"><h3>What changed from the first version</h3><p>A smaller model sent ${D.previous.correct} of ${D.previous.n} to the right team; this one ${D.llm.correct}. To “${esc(byId[D.previous.id].body)}”:</p>
-          <p class="small"><b>Before:</b> ${esc(D.previous.draft)}</p><p class="small"><b>Now:</b> ${esc(byId[D.previous.id].draft)}</p></div>` : ""}
+        : old ? `<div class="card"><h3>Same email, two models</h3><p>A customer wrote: <i>“${esc(old.body)}”</i></p>
+          <p class="small" style="margin-top:10px"><b>The first model we tried replied:</b> “${esc(D.previous.draft)}”</p>
+          <p class="small"><b style="color:var(--complaint)">Problem:</b> nothing had been logged, and nobody had agreed to 2 days.</p>
+          <p class="small" style="margin-top:10px"><b>The current model replied:</b> “${esc(old.draft)}”</p>
+          <p class="small"><b style="color:var(--price)">Better:</b> it claims less, promises no date and asks for what is missing.</p>
+          <p class="note">Across all ${D.previous.n} emails, the first model sent ${D.previous.correct} to the right team and the current one ${D.llm.correct}.</p></div>` : ""}
     </div>
-    <div class="callout"><b>The right team is not the same as a safe reply.</b>
-      <p>The agent cannot tell from an email whether an order, a credit or a delivery has been checked. So a person approves every reply, and two checks decide which ones they read first.</p></div>
-    <div class="grid2">
-      <div class="card"><h3>Check 1 · The model is unsure</h3>
-        <div class="big">${low.length}<span style="font-size:16px;color:var(--ink3);font-weight:600"> / ${n} emails</span></div>
-        <p>had confidence below 80%, mostly short messages that can be read more than one way.</p>
-        <p class="note">${miss ? `They included ${lowMiss} of the ${miss} routing errors.` : "This run had no routing errors, so it cannot show how many the line would catch."}</p></div>
-      <div class="card"><h3>Check 2 · Risky wording in the draft</h3>
-        <div class="big">${flagged.length}<span style="font-size:16px;color:var(--ink3);font-weight:600"> / ${n} drafts</span></div>
-        <p>were flagged by a simple rule check: the draft states an action as done or promises a deadline.</p>
-        <p class="note">The check is cautious: in this run it mostly reacts to “we have noted your request”. A flag means read before sending, not that the draft is wrong.</p></div>
-    </div>
+    <div class="card" style="margin-bottom:16px"><h3>${both} of the ${n} emails need a closer read</h3>
+      <p>The right team is not the same as a safe reply, so a person approves every reply. These ${both} need more care, for one of two reasons:</p>
+      <p style="margin-top:12px"><b>${low.length} emails:</b> the agent was less than 80% confident about the team, for example “${esc(byId.E254?.body ?? low[0]?.body ?? "")}” The team lead sets this 80% line in Manager view.</p>
+      <p style="margin-top:8px"><b>${flagged.length} drafts:</b> the reply says something was done or promises a time, so check the records before sending. A warning means read it, not that it is wrong.</p>
+      ${miss ? `<p class="note">The ${low.length} included ${lowMiss} of the ${miss} routing errors.</p>` : ""}
+      <div class="cta" style="margin-top:14px"><button class="btn btn-ghost" data-show="__low">Show the ${low.length} in the Inbox</button><button class="btn btn-ghost" data-show="__risk">Show the ${flagged.length} in the Inbox</button></div></div>
     <div class="grid2">
       <div class="card"><h3>Where a person still decides</h3><p>Some emails can be read two ways.</p>${hard.map(f=>`<div class="fail"><div class="id">${f[0]} · ${f[2]}</div><div class="q">“${esc(byId[f[0]].body)}”</div><div class="w">${f[1]}</div></div>`).join("")}</div>
-      <div class="card"><h3>Time saving: the assumptions</h3><p style="margin-bottom:8px">A planning scenario, not a measurement. Measure handling time and transfers before changing staffing.</p>
-        <table class="simple">${s.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join("")}</table>
+      <div class="card">${saving}
         <h3 style="margin-top:22px">Limits</h3><ul><li>The emails and customer accounts are made up.</li><li>The confidence figure is the model's own estimate, not a measured probability.</li><li>One person checked the labels.</li><li>The model was chosen, and the 80% line and wording rules were set, on these 60 emails. The second batch is the cleaner test.</li></ul>
         <h3 style="margin-top:22px">Next step</h3><p>Try it on real customer emails, checked by someone other than me.</p></div>
     </div>`;
   const B = D.batch2;
   if (B) $("#results").insertAdjacentHTML("beforeend", `<div class="card"><h3>Second batch, run once</h3>
     <p>${B.test} new synthetic emails, with the instructions, the wording rules and the 80% line unchanged. The model routed ${B.category.correct} of ${B.test} to the assigned queue. ${B.misroutes ? `Of ${B.misroutes} misrouted emails, the review queue of ${B.review_queue} caught ${B.misroutes_in_queue}.` : `The review checks held back ${B.review_queue} emails for a person.`}</p></div>`);
-  const L2 = D.lookups || [];
-  if (L2.length) {
-    const count = s => L2.filter(x => x.lookup.status === s).length;
-    $("#results").insertAdjacentHTML("beforeend", `<div class="card"><h3>With order lookup</h3>
-      <p>A second run gave the model the result of a read-only order lookup next to each email. The order records are synthetic, and that run's prompt also told the model to use only the record's facts and, without one, not to say anything was done. Lookup found a record for ${count("found")} of ${L2.length} emails; ${count("no_reference")} have no reference the lookup recognises, ${count("not_found")} has a reference that is not on file and ${count("ambiguous")} is ambiguous. Routing in this run was ${D.lookupCorrect} of ${L2.length}, compared with ${D.llm.correct} without lookup. The drafts below are shown side by side; they have not been scored.</p>
-      ${L2.filter(x => x.lookup.status !== "no_reference").map(x => `<div class="fail"><div class="id">${x.id} · ${esc(x.lookup.status.replace("_"," "))}</div><div class="q">“${esc(x.email)}”</div><div class="w"><b>Without lookup:</b> ${esc(x.before)}</div><div class="w"><b>With lookup:</b> ${esc(x.after)}</div></div>`).join("")}</div>`);
-  }
+  const L2 = D.lookups || [], one = L2.find(x => x.id === "E255" && x.lookup.status === "found");
+  if (one) $("#results").insertAdjacentHTML("beforeend", `<div class="card"><h3>What if the agent could see the order records?</h3>
+      <p>Without them it can only say it will check. We tried giving it made-up order records and told it to use only what the record says.</p>
+      <div class="fail"><div class="q">“${esc(one.email)}”</div><div class="w"><b>Without records:</b> ${esc(one.before)}</div><div class="w"><b>With records:</b> ${esc(one.after)}</div></div>
+      <p class="note">Only ${L2.filter(x => x.lookup.status === "found").length} of the ${L2.length} emails had a record to find, and these drafts were not scored.</p></div>`);
+  document.querySelectorAll("#results [data-show]").forEach(b => b.onclick = () => openInbox(b.dataset.show));
 })();
 /* what was forwarded or held in the inbox; the team lead reads it, and cannot change it */
 function waiting(){
@@ -695,7 +690,7 @@ function waiting(){
     <div class="mgr-h"><h2>Workload and risk</h2><span class="tag-data">From the test run</span></div>
     <div class="kv">
       <div class="card"><div class="v">${n}</div><div class="k">Emails in the inbox</div><div class="d">Synthetic test set, one day's worth for a small team.</div></div>
-      <div class="card"><div class="v">${extra.length}</div><div class="k">Need a closer look</div><div class="d">The model is unsure, or the draft commits to something (${Math.round(extra.length/n*100)}% of the inbox).</div></div>
+      <div class="card"><div class="v">${extra.length}</div><div class="k">Need a closer look</div><div class="d">The agent is less confident than usual, or the draft commits to something (${Math.round(extra.length/n*100)}% of the inbox).</div></div>
       <div class="card"><div class="v">${flagged.length}</div><div class="k">Drafts to verify</div><div class="d">State an action as done or promise a deadline.</div></div>
       <div class="card"><div class="v">${errs.length}</div><div class="k">Routing errors</div><div class="d">${errs.length ? errs.map(e=>e.id).join(", ") : "None in this run of made-up emails."}</div></div>
     </div>
@@ -715,7 +710,7 @@ function waiting(){
 
         </div></div>
       <div class="card"><h3>How to read this</h3>
-        <p>Raising the line sends more emails to a person first. This run had no routing errors, so it cannot say which line is best; it only shows the extra work.</p>
+        <p>Raising the line sends more emails to a person first, because any email where the agent's confidence is below the line waits for a person. This run had no routing errors, so it cannot say which line is best; it only shows the extra work.</p>
         <p class="note">Draft wording is checked separately, at any confidence.</p></div>
     </div>
 
