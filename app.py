@@ -24,9 +24,10 @@ PAGES = "https://mertahmettopcu.github.io/ai-operations-agent/"
 
 
 @st.cache_resource
-def page():
+def page(html):
+    """Keyed on the page itself, so a new version is served as soon as the files change."""
     folder = Path(tempfile.mkdtemp())
-    html = build().replace('"howto.', f'"{PAGES}howto.')
+    html = html.replace('"howto.', f'"{PAGES}howto.')
     html = html.replace("const hosted = false;", "const hosted = true;")
     (folder / "index.html").write_text(html, encoding="utf8")
     return component(folder)
@@ -42,7 +43,7 @@ state.setdefault("result", None)
 state.setdefault("seen", set())
 state.setdefault("used", 0)
 
-event = page()(live=dict(on=enabled(), left=MAX_PER_SESSION - state.used, senders=senders()), result=state.result,
+event = page(build())(live=dict(on=enabled(), left=MAX_PER_SESSION - state.used, senders=senders()), result=state.result,
                key="demo", default=None)
 
 nonce = event.get("nonce") if isinstance(event, dict) else None
