@@ -2,6 +2,10 @@
 
 **[Live demo](https://mertahmettopcu.github.io/ai-operations-agent/)** · runs on saved results from the live evaluation, no API calls.
 
+[![Watch: Nina works five emails, start to finish (1.5 minutes, with sound)](docs/howto.png)](docs/howto.mp4)
+
+The narration is a synthetic voice (Kokoro). Nina, Alex and the companies are fictional.
+
 ![Inbox view: the agent routes each email, shows the customer snapshot and drafts a reply](docs/inbox.png)
 
 <details><summary>More screenshots</summary>
@@ -14,9 +18,11 @@
 
 </details>
 
-## Try a shift
+## How it is used
 
-The demo has a five-email shift: answer a vague message with a question, judge a warning, settle a queue that could go either way, hold a claim until the records are checked. It ends with a summary and a correction log built from your own decisions. The five emails are picked to show those situations, so the shift is a walkthrough and not a measure of accuracy.
+In the demo you are on the order team, and customers write to orders@ about everything. For each email the agent suggests a team and drafts a reply. You answer the order emails, forward the others with the draft to the right team, or hold one to check records. The team lead sees what was forwarded or held in the Manager view. Nothing is sent.
+
+**Unread** in the Inbox holds five emails picked to show the situations that matter: a question back to the buyer, a warning that turns out fine, a queue that could go either way, a price request and a claim to check. They are a walkthrough and not a measure of accuracy.
 
 ## Why I built this
 

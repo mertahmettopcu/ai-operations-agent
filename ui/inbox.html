@@ -208,16 +208,22 @@ table.simple td:last-child{text-align:right;font-weight:600;color:var(--ink);fon
 @media (min-width:761px) and (max-width:1100px){.top{height:auto;flex-wrap:wrap;gap:12px;padding:10px 16px}.tabs{order:3;width:100%;margin:0}}
 @media (min-width:761px) and (max-width:900px){.mail{grid-template-columns:150px 230px minmax(0,1fr)}.mail>*{min-width:0}.cp-grid{grid-template-columns:minmax(0,1fr)}.cp-cell+.cp-cell{border-left:0;border-top:1px solid var(--line2)}}
 
-/* shift */
-.shift{max-width:760px}
-.shift .progress{display:flex;gap:6px;margin:0 0 16px}
-.shift .progress i{flex:1;height:5px;border-radius:99px;background:var(--line)}
-.shift .progress i.done{background:var(--brand)}
-.shift .card{margin-bottom:14px}
-.shift .reveal{border-color:#dfe4fb;background:#f7f8ff}
-.shift table.simple td:last-child{text-align:left;padding-left:12px;overflow-wrap:anywhere}
-
-/* phone: one column, and the inbox shows either the list or one email */
+.start-bar{margin-bottom:16px}
+.start-bar .who2{font-weight:700;font-size:15px;margin-bottom:8px}
+.start-bar .progress{display:flex;gap:6px}
+.start-bar .progress i{flex:1;height:5px;border-radius:99px;background:var(--line)}
+.start-bar .progress i.done{background:var(--brand)}
+.decided{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:40px;font-size:13.5px;color:var(--ink2)}
+.decided b{color:var(--ink)}
+.decided span{margin-right:auto}
+details.eval{display:block}
+details.eval summary{cursor:pointer;font-weight:600}
+details.eval p{margin-top:8px}
+.item.unread .it-from,.item.unread .it-subj{font-weight:800}
+.howto video{width:100%;max-width:720px;display:block;border:1px solid var(--line);border-radius:10px;background:#0f2326}
+.chip.done{color:#0b6b4f;background:#e3f6ee}
+.wait-row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:11px 0;border-bottom:1px solid var(--line2)}
+.wait-row span:nth-child(2){flex:1;color:var(--ink2)}
 @media (max-width:760px){
   .top{height:auto;flex-wrap:wrap;gap:8px;padding:10px 12px}
   .top-right>span{display:none}
@@ -227,7 +233,7 @@ table.simple td:last-child{text-align:right;font-weight:600;color:var(--ink);fon
   .hero h1{font-size:27px}
   .cta{flex-wrap:wrap}
   .kpis,.flow,.two,.grid2,.grid3,.kv,.inputs,.cp-grid{grid-template-columns:minmax(0,1fr)}
-  .out,.shift .kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .out{grid-template-columns:repeat(2,minmax(0,1fr))}
   .card{min-width:0;padding:16px}
   .cp-cell+.cp-cell{border-left:0;border-top:1px solid var(--line2)}
   .mail{display:flex;flex-direction:column;min-height:0}
@@ -252,10 +258,9 @@ table.simple td:last-child{text-align:right;font-weight:600;color:var(--ink);fon
 <body>
 <div class="app">
   <div class="top">
-    <div class="logo"><div class="logo-mark">✦</div><div>AI Operations Agent<small>Shared inbox triage for a B2B supplier</small></div></div>
+    <div class="logo"><div class="logo-mark">✦</div><div>AI Operations Agent<small>Inbox triage for a B2B supplier</small></div></div>
     <div class="tabs">
       <button class="tab on" data-v="ov">Overview</button>
-      <button class="tab" data-v="shift">Try a shift</button>
       <button class="tab" data-v="mail">Inbox</button>
       <button class="tab" data-v="res">Results</button>
       <button class="tab" data-v="mgr">Manager view</button>
@@ -267,12 +272,14 @@ table.simple td:last-child{text-align:right;font-weight:600;color:var(--ink);fon
   <section class="view on" id="v-ov"><div class="ov"><div class="ov-inner">
     <div class="hero">
       <div class="eyebrow">Portfolio project · AI for operations</div>
-      <h1>An AI teammate that reads the shared inbox, routes every email and drafts the reply.</h1>
-      <p>Order changes, price questions, complaints and delivery chases all land in one mailbox. The agent reads each message with the customer's history, sends it to the right team with a reason, and prepares a reply that a person checks before anything goes out.</p>
-      <div class="cta"><button class="btn btn-primary" data-go="shift">Try a 5-email shift →</button><button class="btn btn-ghost" data-go="mail">Open the inbox</button><button class="btn btn-ghost" data-go="res">See how it was evaluated</button></div>
+      <h1>An AI teammate that reads incoming email, suggests the right team and drafts the reply.</h1>
+      <p>Order changes, price questions, complaints and delivery chases all land in one mailbox. The agent reads each message with the customer's history, suggests the right team with a reason, and prepares a reply that a person checks before anything goes out.</p>
+      <div class="cta"><button class="btn btn-primary" data-go="start">Open the unread emails →</button><button class="btn btn-ghost" data-go="mail">Open the inbox</button><button class="btn btn-ghost" data-go="res">See how it was evaluated</button></div>
       <p class="note" id="srcNote" style="font-size:12.5px;margin:10px 0 0"></p>
     </div>
     <div class="kpis" id="kpis"></div>
+    <div class="howto"><div class="sec-title">Watch: five emails, start to finish (1.5 minutes, with sound)</div>
+      <video controls preload="none" playsinline poster="howto.png" src="howto.mp4" onerror="this.closest('.howto').remove()"></video></div>
     <div class="sec-title">How it works</div>
     <div class="flow">
       <div class="step"><div class="n">1</div><h4>Email arrives</h4><p>A buyer writes in, often briefly, with typos or two requests in one message.</p></div>
@@ -292,21 +299,19 @@ table.simple td:last-child{text-align:right;font-weight:600;color:var(--ink);fon
         <li>A second set of 60 new emails was run after the model was chosen.</li>
         <li>Failure cases are shown, not hidden.</li></ul></div>
     </div>
-    <p class="note">All companies, emails and accounts are synthetic. The demo shows saved output from one live model run, so it makes no API calls and sends no email.</p>
+    <p class="note">All companies, emails and accounts are synthetic. The 60 test emails are split evenly across four teams to test routing; a real inbox would not be. The demo shows saved output from one live model run, so it makes no API calls and sends no email.</p>
   </div></div></section>
-
-  <!-- SHIFT -->
-  <section class="view" id="v-shift"><div class="res"><div class="res-inner shift" id="shift"></div></div></section>
 
   <!-- INBOX -->
   <section class="view" id="v-mail"><div class="mail">
     <aside class="rail">
+      <div id="startBox"></div>
       <h5>Mailbox</h5>
       <div id="folders"></div>
       <h5>Filters</h5>
       <button class="folder" data-f="__low" title="Routing confidence below 80%"><span class="dot" style="background:#94a3b8"></span>Low confidence<span class="c" id="lowC"></span></button>
       <button class="folder" data-f="__risk" title="Draft states an action as done or promises a deadline"><span class="dot" style="background:#f0a020"></span>Verify draft<span class="c" id="riskC"></span></button>
-      <div class="rail-foot"><b>Tip.</b> Pick an email to see how the agent routed it, what it knows about the customer and the reply it drafted. Try changing the queue: the draft is locked until you review it.</div>
+      <div class="rail-foot"><b>You are on the Order team.</b> Customers write to orders@ about everything. Answer order emails, forward the rest to the team the agent suggests, or hold one to check records.</div>
     </aside>
     <div class="list">
       <div class="list-head"><div class="t" id="listTitle">All messages</div>
@@ -322,7 +327,6 @@ table.simple td:last-child{text-align:right;font-weight:600;color:var(--ink);fon
   <!-- RESULTS -->
   <section class="view" id="v-res"><div class="res"><div class="res-inner" id="results"></div></div></section>
 </div>
-<div class="toast" id="toast"></div>
 
 <script>
 const D = __DATA__;
@@ -349,9 +353,10 @@ if (!D.live) { $("#liveTxt").textContent = "Provisional replay"; $("#srcTxt").te
 
 /* tabs */
 function go(v){document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.v===v));
-  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));}
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  if (v === "mgr") waiting();}
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>go(t.dataset.v));
-document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>b.dataset.go==="start" ? openInbox("__start") : go(b.dataset.go));
 
 /* KPIs */
 const n = D.rows.length;
@@ -366,7 +371,24 @@ $("#kpis").innerHTML = kp.map(k=>`<div class="kpi"><div class="v">${k[0]}</div><
 
 /* inbox */
 let filter = "all", sel = null, query = "";
-const edits = {}, queues = {}, confirmed = {};
+const edits = {}, queues = {}, done = {};
+const MY = "Order"; // the person at this inbox is on the order team
+const SHORT = {approved:"Approved", edited:"Edited", handoff:"Forwarded", held:"On hold"};
+const said = d => d.action === "handoff" ? "Forwarded to " + d.queue
+  : {approved:"Approved as written", edited:"Edited, then approved", held:"Held to check records"}[d.action];
+const tally = () => {
+  const n = a => START.filter(c => done[c.r.id] && a.includes(done[c.r.id].action)).length;
+  return `${n(["approved","edited"])} approved, ${n(["handoff"])} forwarded, ${n(["held"])} on hold`;
+};
+// Five emails picked to show the situations that matter. The notes describe the saved live run, so they need it.
+const PICKED = D.live ? [
+  ["E254", "“Cancel the second one” names no order. The draft asks which one, so nothing is cancelled on a guess."],
+  ["E247", "The warning fired on “We have noted”, but the draft does not say the order is placed. A warning means read it, not that it is wrong."],
+  ["E257", "Delivery or complaint? The planned answer is Delivery; reading it blind, I chose Complaint. The agent was not sure either, so a person looks first."],
+  ["E250", "The draft asks for width and weight before quoting and invents no price."],
+  ["E258", "The buyer wants a credit today. The draft promises nothing; the damage has to be checked first."]
+].map(([id, note]) => ({r: rows.find(x => x.id === id), note})).filter(c => c.r) : [];
+const START = PICKED.length === 5 ? PICKED : [];
 const LOW = 0.8;
 function folders(){
   const c = l => rows.filter(r=>r.category===l).length;
@@ -376,21 +398,23 @@ function folders(){
   $("#riskC").textContent = rows.filter(r=>r.flags.length).length;
   document.querySelector('[data-f="__low"]').classList.toggle("on", filter==="__low");
   document.querySelector('[data-f="__risk"]').classList.toggle("on", filter==="__risk");
-  document.querySelectorAll(".folder").forEach(b=>b.onclick=()=>{filter=b.dataset.f;$(".mail").classList.remove("open");folders();list(true);});
+  $("#startBox").innerHTML = START.length ? `<h5>New</h5><button class="folder ${filter==="__start"?"on":""}" data-f="__start"><span class="dot" style="background:var(--brand)"></span>Unread<span class="c">${START.filter(c=>!done[c.r.id]).length}</span></button>` : "";
+  document.querySelectorAll(".folder").forEach(b=>b.onclick=()=>{filter=b.dataset.f;if (filter==="__start") { query = ""; $("#q").value = ""; }$(".mail").classList.remove("open");folders();list(true);});
 }
 function visible(){
+  if (filter === "__start") return START.map(c => c.r);
   return rows.filter(r => (filter==="all" || r.category===filter || (filter==="__low" && r.confidence<LOW) || (filter==="__risk" && r.flags.length)) &&
     (!query || (r.company+" "+r.body).toLowerCase().includes(query)));
 }
 function list(pickFirst){
   const v = visible();
-  $("#listTitle").innerHTML = filter==="all" ? "All messages" : filter==="__low" ? "Low confidence (below 80%)" : filter==="__risk" ? "Drafts to verify" : chip(filter) + " queue";
-  if (pickFirst || !v.find(r=>r.id===sel)) sel = v[0]?.id ?? null;
-  $("#items").innerHTML = v.map(r=>`<div class="item ${r.id===sel?"on":""}" data-id="${r.id}">
+  $("#listTitle").innerHTML = filter==="__start" ? "Unread" : filter==="all" ? "All messages" : filter==="__low" ? "Low confidence (below 80%)" : filter==="__risk" ? "Drafts to verify" : chip(filter) + " queue";
+  if (pickFirst || !v.find(r=>r.id===sel)) sel = ((filter==="__start" && v.find(r=>!done[r.id])) || v[0])?.id ?? null;
+  $("#items").innerHTML = v.map(r=>`<div class="item ${r.id===sel?"on":""} ${filter==="__start" && !done[r.id]?"unread":""}" data-id="${r.id}">
       <div class="av" style="background:${avColor(r.company)}">${initials(r.company)}</div>
       <div class="it-main"><div class="it-row"><span class="it-from">${esc(r.company)}</span><span class="it-time">${r.time}</span></div>
       <div class="it-subj">${esc(r.subj)}</div><div class="it-prev">${esc(r.body)}</div>
-      <div class="it-tags">${chip(r.category,true)}<span class="conf">${Math.round(r.confidence*100)}% sure</span>${r.flags.length?'<span class="chip risk">⚠ Verify</span>':""}</div></div></div>`).join("")
+      <div class="it-tags">${chip(r.category,true)}<span class="conf">${Math.round(r.confidence*100)}% sure</span>${r.flags.length?'<span class="chip risk">⚠ Verify</span>':""}${done[r.id]?`<span class="chip done">✓ ${SHORT[done[r.id].action]}</span>`:""}</div></div></div>`).join("")
     || `<div style="padding:30px;color:var(--ink3);text-align:center">No messages</div>`;
   document.querySelectorAll(".item").forEach(e=>e.onclick=()=>{sel=e.dataset.id;list();$(".mail").classList.add("open");$("#reader").scrollTop=0;});
   read();
@@ -400,7 +424,13 @@ function read(){
   if (!r) { $("#reader").innerHTML = ""; return; }
   const [c, bg] = COL[r.category];
   const ok = r.category === r.expected;
+  const d = done[r.id];
+  const step = filter === "__start" ? START.findIndex(c => c.r.id === r.id) : -1;
+  const note = START.find(c => c.r.id === r.id)?.note;
+  const left = START.filter(c => !done[c.r.id]).length;
   $("#reader").innerHTML = `
+  ${step < 0 ? "" : `<div class="start-bar"><div class="who2">Email ${step+1} of ${START.length} · from ${esc(r.company)}</div>
+    <div class="progress">${START.map(c=>`<i class="${done[c.r.id]?"done":""}"></i>`).join("")}</div></div>`}
   <div class="msg"><h2>${esc(r.subj)}</h2>
     <div class="from"><div class="av" style="background:${avColor(r.company)}">${initials(r.company)}</div>
       <div><div class="who">${esc(r.company)} · Purchasing</div><div class="addr">${r.from} → orders@supplier.example</div></div>
@@ -410,7 +440,7 @@ function read(){
     <div class="cp-head"><div class="spark">✦</div><b>Agent suggestion</b><span>Review before sending</span></div>
     <div class="cp-grid">
       <div class="cp-cell"><div class="lbl">Route to</div>
-        <div class="route">${chip(r.category)}<span style="font-weight:600">${r.category} team</span></div>
+        <div class="route">${chip(r.category)}<span style="font-weight:600">${r.category} team${r.category===MY?" (yours)":""}</span></div>
         <div class="bar"><i style="width:${r.confidence*100}%;background:${c}"></i></div>
         <div class="small"><b>${Math.round(r.confidence*100)}% confidence</b> (the model's own estimate). ${esc(r.reason)}</div></div>
       <div class="cp-cell"><div class="lbl">Customer snapshot <span class="lock">Internal only</span></div>
@@ -421,116 +451,55 @@ function read(){
     </div>
     <div class="draft"><div class="lbl">Draft reply</div>
       ${r.flags.length?`<div class="warn">⚠<div><b>Verify before sending.</b> ${r.flags.join(" · ")}. Check the order system first: the model cannot see whether this has actually happened.</div></div>`:""}
-      <div id="lockMsg"></div>
-      <textarea id="draft">${esc(edits[r.id] ?? r.draft)}</textarea>
-      <div class="actions"><button class="btn btn-primary" id="approve">Approve & send</button>
-        <label style="font-size:12.5px;color:var(--ink3)">Queue</label>
+      ${r.confidence<LOW?`<div class="warn">⚠<div><b>Low confidence.</b> Check that this is the right team.</div></div>`:""}
+      <textarea id="draft" ${d?"readonly":""}>${esc(d ? d.final : edits[r.id] ?? r.draft)}</textarea>
+      ${d ? "" : `<div class="actions"><button class="btn btn-primary" id="approve"></button>
+        <button class="btn btn-ghost" id="hold">Hold: check records first</button>
+        <label style="font-size:12.5px;color:var(--ink3)">Team</label>
         <select id="reroute">${D.labels.map(l=>`<option ${l===(queues[r.id] ?? r.category)?"selected":""}>${l}</option>`).join("")}</select>
-        <label class="chk" id="chkWrap" style="display:none"><input type="checkbox" id="chk" ${confirmed[r.id]?"checked":""}>I rewrote this draft for the new queue</label>
-        <span class="hint">Demo · nothing is sent</span></div></div>
+        <span class="hint">Demo · nothing is sent</span></div>`}
+      ${d ? `<div class="decided"><span><b>✓ ${esc(said(d))}.</b>${step >= 0 && !left ? ` All five decided: ${tally()}.` : ""}</span>
+        ${step >= 0 && left ? `<button class="btn btn-primary" id="next">Next email →</button>` : ""}
+        ${step >= 0 && !left ? `<button class="btn btn-ghost" id="again">Reset these five</button>` : ""}
+        <button class="btn btn-ghost" id="undo">Change decision</button></div>` : ""}</div>
   </div>
-  <div class="eval"><span>Evaluation for this email</span>
-    <span>Intended: <b>${r.expected}</b></span>
-    <span>Agent: <b class="${ok?"ok":"bad"}">${r.category} ${ok?"✓":"✗"}</b></span></div>`;
-  const orig = r.draft;
-  const sync = () => {
-    const moved = $("#reroute").value !== r.category;
-    const edited = $("#draft").value.trim() !== orig.trim();
-    $("#chkWrap").style.display = moved ? "flex" : "none";
-    $("#lockMsg").innerHTML = moved ? `<div class="warn">🔒<div><b>Routing changed to ${esc($("#reroute").value)}.</b> This draft was written for the ${esc(r.category)} queue. Edit it and confirm below to unlock sending.</div></div>` : "";
-    $("#approve").disabled = moved && !(edited && $("#chk").checked);
-  };
-  $("#reroute").onchange = () => { queues[r.id] = $("#reroute").value; confirmed[r.id] = $("#chk").checked = false; sync(); }; $("#draft").oninput = () => { edits[r.id] = $("#draft").value; sync(); }; $("#chk").onchange = () => { confirmed[r.id] = $("#chk").checked; sync(); };
-  sync();
-  $("#approve").onclick = () => toast($("#reroute").value !== r.category
-    ? "Demo only: re-routed to " + $("#reroute").value + " with an edited draft. In production the correction is logged for evaluation."
-    : "Demo only: in production this would go to the staff member's outbox.");
-}
-let tt;
-$(".back").onclick = () => $(".mail").classList.remove("open");
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600);}
-$("#q").oninput = e => {$(".mail").classList.remove("open");query=e.target.value.toLowerCase().trim();list();};
-folders(); list(true);
-
-/* shift: five curated emails worked from start to finish, using the saved outputs */
-(function(){
-  const CASES = [
-    ["E254", "“Cancel the second one” names no order. The draft asks which one, so nothing is cancelled on a guess."],
-    ["E247", "The warning fired on “We have noted”, but the draft does not say the order is placed. A warning means read it, not that it is wrong."],
-    ["E257", "Delivery or complaint? The planned answer is Delivery; reading it blind, I chose Complaint. The agent was not sure either, so a person looks first."],
-    ["E250", "The draft asks for width and weight before quoting and invents no price."],
-    ["E258", "The buyer wants a credit today. The draft promises nothing; the damage has to be checked first."]
-  ].map(([id, note]) => ({r: rows.find(x => x.id === id), note})).filter(c => c.r);
-  let at = 0, log = [];
-  const box = $("#shift");
-  const bar = () => `<div class="progress">${CASES.map((c,i)=>`<i class="${i<log.length?"done":""}"></i>`).join("")}</div>`;
-
-  function start(){
-    at = 0; log = [];
-    box.innerHTML = `<h1>Work a five-email shift</h1>
-      <div class="sub">You are the person on the shared inbox. The agent has already routed each email and drafted a reply. Approve it, fix it, hand it to another team or hold it. Nothing is sent.</div>
-      <div class="card"><p>These five were picked to show the situations that matter: a question back to the buyer, a warning that turns out fine, a queue that could go either way, a price request and a claim to check. They are a walkthrough, not a measure of accuracy.</p></div>
-      <button class="btn btn-primary" id="sGo">Start the shift</button>`;
-    $("#sGo").onclick = show;
-  }
-
-  function show(){
-    const {r} = CASES[at];
-    box.innerHTML = `${bar()}<div class="sub">Email ${at+1} of ${CASES.length}</div>
-      <div class="card"><div class="lbl">${esc(r.company)}</div><div class="body">${esc(r.body)}</div></div>
-      <div class="card"><div class="lbl">Agent suggestion</div>
-        <div class="route">${chip(r.category)}<span><b>${Math.round(r.confidence*100)}% confidence</b></span></div>
-        <div class="small">${esc(r.reason)}</div>
-        <div class="small"><b>Account:</b> ${esc(r.history)}</div></div>
-      <div class="card draft" style="padding:16px">
-        ${r.flags.length?`<div class="warn">⚠<div><b>Verify before sending.</b> ${r.flags.join(" · ")}.</div></div>`:""}
-        ${r.confidence<LOW?`<div class="warn">⚠<div><b>Low confidence.</b> Check the queue.</div></div>`:""}
-        <div class="lbl">Draft reply</div>
-        <textarea id="sDraft">${esc(r.draft)}</textarea>
-        <div class="actions"><label style="font-size:12.5px;color:var(--ink3)">Queue</label>
-          <select id="sQueue">${D.labels.map(l=>`<option ${l===r.category?"selected":""}>${l}</option>`).join("")}</select>
-          <button class="btn btn-primary" id="sSend"></button>
-          <button class="btn btn-ghost" id="sHold">Hold: check records first</button></div></div>`;
-    const moved = () => $("#sQueue").value !== r.category;
-    const sync = () => {
-      $("#sSend").textContent = moved() ? "Hand off to " + $("#sQueue").value : "Approve reply";
-      $("#sSend").disabled = !moved() && !$("#sDraft").value.trim();
+  ${d ? `<details class="eval"><summary>About this example</summary>
+    ${note ? `<p>${note}</p>` : ""}
+    <p>Test answer key. Intended: <b>${r.expected}</b>. Agent: <b class="${ok?"ok":"bad"}">${r.category} ${ok?"✓":"✗"}</b></p></details>` : ""}`;
+  if (d) {
+    $("#undo").onclick = () => { delete done[r.id]; folders(); list(); };
+    if ($("#again")) $("#again").onclick = () => {
+      START.forEach(c => { delete done[c.r.id]; delete edits[c.r.id]; delete queues[c.r.id]; });
+      openInbox("__start");
     };
-    $("#sQueue").onchange = sync; $("#sDraft").oninput = sync; sync();
-    $("#sSend").onclick = () => decide(moved() ? "handoff" : $("#sDraft").value.trim() !== r.draft.trim() ? "edited" : "approved");
-    $("#sHold").onclick = () => decide("held");
-    box.parentElement.scrollTop = 0;
+    if ($("#next")) $("#next").onclick = () => {
+      const after = START.slice(step + 1).concat(START.slice(0, step));
+      sel = after.find(c => !done[c.r.id]).r.id; list(); $("#reader").scrollTop = 0;
+    };
+    return;
   }
+  const moved = () => $("#reroute").value !== MY;
+  const sync = () => {
+    $("#approve").textContent = moved() ? "Forward to " + $("#reroute").value : "Approve reply";
+    $("#approve").disabled = !$("#draft").value.trim();
+  };
+  const decide = action => {
+    done[r.id] = {action, queue: $("#reroute").value, final: $("#draft").value.trim()};
+    folders(); list();
+  };
+  $("#reroute").onchange = () => { queues[r.id] = $("#reroute").value; sync(); };
+  $("#draft").oninput = () => { edits[r.id] = $("#draft").value; sync(); };
+  $("#approve").onclick = () => decide(moved() ? "handoff" : $("#draft").value.trim() !== r.draft.trim() ? "edited" : "approved");
+  $("#hold").onclick = () => decide("held");
+  sync();
+}
+$(".back").onclick = () => $(".mail").classList.remove("open");
 
-  const DID = {approved:"Approved as written", edited:"Edited, then approved", handoff:"Handed off without replying", held:"Held to check records"};
-
-  function decide(action){
-    const {r, note} = CASES[at];
-    log.push({id:r.id, action, suggested:r.category, queue:$("#sQueue").value, draft:r.draft, final:$("#sDraft").value.trim()});
-    box.innerHTML = `${bar()}<div class="card"><div class="lbl">Your decision</div><p><b>${DID[action]}</b>${action==="handoff"?" to "+esc($("#sQueue").value):""}.</p></div>
-      <div class="card reveal"><div class="lbl">What to look for here</div><p>${note}</p>
-        <p class="small">Intended queue: <b>${r.expected}</b>. Agent: <b>${r.category}</b> ${r.category===r.expected?"✓":"✗"}.</p></div>
-      <button class="btn btn-primary" id="sNext">${at+1<CASES.length?"Next email →":"See the shift summary →"}</button>`;
-    $("#sNext").onclick = () => { at++; at < CASES.length ? show() : summary(); };
-    box.parentElement.scrollTop = 0;
-  }
-
-  function summary(){
-    const count = a => log.filter(x=>x.action===a).length;
-    const changed = log.filter(x=>x.action!=="approved");
-    box.innerHTML = `${bar()}<h1>Shift summary</h1>
-      <div class="sub">Built from your five decisions. It lives only in this page and is gone when you reload.</div>
-      <div class="kv">${Object.entries(DID).map(([a,t])=>`<div class="card"><div class="v">${count(a)}</div><div class="k">${t}</div></div>`).join("")}</div>
-      <div class="card"><h3>Correction log</h3>${changed.length?`<table class="simple">${changed.map(x=>`<tr><td>${x.id}</td><td><b>${DID[x.action]}</b>${x.action==="handoff"?`: ${x.suggested} → ${x.queue}`:""}${x.action==="edited"?`<div class="small">${esc(x.final)}</div>`:""}</td></tr>`).join("")}</table>`:"<p>You approved every draft as written.</p>"}
-        <p class="note">In a real team this log is what you would review each week: which queue gets corrected, and which promises the drafts keep making.</p></div>
-      <button class="btn btn-ghost" id="sAgain">Start again</button> <button class="btn btn-primary" id="sMore">See how it was evaluated →</button>`;
-    $("#sAgain").onclick = start; $("#sMore").onclick = () => go("res");
-    box.parentElement.scrollTop = 0;
-  }
-  // The notes describe the saved live run, so they are not shown next to anything else.
-  if (D.live && CASES.length === 5) start();
-  else box.innerHTML = "<p>The guided shift needs the saved live run.</p>";
-})();
+$("#q").oninput = e => {$(".mail").classList.remove("open");query=e.target.value.toLowerCase().trim();if (query && filter==="__start") { filter = "all"; folders(); } list();};
+function openInbox(f){ filter = f; query = ""; $("#q").value = ""; $(".mail").classList.remove("open"); folders(); list(true); go("mail"); }
+if (START.length) filter = "__start";
+else document.querySelector('[data-go="start"]').remove();
+folders(); list(true);
 
 /* results */
 (function(){
@@ -568,7 +537,7 @@ folders(); list(true);
     <div class="grid2">
       <div class="card"><h3>Correct by team</h3><p style="margin:-6px 0 10px">Of the emails meant for each team, the share that reached it.</p>${bars}</div>
       ${D.review.length ? `<div class="card"><h3>Draft quality, rated by a person</h3><p style="margin-bottom:6px">${D.review.length} drafts, scored 1–5 against written criteria.</p>${rev}</div>`
-        : D.previous ? `<div class="card"><h3>What changed from the first version</h3><p>A smaller model sent ${D.previous.correct} of ${D.previous.n} to the right team; this one ${D.llm.correct}. To “${esc(byId[D.previous.id].body)}”:</p>
+        : D.previous && byId[D.previous.id] ? `<div class="card"><h3>What changed from the first version</h3><p>A smaller model sent ${D.previous.correct} of ${D.previous.n} to the right team; this one ${D.llm.correct}. To “${esc(byId[D.previous.id].body)}”:</p>
           <p class="small"><b>Before:</b> ${esc(D.previous.draft)}</p><p class="small"><b>Now:</b> ${esc(byId[D.previous.id].draft)}</p></div>` : ""}
     </div>
     <div class="callout"><b>The right team is not the same as a safe reply.</b>
@@ -601,6 +570,16 @@ folders(); list(true);
       ${L2.filter(x => x.lookup.status !== "no_reference").map(x => `<div class="fail"><div class="id">${x.id} · ${esc(x.lookup.status.replace("_"," "))}</div><div class="q">“${esc(x.email)}”</div><div class="w"><b>Without lookup:</b> ${esc(x.before)}</div><div class="w"><b>With lookup:</b> ${esc(x.after)}</div></div>`).join("")}</div>`);
   }
 })();
+/* what was forwarded or held in the inbox; the team lead reads it, and cannot change it */
+function waiting(){
+  const w = rows.filter(r => done[r.id] && (done[r.id].action === "held" || done[r.id].action === "handoff"));
+  const box = $("#waiting");
+  if (!box) return;
+  box.innerHTML = w.length ? w.map(r => `<button class="wait-row" data-id="${r.id}"><b>${esc(r.company)}</b><span>${esc(r.body)}</span><span class="chip done">${esc(said(done[r.id]))}</span></button>`).join("")
+    : `<p>Nothing is waiting yet. Forward or hold an email in the Inbox and it shows up here. Kept only until the page is reloaded.</p>`;
+  box.querySelectorAll(".wait-row").forEach(b => b.onclick = () => { openInbox("all"); sel = b.dataset.id; list(); $(".mail").classList.add("open"); });
+}
+
 /* manager view */
 (function(){
   const L = D.labels, n = D.rows.length;
@@ -616,6 +595,9 @@ folders(); list(true);
   $("#mgr").innerHTML = `
     <h1>Manager view</h1>
     <div class="sub">How a team lead would run this inbox: where the work is, what needs a person first, and what the assistant is worth under your own assumptions.</div>
+
+    <div class="mgr-h"><h2>Forwarded and held</h2><span class="tag-data">From your inbox decisions</span></div>
+    <div class="card" id="waiting"></div>
 
     <div class="mgr-h"><h2>Workload and risk</h2><span class="tag-data">From the test run</span></div>
     <div class="kv">
